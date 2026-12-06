@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://cu0b5v7brx8k5"]
+
+[ext_resource type="Texture2D" uid="uid://ckf1bfy4ap2re" path="res://resources/player/art/knight_f_idle_anim_f0.png" id="1_rdg5v"]
+[ext_resource type="Script" uid="uid://d0nax7d0dwmgl" path="res://resources/player/Player.gd" id="1_wtcdt"]
+[ext_resource type="Texture2D" uid="uid://bap8lg4w0sduj" path="res://resources/player/art/knight_f_idle_anim_f1.png" id="2_u8mh4"]
+[ext_resource type="Texture2D" uid="uid://dv8evfulos7mv" path="res://resources/player/art/knight_f_idle_anim_f2.png" id="3_vtha5"]
+[ext_resource type="Texture2D" uid="uid://tmcjx0vdvikb" path="res://resources/player/art/knight_f_idle_anim_f3.png" id="4_ymov1"]
+[ext_resource type="Texture2D" uid="uid://c8lx7nqcsx7dn" path="res://resources/player/art/knight_f_run_anim_f0.png" id="5_v7i2m"]
+[ext_resource type="Texture2D" uid="uid://bf5j3wx62borg" path="res://resources/player/art/knight_f_run_anim_f1.png" id="6_nsbk0"]
+[ext_resource type="Texture2D" uid="uid://ctm3tasv1dbbl" path="res://resources/player/art/knight_f_run_anim_f2.png" id="7_wtcdt"]
+[ext_resource type="Texture2D" uid="uid://7cbu11cq6o0b" path="res://resources/player/art/knight_f_run_anim_f3.png" id="8_el7bj"]
+[ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="10_el7bj"]
+[ext_resource type="Script" uid="uid://b8q03r1u22quw" path="res://resources/player/states/Idle.gd" id="11_el7bj"]
+[ext_resource type="Script" uid="uid://d31p7hlydc5su" path="res://resources/player/states/Running.gd" id="12_hfb7j"]
+[ext_resource type="Script" uid="uid://dmos5h4o8n28k" path="res://resources/player/states/Dashing.gd" id="13_ac267"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"damaged",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("1_rdg5v")
+}, {
+"duration": 0.5,
+"texture": ExtResource("2_u8mh4")
+}, {
+"duration": 0.5,
+"texture": ExtResource("3_vtha5")
+}, {
+"duration": 0.5,
+"texture": ExtResource("4_ymov1")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("5_v7i2m")
+}, {
+"duration": 0.5,
+"texture": ExtResource("6_nsbk0")
+}, {
+"duration": 0.5,
+"texture": ExtResource("7_wtcdt")
+}, {
+"duration": 0.5,
+"texture": ExtResource("8_el7bj")
+}],
+"loop": 1,
+"name": &"running",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1n3co"]
+radius = 4.0
+height = 16.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1636907745]
+script = ExtResource("1_wtcdt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=442969330]
+position = Vector2(0, -14)
+sprite_frames = SubResource("SpriteFrames_xrivr")
+animation = &"damaged"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2009945130]
+position = Vector2(0, -8)
+shape = SubResource("CapsuleShape2D_1n3co")
+
+[node name="Dash Timer" type="Timer" parent="." unique_id=1585397908]
+wait_time = 3.0
+
+[node name="State Machine" type="Node" parent="." unique_id=1470583767 node_paths=PackedStringArray("starting_state")]
+script = ExtResource("10_el7bj")
+starting_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="State Machine" unique_id=1161907230 node_paths=PackedStringArray("animated_sprite")]
+script = ExtResource("11_el7bj")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+
+[node name="Running" type="Node" parent="State Machine" unique_id=452364170 node_paths=PackedStringArray("animated_sprite", "dash_timer")]
+script = ExtResource("12_hfb7j")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+dash_timer = NodePath("../../Dash Timer")
+
+[node name="Dashing" type="Node" parent="State Machine" unique_id=733321967 node_paths=PackedStringArray("animated_sprite", "cooldown_timer")]
+script = ExtResource("13_ac267")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+cooldown_timer = NodePath("../../Dash Timer")
+
+[node name="Hit" type="Node" parent="State Machine" unique_id=1097171777]
