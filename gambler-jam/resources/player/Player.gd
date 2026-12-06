@@ -4,7 +4,7 @@ class_name Player
 @export var state_machine: State_Machine
 
 func movement_inputs_check() -> Vector2:
-	var input_vector = Input.get_vector("left","right","up","down").normalized()
+	var input_vector = Input.get_vector("left","right","up","down")
 	return input_vector
 	
 func is_inputing_movement() -> bool:

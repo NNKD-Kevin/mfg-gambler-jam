@@ -4,24 +4,46 @@ extends State
 @export var animated_sprite: AnimatedSprite2D
 @export var cooldown_timer: Timer
 
-const dash_period = 0.07
-const dash_strength: float = 600.0
+const dash_duration: float = 0.08
+const dash_speed: float = 900.0
+const dash_acceleration: float = 6000.0
+const dash_friction: float = 4500.0
+const exit_speed: float = 150.0
 
-var dash_vector: Vector2
+var dash_direction: Vector2 = Vector2.ZERO
 var dash_timer: float
 
 func on_enter() -> void:
-	dash_vector = player.velocity.normalized() * dash_strength
+	var input_dir = player.movement_inputs_check()
+	
+	if input_dir != Vector2.ZERO:
+		dash_direction = input_dir
+	elif player.velocity != Vector2.ZERO:
+		dash_direction = player.velocity.normalized()
+	else:
+		dash_direction = (player.get_global_mouse_position() - player.global_position).normalized()
+	
 	cooldown_timer.start()
-	dash_timer = dash_period
+	dash_timer = dash_duration
+	
 	
 func on_physics_process(_delta: float) -> void:
 	dash_timer -= _delta
-	player.velocity = dash_vector
+	
+	var input_dir = player.movement_inputs_check()
+	
+	if dash_timer > 0:
+		player.velocity = player.velocity.move_toward(dash_direction * dash_speed, _delta * dash_acceleration)
+	else:
+		player.velocity = player.velocity.move_toward(input_dir * exit_speed, _delta * dash_friction)
+	
 	player.move_and_slide()
 
 func check_transit_condition() -> void:
-	if dash_timer <= 0:
-		transition.emit("Running")
+	if dash_timer <= 0 and player.velocity.length() <= exit_speed + 1.0:
+		if player.movement_inputs_check() != Vector2.ZERO:
+			transition.emit("Running")
+		else:
+			transition.emit("Idle")
 		
 	

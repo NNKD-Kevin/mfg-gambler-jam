@@ -73,16 +73,17 @@ position = Vector2(0, -8)
 shape = SubResource("CapsuleShape2D_1n3co")
 
 [node name="Dash Timer" type="Timer" parent="." unique_id=1585397908]
-wait_time = 2.0
+wait_time = 0.5
 one_shot = true
 
 [node name="State Machine" type="Node" parent="." unique_id=1470583767 node_paths=PackedStringArray("starting_state")]
 script = ExtResource("10_el7bj")
 starting_state = NodePath("Idle")
 
-[node name="Idle" type="Node" parent="State Machine" unique_id=1161907230 node_paths=PackedStringArray("animated_sprite")]
+[node name="Idle" type="Node" parent="State Machine" unique_id=1161907230 node_paths=PackedStringArray("animated_sprite", "dash_timer")]
 script = ExtResource("11_el7bj")
 animated_sprite = NodePath("../../AnimatedSprite2D")
+dash_timer = NodePath("../../Dash Timer")
 
 [node name="Running" type="Node" parent="State Machine" unique_id=452364170 node_paths=PackedStringArray("animated_sprite", "dash_timer")]
 script = ExtResource("12_hfb7j")
