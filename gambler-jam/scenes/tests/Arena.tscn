@@ -1,15 +1,52 @@
 [gd_scene format=3 uid="uid://k88vglsnvvu1"]
 
 [ext_resource type="PackedScene" uid="uid://cu0b5v7brx8k5" path="res://resources/player/Player.tscn" id="1_1n3co"]
+[ext_resource type="Script" uid="uid://bnha42a1j2l6l" path="res://scripts/game_control.gd" id="1_asxl4"]
 [ext_resource type="PackedScene" uid="uid://ceabbohcihk78" path="res://resources/short_range_enemy/short_range_enemy.tscn" id="2_asxl4"]
 [ext_resource type="PackedScene" uid="uid://cdw4rn6xtobs1" path="res://resources/short_range_enemy/test collison.tscn" id="3_eoj6i"]
 
 [node name="Arena" type="Node2D" unique_id=793993211]
+script = ExtResource("1_asxl4")
 
 [node name="Player" parent="." unique_id=1636907745 instance=ExtResource("1_1n3co")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=61693591]
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=574666731]
+
+[node name="Options" type="Panel" parent="CanvasLayer" unique_id=81703866]
+offset_left = 85.0
+offset_top = 56.0
+offset_right = 560.0
+offset_bottom = 274.0
+
+[node name="Button" type="Button" parent="CanvasLayer/Options" unique_id=1274648140]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 30.0
+offset_right = 114.0
+offset_bottom = 150.0
+
+[node name="Button2" type="Button" parent="CanvasLayer/Options" unique_id=2125900032]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 30.0
+offset_right = 228.0
+offset_bottom = 150.0
+
+[node name="Button3" type="Button" parent="CanvasLayer/Options" unique_id=1898548409]
+layout_mode = 0
+offset_left = 252.0
+offset_top = 32.0
+offset_right = 344.0
+offset_bottom = 151.0
+
+[node name="Button4" type="Button" parent="CanvasLayer/Options" unique_id=556647887]
+layout_mode = 0
+offset_left = 364.0
+offset_top = 31.0
+offset_right = 456.0
+offset_bottom = 152.0
 [node name="short_range_enemy" parent="." unique_id=1470165773 node_paths=PackedStringArray("player") instance=ExtResource("2_asxl4")]
 player = NodePath("../Player")
 
