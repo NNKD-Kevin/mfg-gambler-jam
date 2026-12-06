@@ -66,14 +66,15 @@ script = ExtResource("1_wtcdt")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=442969330]
 position = Vector2(0, -14)
 sprite_frames = SubResource("SpriteFrames_xrivr")
-animation = &"damaged"
+animation = &"running"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2009945130]
 position = Vector2(0, -8)
 shape = SubResource("CapsuleShape2D_1n3co")
 
 [node name="Dash Timer" type="Timer" parent="." unique_id=1585397908]
-wait_time = 3.0
+wait_time = 2.0
+one_shot = true
 
 [node name="State Machine" type="Node" parent="." unique_id=1470583767 node_paths=PackedStringArray("starting_state")]
 script = ExtResource("10_el7bj")
