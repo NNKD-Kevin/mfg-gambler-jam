@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://ceabbohcihk78"]
+
+[ext_resource type="Script" uid="uid://b1wlwfanmuw1i" path="res://resources/short_range_enemy/short_range_enemy.gd" id="1_1jhkj"]
+[ext_resource type="Texture2D" uid="uid://7in31a2mqdxq" path="res://resources/short_range_enemy/art/Orc_Walk.png" id="2_7hkyd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfwpv"]
+atlas = ExtResource("2_7hkyd")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a0oce"]
+atlas = ExtResource("2_7hkyd")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25ma0"]
+atlas = ExtResource("2_7hkyd")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jgt6"]
+atlas = ExtResource("2_7hkyd")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7510s"]
+atlas = ExtResource("2_7hkyd")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owbtn"]
+atlas = ExtResource("2_7hkyd")
+region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_806xb"]
+atlas = ExtResource("2_7hkyd")
+region = Rect2(600, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aciop"]
+atlas = ExtResource("2_7hkyd")
+region = Rect2(700, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1vivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vfwpv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a0oce")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25ma0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jgt6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7510s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owbtn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_806xb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aciop")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+size = Vector2(14, 16)
+
+[node name="short_range_enemy" type="CharacterBody2D" unique_id=1470165773]
+script = ExtResource("1_1jhkj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=269121719]
+sprite_frames = SubResource("SpriteFrames_1vivr")
+autoplay = "default"
+frame_progress = 0.0637019
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=235421857]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_1vivr")
