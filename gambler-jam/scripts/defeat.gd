@@ -34,3 +34,31 @@ func _ready() -> void:
 	glory.visible = false
 	button.visible = false
 	darken.play("lose_bad_darken")
+	darken_t.start()
+	
+func _on_darken_t_timeout() -> void:
+	silent.visible = true
+	silent_a.play("silent")
+	silent_t.start()
+	
+func _on_silent_t_timeout() -> void:
+	strength.visible = true
+	strength_a.play("strength")
+	strength_t.start()
+
+func _on_strength_t_timeout() -> void:
+	enough.visible = true
+	enough_a.play("enough")
+	enough_t.start()
+	
+func _on_enough_t_timeout() -> void:
+	defeat.visible = true
+	defeat_a.play("defeat")
+	defeat_t.start()
+
+func _on_defeat_t_timeout() -> void:
+	glory.visible = true
+	glory_t.start()
+
+func _on_glory_t_timeout() -> void:
+	button.visible = true
