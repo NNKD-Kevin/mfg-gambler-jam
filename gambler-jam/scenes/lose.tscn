@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dw3asrtjfk5ou"]
 
-[ext_resource type="Script" uid="uid://dxcley7ni6wr3" path="res://scripts/defeat.gd" id="1_10rtl"]
+[ext_resource type="Script" uid="uid://dxcley7ni6wr3" path="res://scripts/lose_scenes/defeat_1.gd" id="1_10rtl"]
 [ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://asset/Pix32.ttf" id="1_r6nsb"]
 [ext_resource type="FontFile" uid="uid://dv1b3wslrbo68" path="res://asset/Pixelout Personal Use Only.ttf" id="2_10rtl"]
 
@@ -272,6 +272,9 @@ libraries/ = SubResource("AnimationLibrary_sgf0w")
 wait_time = 5.0
 one_shot = true
 
+[node name="glory_t" type="Timer" parent="Strength" unique_id=1997507752]
+one_shot = true
+
 [node name="Enough" type="Label" parent="." unique_id=399996827]
 offset_left = 111.0
 offset_top = 159.0
@@ -319,9 +322,6 @@ theme_override_font_sizes/font_size = 40
 text = "Gloria Invicta no more."
 metadata/_edit_use_anchors_ = true
 
-[node name="glory_t" type="Timer" parent="Glory" unique_id=1997507752]
-one_shot = true
-
 [node name="Button" type="Button" parent="." unique_id=61985257]
 offset_left = 114.0
 offset_top = 225.0
@@ -338,6 +338,6 @@ text = "Take Revenge."
 [connection signal="timeout" from="ColorRect/darken_t" to="." method="_on_darken_t_timeout"]
 [connection signal="timeout" from="Silent/silent_t" to="." method="_on_silent_t_timeout"]
 [connection signal="timeout" from="Strength/strength_t" to="." method="_on_strength_t_timeout"]
+[connection signal="timeout" from="Strength/glory_t" to="." method="_on_glory_t_timeout"]
 [connection signal="timeout" from="Enough/enough_t" to="." method="_on_enough_t_timeout"]
 [connection signal="timeout" from="Defeat/defeat_t" to="." method="_on_defeat_t_timeout"]
-[connection signal="timeout" from="Glory/glory_t" to="." method="_on_glory_t_timeout"]
