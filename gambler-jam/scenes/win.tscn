@@ -1,0 +1,391 @@
+[gd_scene format=3 uid="uid://8d6p11seshdf"]
+
+[ext_resource type="Script" uid="uid://dwfj1yv0ev08a" path="res://scripts/lose_scenes/defeat_2.gd" id="1_iiocm"]
+[ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://asset/Pix32.ttf" id="2_yxbqr"]
+[ext_resource type="FontFile" uid="uid://dv1b3wslrbo68" path="res://asset/Pixelout Personal Use Only.ttf" id="3_tylv2"]
+
+[sub_resource type="Animation" id="Animation_o4tpo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_xh2ta"]
+resource_name = "darken"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cntbf"]
+_data = {
+&"RESET": SubResource("Animation_o4tpo"),
+&"darken": SubResource("Animation_xh2ta")
+}
+
+[sub_resource type="Animation" id="Animation_dit1o"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_bi6nq"]
+resource_name = "fallen"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t7vfj"]
+_data = {
+&"RESET": SubResource("Animation_dit1o"),
+&"fallen": SubResource("Animation_bi6nq")
+}
+
+[sub_resource type="Animation" id="Animation_l74t7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_52uih"]
+resource_name = "empire"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h541t"]
+_data = {
+&"RESET": SubResource("Animation_l74t7"),
+&"empire": SubResource("Animation_52uih")
+}
+
+[sub_resource type="Animation" id="Animation_vj435"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_sgd76"]
+resource_name = "might"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4pde8"]
+_data = {
+&"RESET": SubResource("Animation_vj435"),
+&"might": SubResource("Animation_sgd76")
+}
+
+[sub_resource type="Animation" id="Animation_26bec"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.83137256, 0.6862745, 0.21568628, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_lo02h"]
+resource_name = "rome"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.83137256, 0.6862745, 0.21568628, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x5l8w"]
+_data = {
+&"RESET": SubResource("Animation_26bec"),
+&"rome": SubResource("Animation_lo02h")
+}
+
+[sub_resource type="Animation" id="Animation_0k5ti"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.83137256, 0.6862745, 0.21568628, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_rjwi0"]
+resource_name = "victory"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.83137256, 0.6862745, 0.21568628, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sm3b2"]
+_data = {
+&"RESET": SubResource("Animation_0k5ti"),
+&"victory": SubResource("Animation_rjwi0")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ejki1"]
+bg_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 5
+shadow_offset = Vector2(-5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mxx0x"]
+bg_color = Color(0.20392157, 0.16078432, 0.023529412, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 5
+shadow_offset = Vector2(-5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aphvf"]
+bg_color = Color(0.5254902, 0.43137255, 0.12156863, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 5
+shadow_offset = Vector2(-5, 5)
+
+[node name="Lose 2" type="Node2D" unique_id=1092578819]
+script = ExtResource("1_iiocm")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1707560908]
+offset_left = -33.0
+offset_top = -27.0
+offset_right = 675.0
+offset_bottom = 401.0
+color = Color(1, 1, 1, 0)
+
+[node name="darken" type="AnimationPlayer" parent="ColorRect" unique_id=768903635]
+libraries/ = SubResource("AnimationLibrary_cntbf")
+
+[node name="darken_t" type="Timer" parent="ColorRect" unique_id=987269655]
+wait_time = 5.0
+one_shot = true
+
+[node name="fallen" type="Label" parent="." unique_id=1634692597]
+offset_left = 141.0
+offset_top = 160.0
+offset_right = 534.0
+offset_bottom = 201.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_yxbqr")
+theme_override_font_sizes/font_size = 40
+text = "The enemy has fallen."
+
+[node name="fallen_a" type="AnimationPlayer" parent="fallen" unique_id=1834912000]
+libraries/ = SubResource("AnimationLibrary_t7vfj")
+
+[node name="fallen_t" type="Timer" parent="fallen" unique_id=1631938090]
+wait_time = 5.0
+one_shot = true
+
+[node name="empire" type="Label" parent="." unique_id=2082096017]
+offset_left = 32.0
+offset_top = 159.0
+offset_right = 761.0
+offset_bottom = 210.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_tylv2")
+theme_override_font_sizes/font_size = 40
+text = "The empire has witnessed."
+
+[node name="empire_a" type="AnimationPlayer" parent="empire" unique_id=1131283626]
+libraries/ = SubResource("AnimationLibrary_h541t")
+
+[node name="empire_t" type="Timer" parent="empire" unique_id=219197774]
+wait_time = 5.0
+one_shot = true
+
+[node name="might" type="Label" parent="." unique_id=78086185]
+offset_left = 19.0
+offset_top = 166.0
+offset_right = 624.0
+offset_bottom = 206.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_tylv2")
+theme_override_font_sizes/font_size = 40
+text = "Your might knows no equal."
+
+[node name="might_a" type="AnimationPlayer" parent="might" unique_id=563929609]
+libraries/ = SubResource("AnimationLibrary_4pde8")
+
+[node name="might_t" type="Timer" parent="might" unique_id=896330090]
+wait_time = 5.0
+one_shot = true
+
+[node name="rome" type="Label" parent="." unique_id=1919532331]
+offset_left = 88.0
+offset_top = 162.0
+offset_right = 579.0
+offset_bottom = 202.0
+theme_override_colors/font_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+theme_override_fonts/font = ExtResource("3_tylv2")
+theme_override_font_sizes/font_size = 40
+text = "Rome shall remember."
+
+[node name="rome_a" type="AnimationPlayer" parent="rome" unique_id=8126166]
+libraries/ = SubResource("AnimationLibrary_x5l8w")
+
+[node name="rome_t" type="Timer" parent="rome" unique_id=1693567353]
+wait_time = 5.0
+one_shot = true
+
+[node name="victory" type="Label" parent="." unique_id=1777487287]
+offset_left = 30.0
+offset_top = 40.0
+offset_right = 619.0
+offset_bottom = 160.0
+theme_override_colors/font_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+theme_override_fonts/font = ExtResource("3_tylv2")
+theme_override_font_sizes/font_size = 120
+text = "INVICTUS!"
+
+[node name="victory_a" type="AnimationPlayer" parent="victory" unique_id=352007721]
+libraries/ = SubResource("AnimationLibrary_sm3b2")
+
+[node name="victory_t" type="Timer" parent="victory" unique_id=25694441]
+wait_time = 3.5
+one_shot = true
+
+[node name="triumph" type="Label" parent="." unique_id=135793159]
+offset_left = 200.0
+offset_top = 139.0
+offset_right = 473.0
+offset_bottom = 170.0
+theme_override_colors/font_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+theme_override_fonts/font = ExtResource("2_yxbqr")
+theme_override_font_sizes/font_size = 30
+text = "Glory shines on you"
+
+[node name="triumph_t" type="Timer" parent="triumph" unique_id=821235796]
+one_shot = true
+
+[node name="Button" type="Button" parent="." unique_id=1017848280]
+offset_left = 90.0
+offset_top = 207.0
+offset_right = 556.0
+offset_bottom = 313.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_tylv2")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_ejki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mxx0x")
+theme_override_styles/hover = SubResource("StyleBoxFlat_aphvf")
+text = "Replay"
+
+[connection signal="timeout" from="ColorRect/darken_t" to="." method="_on_darken_t_timeout"]
+[connection signal="timeout" from="fallen/fallen_t" to="." method="_on_fallen_t_timeout"]
+[connection signal="timeout" from="empire/empire_t" to="." method="_on_empire_t_timeout"]
+[connection signal="timeout" from="might/might_t" to="." method="_on_might_t_timeout"]
+[connection signal="timeout" from="rome/rome_t" to="." method="_on_rome_t_timeout"]
+[connection signal="timeout" from="victory/victory_t" to="." method="_on_victory_t_timeout"]
+[connection signal="timeout" from="triumph/triumph_t" to="." method="_on_triumph_t_timeout"]
