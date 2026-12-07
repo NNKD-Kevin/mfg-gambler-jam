@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cjdsr1xaejlky"]
 
-[ext_resource type="Script" uid="uid://d1i1w4an63dy6" path="res://scripts/AI/WDAI.gd" id="1_3emhq"]
+[ext_resource type="Script" uid="uid://d1i1w4an63dy6" path="res://scripts/AI/EnemyAI.gd" id="1_3emhq"]
 
 [node name="AITEST" type="Node2D" unique_id=507001354]
 

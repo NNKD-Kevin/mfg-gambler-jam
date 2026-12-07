@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://who04lbot561"]
+
+[ext_resource type="PackedScene" uid="uid://cc1pfiqire5sx" path="res://resources/tests/enemy/Enemy.tscn" id="1_gcona"]
+[ext_resource type="PackedScene" uid="uid://cu0b5v7brx8k5" path="res://resources/player/Player.tscn" id="2_ucrt7"]
+[ext_resource type="PackedScene" uid="uid://cdw4rn6xtobs1" path="res://resources/short_range_enemy/test collison.tscn" id="3_vki4p"]
+
+[node name="Arena2" type="Node2D" unique_id=655338879]
+y_sort_enabled = true
+
+[node name="Enemy" parent="." unique_id=749678852 node_paths=PackedStringArray("target") instance=ExtResource("1_gcona")]
+position = Vector2(-51, 25)
+target = NodePath("../Player")
+speed = 75.0
+
+[node name="Enemy2" parent="." unique_id=308840078 node_paths=PackedStringArray("target") instance=ExtResource("1_gcona")]
+position = Vector2(-83, -25)
+target = NodePath("../Player")
+
+[node name="Enemy3" parent="." unique_id=218144753 node_paths=PackedStringArray("target") instance=ExtResource("1_gcona")]
+position = Vector2(-30, -44)
+target = NodePath("../Player")
+
+[node name="Player" parent="." unique_id=1636907745 instance=ExtResource("2_ucrt7")]
+position = Vector2(120, 5)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1260352822]
+
+[node name="Node2D" parent="." unique_id=2060228293 groups=["OBSTACLE"] instance=ExtResource("3_vki4p")]
+position = Vector2(54, 57)
