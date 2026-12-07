@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://8n2uvr5e23jt"]
+
+[ext_resource type="Texture2D" uid="uid://devwcgsve8h5f" path="res://resources/tests/enemy/art/ogre_idle_anim_f0.png" id="1_mrg20"]
+[ext_resource type="Texture2D" uid="uid://d3wij23gqhel5" path="res://resources/tests/enemy/art/ogre_idle_anim_f1.png" id="2_6shhm"]
+[ext_resource type="Texture2D" uid="uid://pk0epbaoaux6" path="res://resources/tests/enemy/art/ogre_idle_anim_f2.png" id="3_4qah5"]
+[ext_resource type="Texture2D" uid="uid://bst0qi47kykv" path="res://resources/tests/enemy/art/ogre_idle_anim_f3.png" id="4_vre86"]
+[ext_resource type="Script" uid="uid://d1i1w4an63dy6" path="res://scripts/AI/EnemyAI.gd" id="5_u6seo"]
+[ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="6_6shhm"]
+[ext_resource type="Texture2D" uid="uid://dctg3uwdj2qpf" path="res://resources/tests/enemy/art/ogre_run_anim_f0.png" id="6_afpma"]
+[ext_resource type="Texture2D" uid="uid://jbgsy7gng83w" path="res://resources/tests/enemy/art/ogre_run_anim_f1.png" id="7_snvmm"]
+[ext_resource type="Texture2D" uid="uid://brjth0wc1fpcw" path="res://resources/tests/enemy/art/ogre_run_anim_f2.png" id="8_50rg3"]
+[ext_resource type="Texture2D" uid="uid://c0u1vguysf417" path="res://resources/tests/enemy/art/ogre_run_anim_f3.png" id="9_2hc2r"]
+[ext_resource type="Script" uid="uid://b1hfyqk4744ou" path="res://resources/tests/enemy/states/Chasing.gd" id="11_snvmm"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_mrg20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_6shhm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_4qah5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_vre86")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_afpma")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_snvmm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_50rg3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_2hc2r")
+}],
+"loop": 1,
+"name": &"running",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
+size = Vector2(12, 12)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_13qdw"]
+radius = 20.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=749678852 groups=["ENEMY"]]
+script = ExtResource("5_u6seo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=464126187]
+position = Vector2(0, -10)
+sprite_frames = SubResource("SpriteFrames_xrivr")
+animation = &"running"
+frame_progress = 0.29996297
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2016595529]
+shape = SubResource("RectangleShape2D_13qdw")
+
+[node name="personal_space" type="Area2D" parent="." unique_id=2013806158]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="personal_space" unique_id=1295590496]
+shape = SubResource("CircleShape2D_13qdw")
+
+[node name="State Machine" type="Node" parent="." unique_id=1936680902 node_paths=PackedStringArray("starting_state")]
+script = ExtResource("6_6shhm")
+starting_state = NodePath("Chasing")
+
+[node name="Chasing" type="Node" parent="State Machine" unique_id=587140035 node_paths=PackedStringArray("animated_sprite", "personal_space")]
+script = ExtResource("11_snvmm")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+personal_space = NodePath("../../personal_space")
+show_all_debug_rays = false
