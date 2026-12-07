@@ -1,7 +1,12 @@
 extends CharacterBody2D
 class_name Player
+@onready var weapon: AnimatedSprite2D = $weapon
 
 @export var state_machine: State_Machine
+var holding=null
+
+func _process(delta: float) -> void:
+	weapon.visible=holding!=null
 
 func movement_inputs_check() -> Vector2:
 	var input_vector = Input.get_vector("left","right","up","down")

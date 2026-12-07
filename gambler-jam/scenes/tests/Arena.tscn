@@ -8,9 +8,10 @@
 [node name="Arena" type="Node2D" unique_id=793993211]
 script = ExtResource("1_asxl4")
 
-[node name="Player" parent="." unique_id=1636907745 instance=ExtResource("1_1n3co")]
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=61693591]
+
+[node name="Player" parent="." unique_id=1636907745 instance=ExtResource("1_1n3co")]
+position = Vector2(0, 2)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=574666731]
 
@@ -19,6 +20,13 @@ offset_left = 85.0
 offset_top = 56.0
 offset_right = 560.0
 offset_bottom = 274.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Options" unique_id=1564806149]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -48.0
+offset_right = 470.0
+text = "grrgrgrgrgrgr"
 
 [node name="Button" type="Button" parent="CanvasLayer/Options" unique_id=1274648140]
 layout_mode = 0
@@ -47,7 +55,9 @@ offset_left = 364.0
 offset_top = 31.0
 offset_right = 456.0
 offset_bottom = 152.0
+
 [node name="short_range_enemy" parent="." unique_id=1470165773 node_paths=PackedStringArray("player") instance=ExtResource("2_asxl4")]
+position = Vector2(145, -14)
 player = NodePath("../Player")
 
 [node name="Node2D" parent="." unique_id=2060228293 instance=ExtResource("3_eoj6i")]

@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Stats="*uid://deufj6yd6ji4j"
+Data="*uid://c7tjd78a1miog"
 
 [display]
 

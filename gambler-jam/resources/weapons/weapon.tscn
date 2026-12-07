@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dhva2lrvsq07h"]
+
+[ext_resource type="Script" uid="uid://yos3wor3et28" path="res://resources/weapons/weapon.gd" id="1_w1ad6"]
+[ext_resource type="Texture2D" uid="uid://bblbr431kg1vx" path="res://resources/weapons/art/Armi Black png.png" id="1_xjiqn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjiqn"]
+atlas = ExtResource("1_xjiqn")
+region = Rect2(220, 0, 44, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sq0uj"]
+atlas = ExtResource("1_xjiqn")
+region = Rect2(440, 0, 40, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtwnc"]
+atlas = ExtResource("1_xjiqn")
+region = Rect2(123, 55, 41, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1ad6"]
+atlas = ExtResource("1_xjiqn")
+region = Rect2(88, 55, 44, 55)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1vivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjiqn")
+}],
+"loop": 1,
+"name": &"axe",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sq0uj")
+}],
+"loop": 1,
+"name": &"bow",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtwnc")
+}],
+"loop": 1,
+"name": &"spear",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w1ad6")
+}],
+"loop": 1,
+"name": &"sword",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+size = Vector2(32, 37)
+
+[node name="Weapon" type="Node2D" unique_id=2088647488]
+script = ExtResource("1_w1ad6")
+
+[node name="skin" type="AnimatedSprite2D" parent="." unique_id=2141221238]
+position = Vector2(-1, -9)
+sprite_frames = SubResource("SpriteFrames_1vivr")
+animation = &"bow"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=578292237]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1558748624]
+position = Vector2(-1, -1.5)
+shape = SubResource("RectangleShape2D_1vivr")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
