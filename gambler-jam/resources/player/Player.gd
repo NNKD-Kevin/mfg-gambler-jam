@@ -7,6 +7,9 @@ var holding=null
 
 func _process(delta: float) -> void:
 	weapon.visible=holding!=null
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("drop_weapon"):
+		holding=null
 
 func movement_inputs_check() -> Vector2:
 	var input_vector = Input.get_vector("left","right","up","down")
