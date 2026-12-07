@@ -8,7 +8,7 @@ const dash_duration: float = 0.08
 const dash_speed: float = 900.0
 const dash_acceleration: float = 6000.0
 const dash_friction: float = 4500.0
-const exit_speed: float = 50.0
+const exit_speed: float = 150.0
 
 var dash_direction: Vector2 = Vector2.ZERO
 var dash_timer: float
