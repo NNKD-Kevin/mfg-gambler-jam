@@ -57,10 +57,10 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_afpma"]
-size = Vector2(10, 14)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1n3co"]
+radius = 4.0
+height = 16.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1636907745 node_paths=PackedStringArray("state_machine") groups=["PLAYER"]]
 [sub_resource type="AtlasTexture" id="AtlasTexture_xjiqn"]
 atlas = ExtResource("10_85ffw")
 region = Rect2(220, 0, 44, 55)
@@ -114,16 +114,15 @@ animations = [{
 
 [node name="Player" type="CharacterBody2D" unique_id=1636907745]
 script = ExtResource("1_wtcdt")
-state_machine = NodePath("State Machine")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=442969330]
-position = Vector2(0, -5)
+position = Vector2(0, -14)
 sprite_frames = SubResource("SpriteFrames_xrivr")
-animation = &"idle"
+animation = &"running"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2009945130]
-position = Vector2(1, 1)
-shape = SubResource("RectangleShape2D_afpma")
+position = Vector2(0, -8)
+shape = SubResource("CapsuleShape2D_1n3co")
 
 [node name="weapon" type="AnimatedSprite2D" parent="." unique_id=2134516206]
 position = Vector2(5, -14)
