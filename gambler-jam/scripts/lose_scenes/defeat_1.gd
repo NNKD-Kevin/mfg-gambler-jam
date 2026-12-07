@@ -27,6 +27,7 @@ extends Node2D
 @onready var glory_t: Timer = $Glory/glory_t
 
 func _ready() -> void:
+	$Defeat.add_theme_color_override("font_color", Color.BLACK)
 	silent.visible = false
 	strength.visible = false
 	enough.visible = false
