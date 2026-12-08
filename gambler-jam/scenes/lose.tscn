@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://dxcley7ni6wr3" path="res://scripts/lose_scenes/defeat_1.gd" id="1_10rtl"]
 [ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://assets/Pix32.ttf" id="1_r6nsb"]
 [ext_resource type="FontFile" uid="uid://dv1b3wslrbo68" path="res://assets/Pixelout Personal Use Only.ttf" id="2_10rtl"]
+[ext_resource type="AudioStream" uid="uid://co4ubwu17wbui" path="res://assets/mixkit-cinematic-heartbeat-ambience-497.mp3" id="4_alj87"]
+[ext_resource type="AudioStream" uid="uid://dv0ovpka4m2ih" path="res://assets/lucadialessandro-cinematic-riser-boom-466922.mp3" id="5_r44po"]
+[ext_resource type="AudioStream" uid="uid://wmtp8k7fgohq" path="res://assets/sfxmint-horror-drone-25.mp3" id="6_yj0ov"]
 
 [sub_resource type="Animation" id="Animation_2rpso"]
 length = 0.001
@@ -272,9 +275,6 @@ libraries/ = SubResource("AnimationLibrary_sgf0w")
 wait_time = 5.0
 one_shot = true
 
-[node name="glory_t" type="Timer" parent="Strength" unique_id=1997507752]
-one_shot = true
-
 [node name="Enough" type="Label" parent="." unique_id=399996827]
 offset_left = 111.0
 offset_top = 159.0
@@ -322,6 +322,9 @@ theme_override_font_sizes/font_size = 40
 text = "Gloria Invicta no more."
 metadata/_edit_use_anchors_ = true
 
+[node name="glory_t" type="Timer" parent="Glory" unique_id=1997507752]
+one_shot = true
+
 [node name="Button" type="Button" parent="." unique_id=61985257]
 offset_left = 114.0
 offset_top = 225.0
@@ -335,9 +338,20 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_rvnve")
 theme_override_styles/hover = SubResource("StyleBoxFlat_dirp0")
 text = "Take Revenge."
 
+[node name="Sound" type="Node" parent="." unique_id=647755391]
+
+[node name="Heartbeat" type="AudioStreamPlayer2D" parent="Sound" unique_id=532253225]
+stream = ExtResource("4_alj87")
+
+[node name="Riser Boom" type="AudioStreamPlayer2D" parent="Sound" unique_id=632637269]
+stream = ExtResource("5_r44po")
+
+[node name="Drone" type="AudioStreamPlayer2D" parent="Sound" unique_id=463934920]
+stream = ExtResource("6_yj0ov")
+
 [connection signal="timeout" from="ColorRect/darken_t" to="." method="_on_darken_t_timeout"]
 [connection signal="timeout" from="Silent/silent_t" to="." method="_on_silent_t_timeout"]
 [connection signal="timeout" from="Strength/strength_t" to="." method="_on_strength_t_timeout"]
-[connection signal="timeout" from="Strength/glory_t" to="." method="_on_glory_t_timeout"]
 [connection signal="timeout" from="Enough/enough_t" to="." method="_on_enough_t_timeout"]
 [connection signal="timeout" from="Defeat/defeat_t" to="." method="_on_defeat_t_timeout"]
+[connection signal="timeout" from="Glory/glory_t" to="." method="_on_glory_t_timeout"]

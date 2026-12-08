@@ -25,6 +25,12 @@ extends Node2D
 @onready var enough_t: Timer = $Enough/enough_t
 @onready var defeat_t: Timer = $Defeat/defeat_t
 @onready var glory_t: Timer = $Glory/glory_t
+#sounds
+@onready var heartbeat: AudioStreamPlayer2D = $Sound/Heartbeat
+@onready var riser_boom: AudioStreamPlayer2D = $"Sound/Riser Boom"
+@onready var drone: AudioStreamPlayer2D = $Sound/Drone
+
+
 
 func _ready() -> void:
 	$Defeat.add_theme_color_override("font_color", Color.BLACK)
@@ -36,11 +42,13 @@ func _ready() -> void:
 	button.visible = false
 	darken.play("lose_bad_darken")
 	darken_t.start()
+	drone.play()
 	
 func _on_darken_t_timeout() -> void:
 	silent.visible = true
 	silent_a.play("silent")
 	silent_t.start()
+	riser_boom.play()
 	
 func _on_silent_t_timeout() -> void:
 	strength.visible = true
@@ -56,7 +64,7 @@ func _on_enough_t_timeout() -> void:
 	defeat.visible = true
 	defeat_a.play("defeat")
 	defeat_t.start()
-
+	heartbeat.play()
 func _on_defeat_t_timeout() -> void:
 	glory.visible = true
 	glory_t.start()

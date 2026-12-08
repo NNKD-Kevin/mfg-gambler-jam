@@ -26,6 +26,12 @@ extends Node2D
 @onready var victory_t: Timer = $victory/victory_t
 @onready var triumph_t: Timer = $triumph/triumph_t
 
+#sounds
+@onready var trumpet: AudioStreamPlayer2D = $Sounds/Trumpet
+@onready var drums: AudioStreamPlayer2D = $Sounds/Drums
+@onready var transition: AudioStreamPlayer2D = $Sounds/Transition
+@onready var applause: AudioStreamPlayer2D = $Sounds/Applause
+
 func _ready() -> void:
 	$rome.add_theme_color_override("font_color", Color.WHITE)
 	$victory.add_theme_color_override("font_color", Color.WHITE)
@@ -38,11 +44,13 @@ func _ready() -> void:
 	button.visible = false
 	darken.play("darken")
 	darken_t.start()
+	transition.play()
 
 func _on_darken_t_timeout() -> void:
 	fallen.visible = true
 	fallen_a.play("fallen")
 	fallen_t.start()
+	drums.play()
 
 func _on_fallen_t_timeout() -> void:
 	empire.visible = true
@@ -58,8 +66,10 @@ func _on_might_t_timeout() -> void:
 	rome.visible = true
 	rome_a.play("rome")
 	rome_t.start()
+	applause.play()
 
 func _on_rome_t_timeout() -> void:
+	trumpet.play()
 	victory.visible = true
 	victory_a.play("victory")
 	victory_t.start()
