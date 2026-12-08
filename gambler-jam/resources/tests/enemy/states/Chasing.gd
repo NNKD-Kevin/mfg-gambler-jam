@@ -9,13 +9,12 @@ extends State
 var player: Node2D
 var _debug_lines: Array[Line2D] = []
 
-var SPEED: float = 50.0
+const SPEED: float = 50.0
 var turn_speed: float = 4.0
 
 
 func on_enter() -> void:
 	player = enemy.target
-	SPEED = enemy.speed
 
 	_setup_debug_rays()
 
@@ -52,21 +51,6 @@ func on_physics_process(_delta: float) -> void:
 
 	_update_debug_rays(weights)
 
-	var canidate_weights: Array[float] = weights.duplicate()
-	var chosen_dir: Vector2 = Vector2.ZERO
-
-	while not canidate_weights.is_empty():
-		var best_idx: int = EnemyAI.get_highest_index(canidate_weights)
-		if best_idx < 0: #-1 basically
-			break
-
-		var dir: Vector2 = EnemyAI.get_direction_of_index(best_idx)
-		if not enemy.is_direction_obstructed_triple(enemy, dir):
-			chosen_dir = dir
-			break
-
-		canidate_weights[best_idx] = -INF #nothing can be smaller
-
 	var vel: Vector2 = enemy.velocity
 	var steer_dir: Vector2 = chosen_dir
 
@@ -93,7 +77,7 @@ func _update_debug_rays(weights: Array[float]) -> void:
 		var ray_line: Line2D = _debug_lines[i]
 		ray_line.visible = show_all_debug_rays
 
-		var dir: Vector2 = EnemyAI.get_direction_of_index(i)
+		var dir: Vector2 = EnemyAIUtils.get_direction_of_index(i)
 		var w: float = weights[i] if i < weights.size() else 0.0
 		var mag: float = clampf(absf(w), 0.0, 1.0)
 		var len_px: float = mag * debug_ray_max_length
@@ -107,63 +91,3 @@ func _update_debug_rays(weights: Array[float]) -> void:
 			ray_line.default_color = Color(0.1, 0.9, 0.2, 0.9)
 		else:
 			ray_line.default_color = Color(0.95, 0.2, 0.2, 0.9)
-
-
-func combine_weights_normalized(w1: Array[float], w2: Array[float]) -> Array[float]:
-	var combined_weights: Array[float] = []
-	combined_weights.resize(16)
-
-	for i in range(16):
-		combined_weights[i] = w1[i] + w2[i]
-
-	combined_weights = EnemyAI.normalize_array_neg1_1(combined_weights)
-
-	return combined_weights
-
-
-func get_chase_weights(target: Node2D) -> Array[float]:
-	var weights: Array[float] = []
-	weights.resize(16)
-	weights.fill(0.0)
-
-	var target_vector: Vector2 = target.global_position - enemy.global_position
-	if target_vector.is_zero_approx():
-		return weights
-
-	var target_direction: Vector2 = target_vector.normalized()
-
-	for i in range(16):
-		var direction: Vector2 = EnemyAI.get_direction_of_index(i)
-		var dot: float = direction.dot(target_direction)
-		weights[i] = 1.0 - abs(dot)
-
-	return weights
-
-
-func get_avoid_weights() -> Array[float]:
-	var weights: Array[float] = []
-	weights.resize(16)
-	weights.fill(0.0)
-
-	if !personal_space or !is_instance_valid(personal_space):
-		return weights
-
-	for body: Node2D in personal_space.get_overlapping_bodies():
-		if body == enemy or body == self:
-			continue
-		if not body.is_in_group("ENEMY"):
-			continue
-
-		
-		var target_vector: Vector2 = body.global_position - enemy.global_position
-		if target_vector.is_zero_approx():
-			continue
-
-		var target_direction: Vector2 = target_vector.normalized()
-
-		for i in range(16):
-			var direction: Vector2 = EnemyAI.get_direction_of_index(i)
-			var dot: float = direction.dot(target_direction)
-			weights[i] += 1.0 - absf(dot + 0.65)
-
-	return weights
