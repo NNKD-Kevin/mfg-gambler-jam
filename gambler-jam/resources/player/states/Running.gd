@@ -18,7 +18,7 @@ func on_physics_process(_delta: float) -> void:
 	else:
 		animated_sprite.flip_h = false
 	
-	var direction: Vector2 = player.movement_inputs_check()
+	var direction: Vector2 = GameInputUtils.movement_inputs()
 	var v = player.velocity
 	
 	if direction != Vector2.ZERO:
@@ -30,7 +30,7 @@ func on_physics_process(_delta: float) -> void:
 	player.move_and_slide()
 	
 func check_transit_condition() -> void:
-	if dash_timer.is_stopped() and Input.is_action_just_pressed("dash"):
+	if dash_timer.is_stopped() and GameInputUtils.dash_check():
 		transition.emit("Dashing")
 	if player.velocity == Vector2.ZERO:
 		transition.emit("Idle")

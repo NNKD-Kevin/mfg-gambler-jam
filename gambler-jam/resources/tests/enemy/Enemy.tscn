@@ -10,9 +10,11 @@
 [ext_resource type="Texture2D" uid="uid://jbgsy7gng83w" path="res://resources/tests/enemy/art/ogre_run_anim_f1.png" id="7_snvmm"]
 [ext_resource type="Texture2D" uid="uid://brjth0wc1fpcw" path="res://resources/tests/enemy/art/ogre_run_anim_f2.png" id="8_50rg3"]
 [ext_resource type="Texture2D" uid="uid://c0u1vguysf417" path="res://resources/tests/enemy/art/ogre_run_anim_f3.png" id="9_2hc2r"]
+[ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon and hitbox/Hurtbox.gd" id="10_4l7mc"]
 [ext_resource type="Script" uid="uid://bjd1cei3jp3rc" path="res://resources/tests/enemy/states/Retreating.gd" id="10_50rg3"]
 [ext_resource type="Script" uid="uid://b1hfyqk4744ou" path="res://resources/tests/enemy/states/Chasing.gd" id="11_snvmm"]
 [ext_resource type="Script" uid="uid://dm6h5cxoi0osp" path="res://resources/tests/enemy/states/Strafing.gd" id="12_50rg3"]
+[ext_resource type="Script" uid="uid://bht5tyfo2onm5" path="res://resources/tests/enemy/states/Hurting.gd" id="15_h781b"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
 animations = [{
@@ -54,11 +56,16 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
 size = Vector2(12, 12)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b1lj4"]
+size = Vector2(22, 28)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_13qdw"]
 radius = 20.0
 
-[node name="Enemy" type="CharacterBody2D" unique_id=749678852 groups=["ENEMY"]]
+[node name="Enemy" type="CharacterBody2D" unique_id=749678852 node_paths=PackedStringArray("state_machine", "hurtbox") groups=["ENEMY"]]
 script = ExtResource("5_u6seo")
+state_machine = NodePath("State Machine")
+hurtbox = NodePath("Hurtbox")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=464126187]
 position = Vector2(0, -10)
@@ -68,6 +75,14 @@ frame_progress = 0.4227681
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2016595529]
 shape = SubResource("RectangleShape2D_13qdw")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=843478414]
+collision_layer = 2
+script = ExtResource("10_4l7mc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1305824544]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_b1lj4")
 
 [node name="personal_space" type="Area2D" parent="." unique_id=2013806158]
 
@@ -92,3 +107,7 @@ personal_space = NodePath("../../personal_space")
 script = ExtResource("10_50rg3")
 animated_sprite = NodePath("../../AnimatedSprite2D")
 personal_space = NodePath("../../personal_space")
+
+[node name="Hurting" type="Node" parent="State Machine" unique_id=1438317629 node_paths=PackedStringArray("animated_sprite")]
+script = ExtResource("15_h781b")
+animated_sprite = NodePath("../../AnimatedSprite2D")

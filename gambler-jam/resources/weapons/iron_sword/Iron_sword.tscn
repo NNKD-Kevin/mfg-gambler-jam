@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://b6bm7wy3rc83t"]
+
+[ext_resource type="Script" uid="uid://c5rg5uamhby5j" path="res://scripts/weapon and hitbox/Weapon.gd" id="1_27sab"]
+[ext_resource type="Texture2D" uid="uid://cqbmrv8ci1tsw" path="res://resources/weapons/iron_sword/iron_sword.png" id="1_sgms3"]
+
+[sub_resource type="Animation" id="Animation_27sab"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hitbox:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_8hre7"]
+resource_name = "attack"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hitbox:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.6, 1),
+"update": 0,
+"values": [-0.7853982, 0.7853982]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ihtsp"]
+_data = {
+&"RESET": SubResource("Animation_27sab"),
+&"attack": SubResource("Animation_8hre7")
+}
+
+[node name="Iron_Sword" type="Node2D" unique_id=1147053055 node_paths=PackedStringArray("anim_player", "hitbox")]
+script = ExtResource("1_27sab")
+anim_player = NodePath("AnimationPlayer")
+anim_name = &"attack"
+hitbox = NodePath("Hitbox")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=245749936]
+collision_mask = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Hitbox" unique_id=317081363]
+position = Vector2(22, 0)
+rotation = 0.7853982
+texture = ExtResource("1_sgms3")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hitbox" unique_id=741963102]
+polygon = PackedVector2Array(15, 3, 15, -3, 41, -3, 44, 0, 41, 3)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=111242659]
+libraries/ = SubResource("AnimationLibrary_ihtsp")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dueaiyeqm0t78"
-path="res://.godot/imported/Orc_Attack01.png-0137c4889668e89c52f202177395b0dd.ctex"
+uid="uid://cqbmrv8ci1tsw"
+path="res://.godot/imported/iron_sword.png-b1b1f6d6beb0896bf636d3f6e992bfdf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/short_range_enemy/art/Orc_Attack01.png"
-dest_files=["res://.godot/imported/Orc_Attack01.png-0137c4889668e89c52f202177395b0dd.ctex"]
+source_file="res://resources/weapons/iron_sword/iron_sword.png"
+dest_files=["res://.godot/imported/iron_sword.png-b1b1f6d6beb0896bf636d3f6e992bfdf.ctex"]
 
 [params]
 
