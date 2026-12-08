@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://8d6p11seshdf"]
 
 [ext_resource type="Script" uid="uid://dwfj1yv0ev08a" path="res://scripts/lose_scenes/defeat_2.gd" id="1_iiocm"]
-[ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://asset/Pix32.ttf" id="2_yxbqr"]
-[ext_resource type="FontFile" uid="uid://dv1b3wslrbo68" path="res://asset/Pixelout Personal Use Only.ttf" id="3_tylv2"]
+[ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://assets/Pix32.ttf" id="2_yxbqr"]
+[ext_resource type="FontFile" uid="uid://dv1b3wslrbo68" path="res://assets/Pixelout Personal Use Only.ttf" id="3_tylv2"]
 
 [sub_resource type="Animation" id="Animation_o4tpo"]
 length = 0.001

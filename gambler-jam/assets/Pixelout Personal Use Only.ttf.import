@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://dv1b3wslrbo68"
-path="res://.godot/imported/Pixelout Personal Use Only.ttf-ad264f1e025797ffbec6bf2a38530cce.fontdata"
+path="res://.godot/imported/Pixelout Personal Use Only.ttf-e3df324d7aaf6c0aa769a9fd03aa5175.fontdata"
 
 [deps]
 
-source_file="res://asset/Pixelout Personal Use Only.ttf"
-dest_files=["res://.godot/imported/Pixelout Personal Use Only.ttf-ad264f1e025797ffbec6bf2a38530cce.fontdata"]
+source_file="res://assets/Pixelout Personal Use Only.ttf"
+dest_files=["res://.godot/imported/Pixelout Personal Use Only.ttf-e3df324d7aaf6c0aa769a9fd03aa5175.fontdata"]
 
 [params]
 

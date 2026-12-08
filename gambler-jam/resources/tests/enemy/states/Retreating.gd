@@ -6,7 +6,7 @@ extends State
 
 var player: Node2D
 
-const SPEED: float = 50.0
+const SPEED: float = 75.0
 const TURN_SPEED: float = 8.0
 
 var safe_distance: float

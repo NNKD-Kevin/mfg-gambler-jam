@@ -30,7 +30,7 @@ func on_physics_process(_delta: float) -> void:
 	
 	#get context behavior
 	var w1: Array[float] = Behaviors.strafe(player, enemy, side_bias)
-	var w2: Array[float] = Behaviors.avoid_group(enemy, "ENEMY", personal_space)
+	var w2: Array[float] = Behaviors.avoid_group(enemy, "ENEMY", personal_space, 0.0, 1.5)
 	var combined: Array[float] = EnemyAIUtils.sum_float_arrays(w1, w2)
 	combined = EnemyAIUtils.normalize_array_neg1_1(combined)
 	
