@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://who04lbot561"]
 
-[ext_resource type="PackedScene" uid="uid://cc1pfiqire5sx" path="res://resources/tests/enemy/Enemy.tscn" id="1_gcona"]
+[ext_resource type="PackedScene" uid="uid://8n2uvr5e23jt" path="res://resources/tests/enemy/Enemy.tscn" id="1_gcona"]
 [ext_resource type="PackedScene" uid="uid://cu0b5v7brx8k5" path="res://resources/player/Player.tscn" id="2_ucrt7"]
 [ext_resource type="PackedScene" uid="uid://cdw4rn6xtobs1" path="res://resources/short_range_enemy/test collison.tscn" id="3_vki4p"]
 
@@ -20,8 +20,9 @@ target = NodePath("../Player")
 position = Vector2(-30, -44)
 target = NodePath("../Player")
 
-[node name="Player" parent="." unique_id=1636907745 instance=ExtResource("2_ucrt7")]
+[node name="Player" parent="." unique_id=1636907745 node_paths=PackedStringArray("state_machine") groups=["PLAYER"] instance=ExtResource("2_ucrt7")]
 position = Vector2(120, 5)
+state_machine = NodePath("State Machine")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1260352822]
 

@@ -135,7 +135,7 @@ func get_chase_weights(target: Node2D) -> Array[float]:
 	for i in range(16):
 		var direction: Vector2 = EnemyAI.get_direction_of_index(i)
 		var dot: float = direction.dot(target_direction)
-		weights[i] = dot
+		weights[i] = 1.0 - abs(dot)
 
 	return weights
 
