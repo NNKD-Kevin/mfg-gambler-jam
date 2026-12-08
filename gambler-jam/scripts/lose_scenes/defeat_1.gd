@@ -8,6 +8,7 @@ extends Node2D
 @onready var defeat: Label = $Defeat
 @onready var glory: Label = $Glory
 @onready var button: Button = $Button
+@onready var skip: Button = $Skip
 
 #animation 
 @onready var darken: AnimationPlayer = $ColorRect/darken
@@ -71,3 +72,21 @@ func _on_defeat_t_timeout() -> void:
 
 func _on_glory_t_timeout() -> void:
 	button.visible = true
+
+
+func _on_skip_pressed() -> void:
+	silent.visible = false
+	strength.visible = false
+	enough.visible = false
+	silent_t.stop()
+	strength_t.stop()
+	enough_t.stop()
+	heartbeat.play()
+	riser_boom.stop()
+	darken_t.stop()
+	defeat.visible = true
+	$Defeat.add_theme_color_override("font_color", Color.html("A41720"))
+	$ColorRect.add_theme_color_override("font_color", Color.BLACK)
+	glory.visible = true
+	button.visible = true
+	skip.visible = false

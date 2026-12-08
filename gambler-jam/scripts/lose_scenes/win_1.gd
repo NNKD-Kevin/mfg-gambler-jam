@@ -8,6 +8,8 @@ extends Node2D
 @onready var victory: Label = $victory
 @onready var triumph: Label = $triumph
 @onready var button: Button = $Button
+@onready var skip: Button = $Skip
+
 
 #animations
 @onready var darken: AnimationPlayer = $ColorRect/darken
@@ -42,6 +44,7 @@ func _ready() -> void:
 	victory.visible = false
 	triumph.visible = false
 	button.visible = false
+	skip.visible = true
 	darken.play("darken")
 	darken_t.start()
 	transition.play()
@@ -80,3 +83,27 @@ func _on_victory_t_timeout() -> void:
 	
 func _on_triumph_t_timeout() -> void:
 	button.visible = true
+	
+
+
+func _on_skip_pressed() -> void:
+	fallen.visible = false
+	$victory.add_theme_color_override("font_color", Color.html("D4Af37"))
+	empire.visible = false
+	might.visible = false
+	rome.visible = false
+	victory.visible = true
+	triumph.visible = true
+	button.visible = true
+	fallen_t.stop()
+	empire_t.stop()
+	might_t.stop()
+	rome_t.stop()
+	victory_t.stop()
+	triumph_t.stop()
+	applause.stop()
+	transition.stop()
+	trumpet.play()
+	drums.stop()
+	skip.visible = false
+	

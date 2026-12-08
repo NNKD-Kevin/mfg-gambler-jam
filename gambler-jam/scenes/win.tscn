@@ -260,6 +260,12 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_size = 5
 shadow_offset = Vector2(-5, 5)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ejki1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iqkd1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eeo6d"]
+
 [node name="Lose 2" type="Node2D" unique_id=1092578819]
 script = ExtResource("1_iiocm")
 
@@ -402,6 +408,20 @@ stream = ExtResource("6_531e2")
 [node name="Applause" type="AudioStreamPlayer2D" parent="Sounds" unique_id=332170186]
 stream = ExtResource("7_4826q")
 
+[node name="Skip" type="Button" parent="." unique_id=1623038521]
+offset_left = 556.0
+offset_top = 332.0
+offset_right = 641.0
+offset_bottom = 359.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.53171283, 0.5317128, 0.5317127, 1)
+theme_override_colors/font_hover_color = Color(0.24356923, 0.24356923, 0.24356923, 1)
+theme_override_fonts/font = ExtResource("3_5vxan")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ejki1")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_iqkd1")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_eeo6d")
+text = "Skip >>>"
+
 [connection signal="timeout" from="ColorRect/darken_t" to="." method="_on_darken_t_timeout"]
 [connection signal="timeout" from="fallen/fallen_t" to="." method="_on_fallen_t_timeout"]
 [connection signal="timeout" from="empire/empire_t" to="." method="_on_empire_t_timeout"]
@@ -409,3 +429,4 @@ stream = ExtResource("7_4826q")
 [connection signal="timeout" from="rome/rome_t" to="." method="_on_rome_t_timeout"]
 [connection signal="timeout" from="victory/victory_t" to="." method="_on_victory_t_timeout"]
 [connection signal="timeout" from="triumph/triumph_t" to="." method="_on_triumph_t_timeout"]
+[connection signal="pressed" from="Skip" to="." method="_on_skip_pressed"]

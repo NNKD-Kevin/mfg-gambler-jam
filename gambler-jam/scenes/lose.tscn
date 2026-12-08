@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dw3asrtjfk5ou"]
 
 [ext_resource type="Script" uid="uid://dxcley7ni6wr3" path="res://scripts/lose_scenes/defeat_1.gd" id="1_10rtl"]
-[ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://assets/Pix32.ttf" id="1_r6nsb"]
-[ext_resource type="FontFile" uid="uid://dv1b3wslrbo68" path="res://assets/Pixelout Personal Use Only.ttf" id="2_10rtl"]
-[ext_resource type="AudioStream" uid="uid://co4ubwu17wbui" path="res://assets/mixkit-cinematic-heartbeat-ambience-497.mp3" id="4_alj87"]
-[ext_resource type="AudioStream" uid="uid://dv0ovpka4m2ih" path="res://assets/lucadialessandro-cinematic-riser-boom-466922.mp3" id="5_r44po"]
-[ext_resource type="AudioStream" uid="uid://wmtp8k7fgohq" path="res://assets/sfxmint-horror-drone-25.mp3" id="6_yj0ov"]
+[ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://assets/fonts/Pix32.ttf" id="1_r6nsb"]
+[ext_resource type="FontFile" uid="uid://dv1b3wslrbo68" path="res://assets/fonts/Pixelout Personal Use Only.ttf" id="2_10rtl"]
+[ext_resource type="AudioStream" uid="uid://co4ubwu17wbui" path="res://assets/losing sounds/mixkit-cinematic-heartbeat-ambience-497.mp3" id="4_alj87"]
+[ext_resource type="AudioStream" uid="uid://dv0ovpka4m2ih" path="res://assets/losing sounds/lucadialessandro-cinematic-riser-boom-466922.mp3" id="5_r44po"]
+[ext_resource type="AudioStream" uid="uid://wmtp8k7fgohq" path="res://assets/losing sounds/sfxmint-horror-drone-25.mp3" id="6_yj0ov"]
 
 [sub_resource type="Animation" id="Animation_2rpso"]
 length = 0.001
@@ -222,6 +222,12 @@ shadow_color = Color(0.19793725, 0.19793722, 0.19793722, 1)
 shadow_size = 5
 shadow_offset = Vector2(-5, 5)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eeo6d"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_alj87"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r44po"]
+
 [node name="LoseBad" type="Node2D" unique_id=361160478]
 script = ExtResource("1_10rtl")
 
@@ -349,9 +355,24 @@ stream = ExtResource("5_r44po")
 [node name="Drone" type="AudioStreamPlayer2D" parent="Sound" unique_id=463934920]
 stream = ExtResource("6_yj0ov")
 
+[node name="Skip" type="Button" parent="." unique_id=67759370]
+offset_left = 553.0
+offset_top = 331.0
+offset_right = 626.0
+offset_bottom = 351.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.2508181, 0.25081813, 0.2508181, 1)
+theme_override_colors/font_hover_color = Color(0.3943526, 0.39435264, 0.39435363, 1)
+theme_override_fonts/font = ExtResource("2_10rtl")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_eeo6d")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_alj87")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_r44po")
+text = "Skip >>>"
+
 [connection signal="timeout" from="ColorRect/darken_t" to="." method="_on_darken_t_timeout"]
 [connection signal="timeout" from="Silent/silent_t" to="." method="_on_silent_t_timeout"]
 [connection signal="timeout" from="Strength/strength_t" to="." method="_on_strength_t_timeout"]
 [connection signal="timeout" from="Enough/enough_t" to="." method="_on_enough_t_timeout"]
 [connection signal="timeout" from="Defeat/defeat_t" to="." method="_on_defeat_t_timeout"]
 [connection signal="timeout" from="Glory/glory_t" to="." method="_on_glory_t_timeout"]
+[connection signal="pressed" from="Skip" to="." method="_on_skip_pressed"]
