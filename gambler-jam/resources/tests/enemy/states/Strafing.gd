@@ -1,0 +1,52 @@
+extends State
+
+@onready var enemy: EnemyAI = owner
+@export var animated_sprite: AnimatedSprite2D
+@export var personal_space: Area2D
+
+var player: Node2D
+
+const SPEED: float = 50.0
+const TURN_SPEED: float = 4.0
+
+var side_bias: float
+var distance_return_to_chase: float
+var distance_retreat: float
+
+func on_enter() -> void:
+	player = enemy.target
+	side_bias = -0.5 if randf() < 0.5 else 0.5
+	var current_distance: float = enemy.global_position.distance_to(player.global_position)
+	distance_return_to_chase = current_distance + randf_range(30.0, 50.0)
+	distance_retreat = randf_range(40.0, 50.0)
+
+func on_physics_process(_delta: float) -> void:
+	animated_sprite.play("running")
+
+	if player.global_position.x < enemy.global_position.x:
+		animated_sprite.flip_h = true
+	else:
+		animated_sprite.flip_h = false
+	
+	#get context behavior
+	var w1: Array[float] = Behaviors.strafe(player, enemy, side_bias)
+	var w2: Array[float] = Behaviors.avoid_group(enemy, "ENEMY", personal_space, 0.0, 1.5)
+	var combined: Array[float] = EnemyAIUtils.sum_float_arrays(w1, w2)
+	combined = EnemyAIUtils.normalize_array_neg1_1(combined)
+	
+	
+	#movement
+	var chosen_dir: Vector2 = EnemyAIUtils.get_best_unobstructed_path(enemy, combined)
+	var steer_dir: Vector2 = EnemyAIUtils.steer_towards(enemy, chosen_dir, TURN_SPEED, _delta)
+
+	enemy.velocity = steer_dir * SPEED
+	enemy.move_and_slide()
+
+func check_transit_condition() -> void:
+	var distance_to_player: float = enemy.global_position.distance_to(player.global_position)
+	if distance_to_player <= distance_retreat:
+		transition.emit("Retreating")
+	elif distance_to_player >= distance_return_to_chase:
+		transition.emit("Chasing")
+	
+	

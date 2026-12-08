@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cnqlv3x1dmbhw"
-path="res://.godot/imported/wall_mid.png-1785a952423237a59d52cfd95015ef72.ctex"
+uid="uid://brjth0wc1fpcw"
+path="res://.godot/imported/ogre_run_anim_f2.png-38ca9c5a799219006770bfd0f7f0988a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/wall_mid.png"
-dest_files=["res://.godot/imported/wall_mid.png-1785a952423237a59d52cfd95015ef72.ctex"]
+source_file="res://resources/tests/enemy/art/ogre_run_anim_f2.png"
+dest_files=["res://.godot/imported/ogre_run_anim_f2.png-38ca9c5a799219006770bfd0f7f0988a.ctex"]
 
 [params]
 
