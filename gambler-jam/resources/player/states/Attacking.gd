@@ -2,8 +2,8 @@ extends State
 
 @onready var player: Player = owner
 
-const DURATION: float = 0.2
-const PUSH_FORCE: float = 150.0
+const DURATION: float = 0.25
+const PUSH_FORCE: float = 200.0
 const FRICTION: float = 1200.0
 
 var timer: float = 0.0
