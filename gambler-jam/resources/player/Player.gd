@@ -3,7 +3,7 @@ class_name Player
 #@onready var weapon: AnimatedSprite2D = $weapon
 #
 @export var state_machine: State_Machine
-@export var starting_weapon: Weapon_resource
+@export var starting_weapon: Item_resource
 
 var attributes: AttributeSet
 
@@ -11,7 +11,7 @@ func _ready() -> void:
 	attributes = AttributeSet.new()
 	equip_weapon(starting_weapon)
 
-func equip_weapon(weapon: Weapon_resource) -> void:
+func equip_weapon(weapon: Item_resource) -> void:
 	for child: Node2D in $WeaponHolder.get_children():
 		child.queue_free()
 	if not weapon or not weapon.packed_scene:
