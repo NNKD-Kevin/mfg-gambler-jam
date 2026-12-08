@@ -29,5 +29,6 @@ func on_physics_process(delta: float) -> void:
 func check_transit_condition() -> void:
 	if timer <= 0.0:
 		if enemy.health <= 0:
+			print("hello")
 			enemy.queue_free()
 		transition.emit("Retreating")

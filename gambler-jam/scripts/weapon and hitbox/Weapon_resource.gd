@@ -1,7 +1,8 @@
 extends Resource
-class_name Weapon_resource
+class_name Item_resource
 
 @export var name: String = "Unnamed"
+@export var is_weapon: bool = true
 @export var description: String = "none?! pretty bland weapon ain't it?"
 @export var packed_scene: PackedScene
 @export var display_textures: SpriteFrames

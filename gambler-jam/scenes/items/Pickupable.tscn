@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://d03sxo561aqoo"]
+
+[ext_resource type="Script" uid="uid://55upefrnajlv" path="res://scripts/weapon and hitbox/Pickupable.gd" id="1_3732r"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
+radius = 12.0
+
+[sub_resource type="Animation" id="Animation_6phij"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HoverRegion:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_emhbh"]
+resource_name = "floating"
+length = 3.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HoverRegion:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.6, 2.4, 3.2),
+"transitions": PackedFloat32Array(0.5, 1.5, 0.5, 1.5, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -5), Vector2(0, 0), Vector2(0, 5), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wyggo"]
+_data = {
+&"RESET": SubResource("Animation_6phij"),
+&"floating": SubResource("Animation_emhbh")
+}
+
+[node name="Pickupable" type="Node2D" unique_id=772774600]
+script = ExtResource("1_3732r")
+
+[node name="HoverRegion" type="Area2D" parent="." unique_id=1951388319]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="HoverRegion" unique_id=1213324304]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HoverRegion" unique_id=1656650891]
+shape = SubResource("CircleShape2D_xrivr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=968608964]
+libraries/ = SubResource("AnimationLibrary_wyggo")
