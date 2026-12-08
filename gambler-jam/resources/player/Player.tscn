@@ -115,6 +115,8 @@ animations = [{
 [node name="Player" type="CharacterBody2D" unique_id=1636907745]
 script = ExtResource("1_wtcdt")
 
+[node name="WeaponHolder" type="Node2D" parent="." unique_id=1506018873]
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=442969330]
 position = Vector2(0, -14)
 sprite_frames = SubResource("SpriteFrames_xrivr")
@@ -152,5 +154,3 @@ dash_timer = NodePath("../../Dash Timer")
 script = ExtResource("13_ac267")
 animated_sprite = NodePath("../../AnimatedSprite2D")
 cooldown_timer = NodePath("../../Dash Timer")
-
-[node name="Hit" type="Node" parent="State Machine" unique_id=1097171777]
