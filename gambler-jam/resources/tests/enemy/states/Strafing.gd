@@ -17,8 +17,8 @@ func on_enter() -> void:
 	player = enemy.target
 	side_bias = -0.5 if randf() < 0.5 else 0.5
 	var current_distance: float = enemy.global_position.distance_to(player.global_position)
-	distance_return_to_chase = current_distance + randf_range(30.0, 50.0)
-	distance_retreat = randf_range(40.0, 50.0)
+	distance_return_to_chase = current_distance + randf_range(20.0, 40.0)
+	distance_retreat = randf_range(30.0, 40.0)
 
 func on_physics_process(_delta: float) -> void:
 	animated_sprite.play("running")

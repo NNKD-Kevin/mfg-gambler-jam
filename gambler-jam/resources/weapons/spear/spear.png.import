@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqbmrv8ci1tsw"
-path="res://.godot/imported/iron_sword.png-b1b1f6d6beb0896bf636d3f6e992bfdf.ctex"
+uid="uid://xnv06a07savk"
+path="res://.godot/imported/spear.png-27e61b939f5bbfe5fe5a47d1f30697f2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/weapons/iron_sword/iron_sword.png"
-dest_files=["res://.godot/imported/iron_sword.png-b1b1f6d6beb0896bf636d3f6e992bfdf.ctex"]
+source_file="res://resources/weapons/spear/spear.png"
+dest_files=["res://.godot/imported/spear.png-27e61b939f5bbfe5fe5a47d1f30697f2.ctex"]
 
 [params]
 

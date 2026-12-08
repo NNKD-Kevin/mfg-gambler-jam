@@ -4,10 +4,10 @@ extends Node2D
 var weapon=preload("res://resources/weapons/weapon.tscn")
 
 
-func _ready() -> void:
-	options.visible=false
-	for i in range(5):
-		spawn_weapon()
+#func _ready() -> void:
+	#options.visible=false
+	#for i in range(5):
+		#spawn_weapon()
 	
 func spawn_weapon():
 	var a=weapon.instantiate()

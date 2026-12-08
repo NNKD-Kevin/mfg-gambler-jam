@@ -1,42 +1,39 @@
 extends Node2D
 class_name Weapon
 
-var person: CharacterBody2D
+var _owner: CharacterBody2D
 
 signal attacked
 
 @export var anim_player: AnimationPlayer
 @export var anim_name: StringName
 @export var hitbox: Area2D
-@export var damage: float
 
 var is_attack_queued: bool = false
 var is_attacking: bool = false
-var p_attributes: AttributeSet
+var owner_attributes: AttributeSet
 var hurtbox_hit: Array[Node2D] = []
-
+var attributes: AttributeSet = AttributeSet.new()
 
 func _ready() -> void:
+	
+	load_stat()
+	
 	hitbox.monitoring = false
 	
-	if is_instance_valid(person) and "attributes" in person and person.attributes != null:
-		p_attributes = person.attributes
+	if is_instance_valid(_owner) and "attributes" in _owner and _owner.attributes != null:
+		owner_attributes = _owner.attributes
 	else:
-		p_attributes = AttributeSet.new()
+		owner_attributes = AttributeSet.new()
 	
 	hitbox.area_entered.connect(_on_hitbox_area_entered)
 	anim_player.animation_finished.connect(on_anim_finished)
 
-@warning_ignore("unused_parameter")
-func _physics_process(delta: float) -> void:
-	if Input.is_action_pressed("left_c"):
-		left_click()
-	elif Input.is_action_pressed("right_c"):
-		right_click()
+func load_stat():
+	attributes.clear_()
 
 func left_click():
-	if Input.is_action_just_pressed("left_c"):
-		request_attack()
+	pass
 
 func right_click():
 	pass
@@ -55,15 +52,16 @@ func attack():
 	
 	hitbox.monitoring = true
 	anim_player.play(anim_name)
-	
-	attacked.emit()
 
 func calculate_damage(critical: bool) -> float:
-	var base_damage: float = p_attributes.get_("damage")
-	var critical_damage: float = p_attributes.get_("critical")
+	var weapon_damage: float = attributes.get_("damage")
+	var owner_damage: float = owner_attributes.get_("damage")
+	var damage: float = weapon_damage + owner_damage
+	
 	if critical:
-		return (base_damage + damage) * critical_damage
-	return (base_damage + damage)
+		damage *= 1 + (owner_attributes.get_("critical_damage_%") + attributes.get_("critical_damage_%"))
+	
+	return damage
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if not (area is Hurtbox):
@@ -72,11 +70,24 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area in hurtbox_hit:
 		return
 		
+	if hurtbox_hit.is_empty():
+		attacked.emit()
+		
 	hurtbox_hit.append(area)
 
-	var is_crit = randf() * 100.0 <= p_attributes.get_("critical_chance")
+	var crit_chance = owner_attributes.get_("critical_chance") + attributes.get_("critical_chance")
+
+	var is_crit = randf() * 100.0 <= crit_chance
 	var dmg = calculate_damage(is_crit)
-	area.receive_hit(dmg, person)
+	
+	var kb: Vector2 = get_kb(area)
+	
+	area.receive_hit(dmg, kb, _owner)
+
+func get_kb(t: Node2D) -> Vector2:
+	var kb_force:float = (attributes.get_("knockback") + owner_attributes.get_("knockback")) * 64 #64 is an arbitrary value no need to worry
+	var kb_vector = (t.global_position - _owner.global_position).normalized() * kb_force
+	return kb_vector
 
 func on_anim_finished(fname: StringName):
 	if fname == anim_name:

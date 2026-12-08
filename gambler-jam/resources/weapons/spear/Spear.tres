@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Weapon_resource" format=3 uid="uid://b6j0h471i4k11"]
+
+[ext_resource type="SpriteFrames" uid="uid://bjs0wakybi23f" path="res://resources/weapons/spear/Spear_sprite_frame.tres" id="1_j3etg"]
+[ext_resource type="Script" uid="uid://yos3wor3et28" path="res://scripts/weapon and hitbox/Weapon_resource.gd" id="1_kehjw"]
+[ext_resource type="PackedScene" uid="uid://c2qrbmehljq7u" path="res://resources/weapons/spear/Spear.tscn" id="2_68pvx"]
+
+[resource]
+script = ExtResource("1_kehjw")
+name = "Spear"
+description = "poke holes into people"
+packed_scene = ExtResource("2_68pvx")
+display_textures = ExtResource("1_j3etg")
+metadata/_custom_type_script = "uid://yos3wor3et28"

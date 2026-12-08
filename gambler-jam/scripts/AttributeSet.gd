@@ -4,7 +4,7 @@ class_name AttributeSet
 var attributes: Dictionary
 
 func _init(
-	p_max_health: float = 0.0,
+	p_max_health: float = 100.0,
 	p_damage: float = 10.0,
 	p_speed: float = 10.0,
 	p_critical_chance: float = 5.0,
@@ -24,6 +24,8 @@ func get_(attribute_name: String) -> float:
 	return attributes[attribute_name]
 
 func set_(attribute_name: String, value: float):
-	if  not attribute_name in attributes.keys():
-		return
 	attributes[attribute_name] = value
+
+func clear_():
+	for key in attributes:
+		attributes[key] = 0.0

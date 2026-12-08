@@ -4,8 +4,7 @@ class_name Weapon_resource
 @export var name: String = "Unnamed"
 @export var description: String = "none?! pretty bland weapon ain't it?"
 @export var packed_scene: PackedScene
-@export var display_texture_on_ground: SpriteFrames
-@export var display_texture_on_UI: SpriteFrames
+@export var display_textures: SpriteFrames
 
 #var type='sword'
 #@onready var skin: AnimatedSprite2D = $skin

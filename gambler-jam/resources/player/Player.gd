@@ -22,7 +22,7 @@ func equip_weapon(weapon: Weapon_resource) -> void:
 	if weapon_scene.has_signal("attacked"):
 		weapon_scene.attacked.connect(_on_attack)
 		
-	weapon_scene.person = self
+	weapon_scene._owner = self
 		
 	$WeaponHolder.add_child(weapon_scene)
 	

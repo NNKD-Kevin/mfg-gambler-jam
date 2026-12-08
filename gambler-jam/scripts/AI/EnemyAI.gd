@@ -7,6 +7,7 @@ class_name EnemyAI
 @export var health = 100.0
 
 var latest_attacker: Node2D
+var knockback_vector: Vector2
 
 func _ready() -> void:
 	hurtbox.hurt.connect(_on_hurt)
@@ -16,10 +17,11 @@ func _physics_process(delta: float) -> void:
 	if health <= 0:
 		queue_free()
 
-func _on_hurt(damage: float, attacker: Node2D) -> void:
+func _on_hurt(damage: float, knockback: Vector2, attacker: Node2D) -> void:
 	#calculate armor here later
 	health -= damage
 	latest_attacker = attacker
+	knockback_vector = knockback
 	transit_state("Hurting")
 
 func transit_state(state_name: String) -> void:

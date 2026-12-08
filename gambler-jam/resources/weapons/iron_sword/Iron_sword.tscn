@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://b6bm7wy3rc83t"]
 
-[ext_resource type="Script" uid="uid://c5rg5uamhby5j" path="res://scripts/weapon and hitbox/Weapon.gd" id="1_27sab"]
-[ext_resource type="Texture2D" uid="uid://cqbmrv8ci1tsw" path="res://resources/weapons/iron_sword/iron_sword.png" id="1_sgms3"]
+[ext_resource type="Script" uid="uid://bn4nmllv4866q" path="res://resources/weapons/iron_sword/Iron_sword.gd" id="1_27sab"]
+[ext_resource type="Texture2D" uid="uid://cos1g7xm7mpm7" path="res://resources/weapons/iron_sword/sword.png" id="2_27sab"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(24, 7)
 
 [sub_resource type="Animation" id="Animation_27sab"]
 length = 0.001
@@ -20,7 +23,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_8hre7"]
 resource_name = "attack"
-length = 0.19999999999999998
+length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -28,10 +31,10 @@ tracks/0/path = NodePath("Hitbox:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2),
-"transitions": PackedFloat32Array(0.6, 1),
+"times": PackedFloat32Array(0, 0.2, 0.3),
+"transitions": PackedFloat32Array(0.6, 1, 1),
 "update": 0,
-"values": [-0.7853982, 0.7853982]
+"values": [-1.0471975511965976, 1.0471975511965976, 0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ihtsp"]
@@ -50,12 +53,15 @@ hitbox = NodePath("Hitbox")
 collision_mask = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Hitbox" unique_id=317081363]
-position = Vector2(22, 0)
-rotation = 0.7853982
-texture = ExtResource("1_sgms3")
+position = Vector2(15.999999, 0)
+rotation = 2.3561945
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_27sab")
+flip_h = true
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hitbox" unique_id=741963102]
-polygon = PackedVector2Array(15, 3, 15, -3, 41, -3, 44, 0, 41, 3)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1573113965]
+position = Vector2(22, 0.5)
+shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=111242659]
 libraries/ = SubResource("AnimationLibrary_ihtsp")
