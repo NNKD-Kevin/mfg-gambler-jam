@@ -3,6 +3,21 @@ class_name EnemyAIUtils
 
 const ANGLE_STEP_SIZE: float = deg_to_rad(22.5)
 
+static func steer_towards(enemy: CharacterBody2D, dir: Vector2, turn_speed: float, _delta: float) -> Vector2:
+	var vel: Vector2 = enemy.velocity
+	var steer_dir: Vector2 = dir
+
+	if not dir.is_zero_approx():
+		if not vel.is_zero_approx():
+			var current_dir: Vector2 = vel.normalized()
+			var angle_diff: float = current_dir.angle_to(dir)
+			var max_step: float = turn_speed * _delta
+			steer_dir = current_dir.rotated(clampf(angle_diff, -max_step, max_step)).normalized()
+		else:
+			steer_dir = dir.normalized()
+	
+	return steer_dir
+
 static func get_best_unobstructed_path(enemy: CharacterBody2D, weights: Array[float]) -> Vector2:
 	var canidate_weights: Array[float] = weights.duplicate()
 	var chosen_dir: Vector2 = Vector2.ZERO
@@ -13,7 +28,7 @@ static func get_best_unobstructed_path(enemy: CharacterBody2D, weights: Array[fl
 			break
 
 		var dir: Vector2 = EnemyAIUtils.get_direction_of_index(best_idx)
-		if not enemy.is_direction_obstructed_triple(enemy, dir):
+		if not EnemyAIUtils.is_direction_obstructed_triple(enemy, dir, 8.0, 28.00):
 			chosen_dir = dir
 			break
 
@@ -21,16 +36,16 @@ static func get_best_unobstructed_path(enemy: CharacterBody2D, weights: Array[fl
 	
 	return chosen_dir
 
-static func sum_arrays(...arrays: Array) -> Array:
+static func sum_float_arrays(...arrays: Array) -> Array[float]:
 	var max_len := 0
-	for arr in arrays:
+	for arr: Array[float] in arrays:
 		max_len = maxi(max_len, arr.size())
 	
-	var result := []
+	var result: Array[float] = []
 	result.resize(max_len)
-	result.fill(0)
+	result.fill(0.0)
 	
-	for arr in arrays:
+	for arr: Array[float] in arrays:
 		for i in range(arr.size()):
 			result[i] += arr[i]
 			

@@ -10,7 +10,6 @@ y_sort_enabled = true
 [node name="Enemy" parent="." unique_id=749678852 node_paths=PackedStringArray("target") instance=ExtResource("1_gcona")]
 position = Vector2(-51, 25)
 target = NodePath("../Player")
-speed = 75.0
 
 [node name="Enemy2" parent="." unique_id=308840078 node_paths=PackedStringArray("target") instance=ExtResource("1_gcona")]
 position = Vector2(-83, -25)
@@ -27,4 +26,4 @@ state_machine = NodePath("State Machine")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1260352822]
 
 [node name="Node2D" parent="." unique_id=2060228293 groups=["OBSTACLE"] instance=ExtResource("3_vki4p")]
-position = Vector2(54, 57)
+position = Vector2(258, 119)

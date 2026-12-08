@@ -38,6 +38,12 @@ project/assembly_name="GamblerJam"
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
+[global_group]
+
+PLAYER="the player"
+ENEMY=""
+OBSTACLE=""
+
 [input]
 
 up={

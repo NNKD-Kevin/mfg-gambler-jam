@@ -10,7 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://jbgsy7gng83w" path="res://resources/tests/enemy/art/ogre_run_anim_f1.png" id="7_snvmm"]
 [ext_resource type="Texture2D" uid="uid://brjth0wc1fpcw" path="res://resources/tests/enemy/art/ogre_run_anim_f2.png" id="8_50rg3"]
 [ext_resource type="Texture2D" uid="uid://c0u1vguysf417" path="res://resources/tests/enemy/art/ogre_run_anim_f3.png" id="9_2hc2r"]
+[ext_resource type="Script" uid="uid://bjd1cei3jp3rc" path="res://resources/tests/enemy/states/Retreating.gd" id="10_50rg3"]
 [ext_resource type="Script" uid="uid://b1hfyqk4744ou" path="res://resources/tests/enemy/states/Chasing.gd" id="11_snvmm"]
+[ext_resource type="Script" uid="uid://dm6h5cxoi0osp" path="res://resources/tests/enemy/states/Strafing.gd" id="12_50rg3"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
 animations = [{
@@ -62,7 +64,7 @@ script = ExtResource("5_u6seo")
 position = Vector2(0, -10)
 sprite_frames = SubResource("SpriteFrames_xrivr")
 animation = &"running"
-frame_progress = 0.6979177
+frame_progress = 0.4227681
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2016595529]
 shape = SubResource("RectangleShape2D_13qdw")
@@ -78,5 +80,15 @@ starting_state = NodePath("Chasing")
 
 [node name="Chasing" type="Node" parent="State Machine" unique_id=587140035 node_paths=PackedStringArray("animated_sprite", "personal_space")]
 script = ExtResource("11_snvmm")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+personal_space = NodePath("../../personal_space")
+
+[node name="Strafing" type="Node" parent="State Machine" unique_id=39533096 node_paths=PackedStringArray("animated_sprite", "personal_space")]
+script = ExtResource("12_50rg3")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+personal_space = NodePath("../../personal_space")
+
+[node name="Retreating" type="Node" parent="State Machine" unique_id=460970437 node_paths=PackedStringArray("animated_sprite", "personal_space")]
+script = ExtResource("10_50rg3")
 animated_sprite = NodePath("../../AnimatedSprite2D")
 personal_space = NodePath("../../personal_space")
