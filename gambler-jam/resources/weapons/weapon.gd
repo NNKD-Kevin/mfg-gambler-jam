@@ -1,5 +1,5 @@
 extends Resource
-class_name Weapon
+class_name Weapon_resource
 
 @export var name: String = "Unnamed"
 @export var description: String = "none?! pretty bland weapon ain't it?"

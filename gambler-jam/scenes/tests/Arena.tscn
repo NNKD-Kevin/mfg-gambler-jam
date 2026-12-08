@@ -2,8 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://cu0b5v7brx8k5" path="res://resources/player/Player.tscn" id="1_1n3co"]
 [ext_resource type="Script" uid="uid://bnha42a1j2l6l" path="res://scripts/game_control.gd" id="1_asxl4"]
-[ext_resource type="PackedScene" uid="uid://ceabbohcihk78" path="res://resources/short_range_enemy/short_range_enemy.tscn" id="2_asxl4"]
-[ext_resource type="PackedScene" uid="uid://cdw4rn6xtobs1" path="res://resources/short_range_enemy/test collison.tscn" id="3_eoj6i"]
 
 [node name="Arena" type="Node2D" unique_id=793993211]
 script = ExtResource("1_asxl4")
@@ -55,16 +53,3 @@ offset_left = 364.0
 offset_top = 31.0
 offset_right = 456.0
 offset_bottom = 152.0
-
-[node name="short_range_enemy" parent="." unique_id=1470165773 node_paths=PackedStringArray("player") instance=ExtResource("2_asxl4")]
-position = Vector2(145, -14)
-player = NodePath("../Player")
-
-[node name="Node2D" parent="." unique_id=2060228293 instance=ExtResource("3_eoj6i")]
-position = Vector2(54, 57)
-
-[node name="Node2D2" parent="." unique_id=1802026413 instance=ExtResource("3_eoj6i")]
-position = Vector2(128, 116)
-
-[node name="Node2D3" parent="." unique_id=1044353260 instance=ExtResource("3_eoj6i")]
-position = Vector2(302, -21)
