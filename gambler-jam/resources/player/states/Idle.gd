@@ -18,8 +18,8 @@ func on_physics_process(_delta: float) -> void:
 		animated_sprite.flip_h = false
 	
 func check_transit_condition() -> void:
-	if dash_timer.is_stopped() and Input.is_action_just_pressed("dash"):
+	if dash_timer.is_stopped() and GameInputUtils.dash_check():
 		transition.emit("Dashing")
-	if player.is_inputing_movement():
+	if GameInputUtils.is_inputing_movement():
 		transition.emit("Running")
 		

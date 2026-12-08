@@ -125,6 +125,7 @@ position = Vector2(0, -8)
 shape = SubResource("CapsuleShape2D_1n3co")
 
 [node name="weapon" type="AnimatedSprite2D" parent="." unique_id=2134516206]
+visible = false
 position = Vector2(5, -14)
 sprite_frames = SubResource("SpriteFrames_iu2d7")
 animation = &"bow"

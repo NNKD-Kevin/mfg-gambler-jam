@@ -14,7 +14,7 @@ var dash_direction: Vector2 = Vector2.ZERO
 var dash_timer: float
 
 func on_enter() -> void:
-	var input_dir = player.movement_inputs_check()
+	var input_dir = GameInputUtils.movement_inputs()
 	
 	if input_dir != Vector2.ZERO:
 		dash_direction = input_dir
@@ -30,7 +30,7 @@ func on_enter() -> void:
 func on_physics_process(_delta: float) -> void:
 	dash_timer -= _delta
 	
-	var input_dir = player.movement_inputs_check()
+	var input_dir = GameInputUtils.movement_inputs()
 	
 	if dash_timer > 0:
 		player.velocity = player.velocity.move_toward(dash_direction * dash_speed, _delta * dash_acceleration)
@@ -41,7 +41,7 @@ func on_physics_process(_delta: float) -> void:
 
 func check_transit_condition() -> void:
 	if dash_timer <= 0 and player.velocity.length() <= exit_speed + 1.0:
-		if player.movement_inputs_check() != Vector2.ZERO:
+		if GameInputUtils.is_inputing_movement():
 			transition.emit("Running")
 		else:
 			transition.emit("Idle")
