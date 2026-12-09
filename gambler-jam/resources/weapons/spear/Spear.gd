@@ -27,9 +27,11 @@ func _process(delta: float) -> void:
 			pull_back_strength = 0.2
 			
 			var anim: Animation = anim_player.get_animation(anim_name)
-			var track_idx: int = anim.find_track(".:position", Animation.TYPE_VALUE)
+			var track_idx: int = anim.find_track("Hitbox:position", Animation.TYPE_VALUE) # <-- Match your Hitbox node name!
 			if track_idx != -1:
-				anim.track_set_key_value(track_idx, 0, position)
+				var key_pos: Vector2 = anim.track_get_key_value(track_idx, 0)
+				key_pos.x = hitbox.position.x
+				anim.track_set_key_value(track_idx, 0, key_pos)
 				
 			attack()
 

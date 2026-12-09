@@ -122,12 +122,12 @@ starting_weapon = ExtResource("2_el3np")
 [node name="WeaponHolder" type="Node2D" parent="." unique_id=1506018873]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=442969330]
-position = Vector2(0, -14)
+position = Vector2(0, -7)
 sprite_frames = SubResource("SpriteFrames_xrivr")
-animation = &"running"
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2009945130]
-position = Vector2(0, -8)
+position = Vector2(0, -1)
 shape = SubResource("CapsuleShape2D_1n3co")
 
 [node name="weapon" type="AnimatedSprite2D" parent="." unique_id=2134516206]

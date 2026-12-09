@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://b6bm7wy3rc83t"]
 
 [ext_resource type="Script" uid="uid://bn4nmllv4866q" path="res://resources/weapons/iron_sword/Iron_sword.gd" id="1_27sab"]
-[ext_resource type="Texture2D" uid="uid://cos1g7xm7mpm7" path="res://resources/weapons/iron_sword/sword.png" id="2_27sab"]
+[ext_resource type="Texture2D" uid="uid://l060txdmx14m" path="res://resources/weapons/iron_sword/herosword.png" id="2_27sab"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
-size = Vector2(24, 7)
+size = Vector2(33.08846, 7)
 
 [sub_resource type="Animation" id="Animation_27sab"]
 length = 0.001
@@ -15,15 +15,15 @@ tracks/0/path = NodePath("Hitbox:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.001),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0]
+"values": [0.0, 0.0]
 }
 
 [sub_resource type="Animation" id="Animation_8hre7"]
 resource_name = "attack"
-length = 0.3
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -31,36 +31,51 @@ tracks/0/path = NodePath("Hitbox:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.3),
-"transitions": PackedFloat32Array(0.6, 1, 1),
+"times": PackedFloat32Array(0, 0.35, 0.5),
+"transitions": PackedFloat32Array(0.5, 1, 1),
 "update": 0,
-"values": [-1.0471975511965976, 1.0471975511965976, 0.0]
+"values": [-1.3089969389957472, 1.3089969389957472, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ihtsp"]
+resource_name = "attack_2"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hitbox:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.5),
+"transitions": PackedFloat32Array(0.5, 1, 1),
+"update": 0,
+"values": [1.3089969389957472, -1.3089969389957472, 0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ihtsp"]
 _data = {
 &"RESET": SubResource("Animation_27sab"),
-&"attack": SubResource("Animation_8hre7")
+&"attack": SubResource("Animation_8hre7"),
+&"attack_2": SubResource("Animation_ihtsp")
 }
 
 [node name="Iron_Sword" type="Node2D" unique_id=1147053055 node_paths=PackedStringArray("anim_player", "hitbox")]
 script = ExtResource("1_27sab")
 anim_player = NodePath("AnimationPlayer")
-anim_name = &"attack"
 hitbox = NodePath("Hitbox")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=245749936]
 collision_mask = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Hitbox" unique_id=317081363]
-position = Vector2(15.999999, 0)
-rotation = 2.3561945
+position = Vector2(21, -1.4305115e-06)
+rotation = 0.7853982
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("2_27sab")
-flip_h = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1573113965]
-position = Vector2(22, 0.5)
+position = Vector2(27, 0)
 shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=111242659]

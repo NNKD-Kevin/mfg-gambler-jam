@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bnha42a1j2l6l" path="res://scripts/game_control.gd" id="1_asxl4"]
 [ext_resource type="SpriteFrames" uid="uid://cf5vgcplu8wx2" path="res://resources/weapons/iron_sword/Iron_sword_sprite_frame.tres" id="3_h3580"]
 [ext_resource type="PackedScene" uid="uid://b6bm7wy3rc83t" path="res://resources/weapons/iron_sword/Iron_sword.tscn" id="4_2nyqc"]
-[ext_resource type="Script" uid="uid://yos3wor3et28" path="res://scripts/weapon and hitbox/Weapon_resource.gd" id="5_7xcd1"]
+[ext_resource type="Script" uid="uid://yos3wor3et28" path="res://scripts/weapon, items, and hitbox/Item_resource.gd" id="5_7xcd1"]
 
 [sub_resource type="Resource" id="Resource_wlr6n"]
 script = ExtResource("5_7xcd1")

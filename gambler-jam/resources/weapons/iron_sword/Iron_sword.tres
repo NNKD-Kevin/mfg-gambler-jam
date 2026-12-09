@@ -2,7 +2,7 @@
 
 [ext_resource type="SpriteFrames" uid="uid://cf5vgcplu8wx2" path="res://resources/weapons/iron_sword/Iron_sword_sprite_frame.tres" id="1_c2ed2"]
 [ext_resource type="PackedScene" uid="uid://b6bm7wy3rc83t" path="res://resources/weapons/iron_sword/Iron_sword.tscn" id="2_d0vq8"]
-[ext_resource type="Script" uid="uid://yos3wor3et28" path="res://scripts/weapon and hitbox/Weapon_resource.gd" id="3_c2ed2"]
+[ext_resource type="Script" uid="uid://yos3wor3et28" path="res://scripts/weapon, items, and hitbox/Item_resource.gd" id="3_c2ed2"]
 
 [resource]
 script = ExtResource("3_c2ed2")

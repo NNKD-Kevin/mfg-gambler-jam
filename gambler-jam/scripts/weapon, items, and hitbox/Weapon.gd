@@ -6,9 +6,9 @@ var _owner: CharacterBody2D
 signal attacked
 
 @export var anim_player: AnimationPlayer
-@export var anim_name: StringName
 @export var hitbox: Area2D
 
+var anim_name: StringName = &"attack"
 var is_attack_queued: bool = false
 var is_attacking: bool = false
 var owner_attributes: AttributeSet

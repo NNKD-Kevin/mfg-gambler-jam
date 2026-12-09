@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dhva2lrvsq07h"]
 
-[ext_resource type="Script" uid="uid://yos3wor3et28" path="res://scripts/weapon and hitbox/Weapon_resource.gd" id="1_w1ad6"]
+[ext_resource type="Script" uid="uid://yos3wor3et28" path="res://scripts/weapon, items, and hitbox/Item_resource.gd" id="1_w1ad6"]
 [ext_resource type="Texture2D" uid="uid://bblbr431kg1vx" path="res://resources/weapons/art/Armi Black png.png" id="1_xjiqn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xjiqn"]

@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dw3asrtjfk5ou"]
 
 [ext_resource type="Script" uid="uid://dxcley7ni6wr3" path="res://scripts/lose_scenes/defeat_1.gd" id="1_10rtl"]
-[ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://assets/fonts/Pix32.ttf" id="1_r6nsb"]
-[ext_resource type="FontFile" uid="uid://dv1b3wslrbo68" path="res://assets/fonts/Pixelout Personal Use Only.ttf" id="2_10rtl"]
-[ext_resource type="AudioStream" uid="uid://co4ubwu17wbui" path="res://assets/losing sounds/mixkit-cinematic-heartbeat-ambience-497.mp3" id="4_alj87"]
-[ext_resource type="AudioStream" uid="uid://dv0ovpka4m2ih" path="res://assets/losing sounds/lucadialessandro-cinematic-riser-boom-466922.mp3" id="5_r44po"]
-[ext_resource type="AudioStream" uid="uid://wmtp8k7fgohq" path="res://assets/losing sounds/sfxmint-horror-drone-25.mp3" id="6_yj0ov"]
+[ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://Ground_item/fonts/Pix32.ttf" id="1_r6nsb"]
+[ext_resource type="FontFile" uid="uid://dv1b3wslrbo68" path="res://Ground_item/fonts/Pixelout Personal Use Only.ttf" id="2_10rtl"]
+[ext_resource type="AudioStream" uid="uid://co4ubwu17wbui" path="res://Ground_item/losing sounds/mixkit-cinematic-heartbeat-ambience-497.mp3" id="4_alj87"]
+[ext_resource type="AudioStream" uid="uid://dv0ovpka4m2ih" path="res://Ground_item/losing sounds/lucadialessandro-cinematic-riser-boom-466922.mp3" id="5_r44po"]
+[ext_resource type="AudioStream" uid="uid://wmtp8k7fgohq" path="res://Ground_item/losing sounds/sfxmint-horror-drone-25.mp3" id="6_yj0ov"]
 
 [sub_resource type="Animation" id="Animation_2rpso"]
 length = 0.001

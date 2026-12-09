@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ccpbfoeor27pb"
-path="res://.godot/imported/arena.png-49309fa67fc73d79c5c2bafc8b6bd553.ctex"
+uid="uid://l060txdmx14m"
+path="res://.godot/imported/herosword.png-b5d646f00ed6d92d1dfe55beed2d5f3f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/arena.png"
-dest_files=["res://.godot/imported/arena.png-49309fa67fc73d79c5c2bafc8b6bd553.ctex"]
+source_file="res://resources/weapons/iron_sword/herosword.png"
+dest_files=["res://.godot/imported/herosword.png-b5d646f00ed6d92d1dfe55beed2d5f3f.ctex"]
 
 [params]
 

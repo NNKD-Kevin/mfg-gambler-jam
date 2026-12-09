@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dk18iiyuju3h6"
+path="res://.godot/imported/mixkit-epic-orchestra-transition-2290.mp3-0739d021eaafee473ad7de56ce44f17e.mp3str"
+
+[deps]
+
+source_file="res://Ground_item/wining sounds/mixkit-epic-orchestra-transition-2290.mp3"
+dest_files=["res://.godot/imported/mixkit-epic-orchestra-transition-2290.mp3-0739d021eaafee473ad7de56ce44f17e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,23 +1,23 @@
 extends CharacterBody2D
 class_name Player
-#@onready var weapon: AnimatedSprite2D = $weapon
-#
+
 @export var state_machine: State_Machine
 @export var starting_weapon: Item_resource
 
+var weapon: Weapon
 var attributes: AttributeSet
 
 func _ready() -> void:
 	attributes = AttributeSet.new()
 	equip_weapon(starting_weapon)
 
-func equip_weapon(weapon: Item_resource) -> void:
+func equip_weapon(resource: Item_resource) -> void:
 	for child: Node2D in $WeaponHolder.get_children():
 		child.queue_free()
-	if not weapon or not weapon.packed_scene:
+	if not resource or not resource.packed_scene:
 		return
 		
-	var weapon_scene: Weapon = weapon.packed_scene.instantiate()
+	var weapon_scene: Weapon = resource.packed_scene.instantiate()
 	
 	if weapon_scene.has_signal("attacked"):
 		weapon_scene.attacked.connect(_on_attack)
@@ -25,22 +25,13 @@ func equip_weapon(weapon: Item_resource) -> void:
 	weapon_scene._owner = self
 		
 	$WeaponHolder.add_child(weapon_scene)
+	weapon = $WeaponHolder.get_child(0)
 	
 func _physics_process(delta: float) -> void:
 	var mouse_pos: Vector2 = get_global_mouse_position()
-	$WeaponHolder.look_at(mouse_pos)
-#var holding=null
-#
-#func _process(delta: float) -> void:
-	#weapon.visible=holding!=null
-	#
-#func _input(event: InputEvent) -> void:
-	#if Input.is_action_just_pressed("drop_weapon"):
-		#holding=null
-
-#use later when player is attacked or smt, basically if the condition
-#for changing of state is extenal and cannot use signal from the
-#state itself
+	if not weapon.is_attacking:
+		var target_angle: float = (mouse_pos - $WeaponHolder.global_position).angle()
+		$WeaponHolder.rotation = rotate_toward($WeaponHolder.rotation, target_angle, 12.0 * delta)
 
 func _on_attack():
 	transit_state("Attacking")

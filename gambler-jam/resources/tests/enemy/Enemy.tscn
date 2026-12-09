@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://jbgsy7gng83w" path="res://resources/tests/enemy/art/ogre_run_anim_f1.png" id="7_snvmm"]
 [ext_resource type="Texture2D" uid="uid://brjth0wc1fpcw" path="res://resources/tests/enemy/art/ogre_run_anim_f2.png" id="8_50rg3"]
 [ext_resource type="Texture2D" uid="uid://c0u1vguysf417" path="res://resources/tests/enemy/art/ogre_run_anim_f3.png" id="9_2hc2r"]
-[ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon and hitbox/Hurtbox.gd" id="10_4l7mc"]
+[ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="10_4l7mc"]
 [ext_resource type="Script" uid="uid://bjd1cei3jp3rc" path="res://resources/tests/enemy/states/Retreating.gd" id="10_50rg3"]
 [ext_resource type="Script" uid="uid://b1hfyqk4744ou" path="res://resources/tests/enemy/states/Chasing.gd" id="11_snvmm"]
 [ext_resource type="Script" uid="uid://dm6h5cxoi0osp" path="res://resources/tests/enemy/states/Strafing.gd" id="12_50rg3"]
