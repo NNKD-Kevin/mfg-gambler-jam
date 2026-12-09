@@ -115,7 +115,7 @@ _data = {
 &"attack": SubResource("Animation_jl266")
 }
 
-[node name="Mace" type="Node2D" unique_id=125513767 node_paths=PackedStringArray("anim_player", "hitbox")]
+[node name="Mayen" type="Node2D" unique_id=125513767 node_paths=PackedStringArray("anim_player", "hitbox")]
 script = ExtResource("1_kn6li")
 anim_player = NodePath("AnimationPlayer")
 hitbox = NodePath("HitArea")

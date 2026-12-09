@@ -3,16 +3,25 @@ class_name Player
 
 @export var state_machine: State_Machine
 @export var starting_weapon: Item_resource
+@export var health: float = 100.0
 
 @onready var pickup_region: Area2D = $PickupRegion
+@export var hurt_box: Hurtbox
 
 var weapon: Weapon
 var attributes: AttributeSet
 var current_pickup: Ground_item = null
 var current_weapon_resource: Item_resource = null
 
+var latest_attacker: Node2D
+var stun_timer: float = 0.0
+var stun_duration: float = 0.2
+const knockback_friction: float = 1200.0
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+
 func _ready() -> void:
 	attributes = AttributeSet.new()
+	hurt_box.hurt.connect(_on_hurt)
 	equip_weapon(starting_weapon)
 
 func equip_weapon(resource: Item_resource) -> void:
@@ -33,6 +42,19 @@ func equip_weapon(resource: Item_resource) -> void:
 	weapon = $WeaponHolder.get_child(0)
 	
 func _physics_process(delta: float) -> void:
+	
+	if stun_timer >= 0:
+		velocity = velocity.move_toward(Vector2.ZERO, knockback_friction * delta)
+		move_and_slide()
+		
+		stun_timer -= delta
+	else:
+		if state_machine.disabled:
+			state_machine.disabled = false
+	
+	if health <= 0 and stun_timer <= 0:
+		queue_free()
+	
 	if weapon and is_instance_valid(weapon):
 		var mouse_pos: Vector2 = get_global_mouse_position()
 		if not weapon.is_attacking:
@@ -73,7 +95,21 @@ func _physics_process(delta: float) -> void:
 	if current_pickup and Input.is_action_just_pressed("pick_up_item"):
 		if current_pickup.is_weapon and not current_weapon_resource:
 			equip_weapon(current_pickup.resource)
-		current_pickup.picked_up()
+			current_pickup.picked_up()
+
+func _on_hurt(damage: float, kb: Vector2, attacker: Node2D) -> void:
+	health -= damage
+	print("damage")
+	latest_attacker = attacker
+	
+	state_machine.disabled = true
+	
+	stun_timer = stun_duration
+	velocity = kb
+	
+	animated_sprite.modulate = Color(10.0, 10.0, 10.0, 1.0)
+	var tween = create_tween()
+	tween.tween_property(animated_sprite, "modulate", Color.WHITE, 0.15)
 
 func _on_attack():
 	transit_state("Attacking")

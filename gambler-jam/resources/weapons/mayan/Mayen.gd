@@ -8,7 +8,7 @@ func load_stat():
 
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("left_c"):
+	if Input.is_action_just_pressed("left_c") and not is_owned_by_ai:
 		request_attack()
 
 func attack():

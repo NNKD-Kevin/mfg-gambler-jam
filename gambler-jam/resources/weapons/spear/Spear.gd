@@ -34,7 +34,6 @@ func _process(delta: float) -> void:
 				anim.track_set_key_value(track_idx, 0, key_pos)
 				
 			attack()
-
 func attack():
 	super()
 

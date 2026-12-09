@@ -17,7 +17,7 @@ var distance_til_strafing: float
 
 func on_enter() -> void:
 	player = enemy.target
-	distance_til_strafing = randf_range(60.0, 80.0)
+	distance_til_strafing = randf_range(100.0, 120.0)
 	
 	#_setup_debug_rays()
 #

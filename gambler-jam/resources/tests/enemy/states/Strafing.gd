@@ -11,14 +11,14 @@ const TURN_SPEED: float = 4.0
 
 var side_bias: float
 var distance_return_to_chase: float
-var distance_retreat: float
+var timer = 0.0
 
 func on_enter() -> void:
 	player = enemy.target
 	side_bias = -0.5 if randf() < 0.5 else 0.5
 	var current_distance: float = enemy.global_position.distance_to(player.global_position)
+	timer = randf_range(5.0, 10.0)
 	distance_return_to_chase = current_distance + randf_range(20.0, 40.0)
-	distance_retreat = randf_range(30.0, 40.0)
 
 func on_physics_process(_delta: float) -> void:
 	animated_sprite.play("running")
@@ -28,9 +28,12 @@ func on_physics_process(_delta: float) -> void:
 	else:
 		animated_sprite.flip_h = false
 	
+	timer -= _delta
+	
 	#get context behavior
 	var w1: Array[float] = Behaviors.strafe(player, enemy, side_bias)
 	var w2: Array[float] = Behaviors.avoid_group(enemy, "ENEMY", personal_space, 0.0, 1.5)
+	var w3: Array[float] = Behaviors.avoid_target(player, enemy, 0.0, 0.5)
 	var combined: Array[float] = EnemyAIUtils.sum_float_arrays(w1, w2)
 	combined = EnemyAIUtils.normalize_array_neg1_1(combined)
 	
@@ -44,9 +47,9 @@ func on_physics_process(_delta: float) -> void:
 
 func check_transit_condition() -> void:
 	var distance_to_player: float = enemy.global_position.distance_to(player.global_position)
-	if distance_to_player <= distance_retreat:
-		transition.emit("Retreating")
-	elif distance_to_player >= distance_return_to_chase:
+	if timer <= 0:
+		transition.emit("Lunging")
+	if distance_to_player >= distance_return_to_chase:
 		transition.emit("Chasing")
 	
 	

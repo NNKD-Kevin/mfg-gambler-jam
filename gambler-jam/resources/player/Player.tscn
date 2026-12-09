@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://ctm3tasv1dbbl" path="res://resources/player/art/knight_f_run_anim_f2.png" id="7_wtcdt"]
 [ext_resource type="Texture2D" uid="uid://7cbu11cq6o0b" path="res://resources/player/art/knight_f_run_anim_f3.png" id="8_el7bj"]
 [ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="10_el7bj"]
+[ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="11_el3np"]
 [ext_resource type="Script" uid="uid://b8q03r1u22quw" path="res://resources/player/states/Idle.gd" id="11_el7bj"]
 [ext_resource type="Script" uid="uid://d31p7hlydc5su" path="res://resources/player/states/Running.gd" id="12_hfb7j"]
 [ext_resource type="Script" uid="uid://dmos5h4o8n28k" path="res://resources/player/states/Dashing.gd" id="13_ac267"]
@@ -61,13 +62,17 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
 size = Vector2(8, 10)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0b3xi"]
+size = Vector2(9, 14)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_iu2d7"]
 radius = 36.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1636907745 node_paths=PackedStringArray("state_machine")]
+[node name="Player" type="CharacterBody2D" unique_id=1636907745 node_paths=PackedStringArray("state_machine", "hurt_box")]
 script = ExtResource("1_wtcdt")
 state_machine = NodePath("State Machine")
 starting_weapon = ExtResource("2_iu2d7")
+hurt_box = NodePath("Hurtbox")
 
 [node name="WeaponHolder" type="Node2D" parent="." unique_id=1506018873]
 
@@ -78,6 +83,15 @@ animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2009945130]
 shape = SubResource("RectangleShape2D_13qdw")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1602727524]
+collision_layer = 2
+script = ExtResource("11_el3np")
+metadata/_custom_type_script = "uid://do8rixo0bq7ro"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2066621602]
+position = Vector2(0.5, -1)
+shape = SubResource("RectangleShape2D_0b3xi")
 
 [node name="PickupRegion" type="Area2D" parent="." unique_id=486924388]
 
