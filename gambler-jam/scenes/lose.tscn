@@ -331,7 +331,7 @@ metadata/_edit_use_anchors_ = true
 [node name="glory_t" type="Timer" parent="Glory" unique_id=1997507752]
 one_shot = true
 
-[node name="Button" type="Button" parent="." unique_id=61985257]
+[node name="Replay" type="Button" parent="." unique_id=61985257]
 offset_left = 114.0
 offset_top = 225.0
 offset_right = 535.0
@@ -375,4 +375,5 @@ text = "Skip >>>"
 [connection signal="timeout" from="Enough/enough_t" to="." method="_on_enough_t_timeout"]
 [connection signal="timeout" from="Defeat/defeat_t" to="." method="_on_defeat_t_timeout"]
 [connection signal="timeout" from="Glory/glory_t" to="." method="_on_glory_t_timeout"]
+[connection signal="pressed" from="Replay" to="." method="_on_replay_pressed"]
 [connection signal="pressed" from="Skip" to="." method="_on_skip_pressed"]

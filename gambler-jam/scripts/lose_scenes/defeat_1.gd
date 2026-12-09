@@ -7,7 +7,7 @@ extends Node2D
 @onready var enough: Label = $Enough
 @onready var defeat: Label = $Defeat
 @onready var glory: Label = $Glory
-@onready var button: Button = $Button
+@onready var button: Button = $Replay
 @onready var skip: Button = $Skip
 
 #animation 
@@ -90,3 +90,7 @@ func _on_skip_pressed() -> void:
 	glory.visible = true
 	button.visible = true
 	skip.visible = false
+
+
+func _on_replay_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
