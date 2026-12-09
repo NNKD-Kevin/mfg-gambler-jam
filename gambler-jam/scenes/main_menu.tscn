@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://6xtpcjj1iees" path="res://assets/Keys/SPACEALTERNATIVE.png" id="11_j7ex8"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ejki1"]
-bg_color = Color(0.9486397, 0.8117344, 0.38710868, 1)
+bg_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
 corner_radius_top_left = 30
 corner_radius_top_right = 30
 corner_radius_bottom_right = 30
@@ -333,7 +333,9 @@ offset_left = 41.0
 offset_top = 15.0
 offset_right = 611.0
 offset_bottom = 218.0
-theme_override_colors/font_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+theme_override_colors/font_color = Color(0.9490196, 0.8117647, 0.3882353, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
 theme_override_fonts/font = ExtResource("2_ekxnf")
 theme_override_font_sizes/font_size = 100
 text = "Goon Game
