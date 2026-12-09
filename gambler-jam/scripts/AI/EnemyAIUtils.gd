@@ -19,21 +19,27 @@ static func steer_towards(enemy: CharacterBody2D, dir: Vector2, turn_speed: floa
 	return steer_dir
 
 static func get_best_unobstructed_path(enemy: CharacterBody2D, weights: Array[float]) -> Vector2:
-	var canidate_weights: Array[float] = weights.duplicate()
+	var candidate_weights: Array[float] = weights.duplicate()
 	var chosen_dir: Vector2 = Vector2.ZERO
 
-	while not canidate_weights.is_empty():
-		var best_idx: int = EnemyAIUtils.get_highest_index(canidate_weights)
-		if best_idx < 0: #-1 basically when arr is empty
+	while not candidate_weights.is_empty():
+		var best_idx: int = EnemyAIUtils.get_highest_index(candidate_weights)
+		if best_idx < 0:
 			break
 
+		if candidate_weights[best_idx] == -INF:
+			break
+		
 		var dir: Vector2 = EnemyAIUtils.get_direction_of_index(best_idx)
 		if not EnemyAIUtils.is_direction_obstructed_triple(enemy, dir, 8.0, 28.00):
 			chosen_dir = dir
 			break
 
-		canidate_weights[best_idx] = -INF #nothing can be smaller
-	
+		candidate_weights[best_idx] = -INF
+
+	if chosen_dir == Vector2.ZERO and not weights.is_empty():
+		var random_idx: int = randi() % weights.size()
+		chosen_dir = EnemyAIUtils.get_direction_of_index(random_idx)
 	return chosen_dir
 
 static func sum_float_arrays(...arrays: Array) -> Array[float]:
