@@ -109,3 +109,5 @@ cooldown_timer = NodePath("../../Dash Timer")
 
 [node name="Attacking" type="Node" parent="State Machine" unique_id=1215071243]
 script = ExtResource("16_el3np")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=796521613]

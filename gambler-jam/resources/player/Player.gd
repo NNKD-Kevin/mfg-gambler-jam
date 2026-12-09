@@ -70,7 +70,7 @@ func _physics_process(delta: float) -> void:
 		current_weapon_resource = null
 		equip_weapon(current_weapon_resource)
 	
-	if current_pickup and Input.is_action_just_pressed("pick_up_item"):
+	if current_pickup and Input.is_action_just_pressed("pick_up_item") and not weapon:
 		if current_pickup.is_weapon and not current_weapon_resource:
 			equip_weapon(current_pickup.resource)
 		current_pickup.picked_up()
