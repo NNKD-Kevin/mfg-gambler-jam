@@ -3,7 +3,6 @@ class_name Player
 
 @export var state_machine: State_Machine
 @export var starting_weapon: Item_resource
-
 @onready var pickup_region: Area2D = $PickupRegion
 
 var weapon: Weapon
