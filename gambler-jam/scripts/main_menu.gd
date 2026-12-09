@@ -1,0 +1,44 @@
+extends Control
+
+@onready var background: Sprite2D = $Background
+@onready var colourwall: ColorRect = $Colourwall
+@onready var title: Label = $Title
+@onready var play: Button = $VBoxContainer/Play
+@onready var settings: Button = $VBoxContainer/Settings
+@onready var quit: Button = $VBoxContainer/Quit
+@onready var option: ColorRect = $Settings
+@onready var v_box_container: VBoxContainer = $VBoxContainer
+@onready var control: ColorRect = $Control
+
+
+func _ready() -> void:
+	option.visible = false
+	background.visible = true
+	colourwall.visible = true
+	title.visible = true
+	v_box_container.visible = true
+	control.visible = false
+	
+
+
+func _on_play_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/tests/arena_2.tscn")
+
+
+func _on_settings_pressed() -> void:
+	option.visible = true
+	title.visible = false
+	v_box_container.visible = false
+
+
+func _on_quit_pressed() -> void:
+	get_tree().quit()
+
+
+func _on_back_pressed() -> void:
+	_ready()
+
+
+func _on_controls_pressed() -> void:
+	control.visible = true
+	option.visible = false

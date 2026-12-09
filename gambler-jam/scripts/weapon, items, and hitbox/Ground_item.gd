@@ -2,7 +2,6 @@ extends Area2D
 class_name Ground_item
 
 const SCENE: PackedScene = preload("res://scenes/items/Ground_item.tscn")
-
 @export var animated_sprite: AnimatedSprite2D
 
 var main_canidate = false
