@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cpvxtnjbe3spg"]
 
-[ext_resource type="Script" uid="uid://b0syh5joabyj5" path="res://resources/weapons/mayan/Mayen.gd" id="1_kn6li"]
+[ext_resource type="Script" uid="uid://b0syh5joabyj5" path="res://resources/weapons/mayan/Mayan.gd" id="1_kn6li"]
 [ext_resource type="Texture2D" uid="uid://dke5lcugbrgmd" path="res://resources/weapons/mayan/crack.png" id="2_vefxj"]
 [ext_resource type="Texture2D" uid="uid://b4n3vapxxhp3n" path="res://resources/weapons/mayan/mayan.png" id="3_5lvkj"]
 

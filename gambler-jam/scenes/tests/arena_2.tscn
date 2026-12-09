@@ -2,11 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://ccpbfoeor27pb" path="res://assets/arena.png" id="1_bbtl2"]
 [ext_resource type="PackedScene" uid="uid://8n2uvr5e23jt" path="res://resources/tests/enemy/Enemy.tscn" id="1_gcona"]
+[ext_resource type="Script" uid="uid://bnha42a1j2l6l" path="res://scripts/game_control.gd" id="1_rv1k2"]
 [ext_resource type="PackedScene" uid="uid://cu0b5v7brx8k5" path="res://resources/player/Player.tscn" id="2_ucrt7"]
 [ext_resource type="Texture2D" uid="uid://c0rsbx2nfcnqb" path="res://assets/d712635c-c5ef-4332-b1a4-f3af351792ce.jpg" id="3_vki4p"]
-[ext_resource type="PackedScene" uid="uid://d03sxo561aqoo" path="res://scenes/items/Ground_item.tscn" id="4_4unou"]
-[ext_resource type="Resource" uid="uid://b6j0h471i4k11" path="res://resources/weapons/spear/Spear.tres" id="5_bbtl2"]
-[ext_resource type="Resource" uid="uid://dcimr80umixc1" path="res://resources/weapons/iron_sword/Iron_sword.tres" id="6_rv1k2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rv1k2"]
 texture = ExtResource("1_bbtl2")
@@ -1043,6 +1041,7 @@ sources/0 = SubResource("TileSetAtlasSource_rv1k2")
 
 [node name="Arena2" type="Node2D" unique_id=655338879]
 y_sort_enabled = true
+script = ExtResource("1_rv1k2")
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1089975578]
 z_index = -1
@@ -1065,8 +1064,6 @@ target = NodePath("../Player")
 
 [node name="Player" parent="." unique_id=1636907745 groups=["PLAYER"] instance=ExtResource("2_ucrt7")]
 position = Vector2(120, 5)
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1260352822]
 
 [node name="Enemy4" parent="." unique_id=766733753 node_paths=PackedStringArray("target") instance=ExtResource("1_gcona")]
 position = Vector2(-177, 101)
@@ -1096,11 +1093,3 @@ visible = false
 position = Vector2(0, 2000)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("3_vki4p")
-
-[node name="Ground Item" parent="." unique_id=2056607445 instance=ExtResource("4_4unou")]
-position = Vector2(18, 109)
-resource = ExtResource("5_bbtl2")
-
-[node name="Ground Item2" parent="." unique_id=789115107 instance=ExtResource("4_4unou")]
-position = Vector2(90, 98)
-resource = ExtResource("6_rv1k2")
