@@ -1,0 +1,14 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://d0evpmsdabkus"]
+
+[ext_resource type="Texture2D" uid="uid://b4n3vapxxhp3n" path="res://resources/weapons/mayan/mayan.png" id="1_cilio"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_cilio")
+}],
+"loop": 1,
+"name": &"0",
+"speed": 5.0
+}]
