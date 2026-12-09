@@ -33,7 +33,8 @@ func equip_weapon(resource: Item_resource) -> void:
 	weapon = $WeaponHolder.get_child(0)
 	
 func _physics_process(delta: float) -> void:
-	
+	if health<=0:
+		get_tree().change_scene_to_file("res://scenes/lose.tscn")
 	if stun_timer >= 0:
 		velocity = velocity.move_toward(Vector2.ZERO, knockback_friction * delta)
 		move_and_slide()
