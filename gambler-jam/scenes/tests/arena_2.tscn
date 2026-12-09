@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://who04lbot561"]
 
 [ext_resource type="Texture2D" uid="uid://ccpbfoeor27pb" path="res://assets/arena.png" id="1_bbtl2"]
-[ext_resource type="PackedScene" uid="uid://8n2uvr5e23jt" path="res://resources/tests/enemy/Enemy.tscn" id="1_gcona"]
 [ext_resource type="Script" uid="uid://bnha42a1j2l6l" path="res://scripts/game_control.gd" id="1_rv1k2"]
 [ext_resource type="PackedScene" uid="uid://cu0b5v7brx8k5" path="res://resources/player/Player.tscn" id="2_ucrt7"]
 [ext_resource type="Texture2D" uid="uid://c0rsbx2nfcnqb" path="res://assets/d712635c-c5ef-4332-b1a4-f3af351792ce.jpg" id="3_vki4p"]
@@ -1043,10 +1042,6 @@ sources/0 = SubResource("TileSetAtlasSource_rv1k2")
 y_sort_enabled = true
 script = ExtResource("1_rv1k2")
 
-[node name="Enemy" parent="." unique_id=749678852 node_paths=PackedStringArray("target") instance=ExtResource("1_gcona")]
-position = Vector2(-360, 122)
-target = NodePath("../Player")
-
 [node name="TileMap" type="TileMap" parent="." unique_id=1089975578]
 z_index = -1
 scale = Vector2(3, 3)
@@ -1065,3 +1060,9 @@ visible = false
 position = Vector2(0, 2000)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("3_vki4p")
+
+[node name="Spawning_Smoothener" type="Timer" parent="." unique_id=1485192977]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="Spawning_Smoothener" to="." method="_on_spawning_smoothener_timeout"]
