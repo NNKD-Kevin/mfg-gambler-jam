@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Weapon_resource" format=3 uid="uid://dcimr80umixc1"]
+[gd_resource type="Resource" script_class="Item_resource" format=3 uid="uid://dcimr80umixc1"]
 
 [ext_resource type="SpriteFrames" uid="uid://cf5vgcplu8wx2" path="res://resources/weapons/iron_sword/Iron_sword_sprite_frame.tres" id="1_c2ed2"]
 [ext_resource type="PackedScene" uid="uid://b6bm7wy3rc83t" path="res://resources/weapons/iron_sword/Iron_sword.tscn" id="2_d0vq8"]

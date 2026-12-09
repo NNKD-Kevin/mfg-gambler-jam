@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://lgnaq4nlx83s"
-path="res://.godot/imported/Pix32.ttf-a23c97feea7792f3bbbb2ee44ce66678.fontdata"
+uid="uid://dv1b3wslrbo68"
+path="res://.godot/imported/Pixelout Personal Use Only.ttf-b8c0fad6364577d96188e9e4262a7bcb.fontdata"
 
 [deps]
 
-source_file="res://Ground_item/fonts/Pix32.ttf"
-dest_files=["res://.godot/imported/Pix32.ttf-a23c97feea7792f3bbbb2ee44ce66678.fontdata"]
+source_file="res://assets/fonts/Pixelout Personal Use Only.ttf"
+dest_files=["res://.godot/imported/Pixelout Personal Use Only.ttf-b8c0fad6364577d96188e9e4262a7bcb.fontdata"]
 
 [params]
 

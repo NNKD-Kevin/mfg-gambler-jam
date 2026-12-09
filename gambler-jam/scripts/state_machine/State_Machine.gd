@@ -5,6 +5,7 @@ class_name State_Machine
 
 var states: Dictionary = {}
 var current_state: State
+var disabled: bool = false
 
 func _ready() -> void:
 	for child in get_children():
@@ -16,11 +17,11 @@ func _ready() -> void:
 		current_state = starting_state
 
 func _process(delta: float) -> void:
-	if current_state:
+	if current_state and not disabled:
 		current_state.on_process(delta)
 
 func _physics_process(delta: float) -> void:
-	if current_state:
+	if current_state and not disabled:
 		current_state.on_physics_process(delta)
 		current_state.check_transit_condition()
 

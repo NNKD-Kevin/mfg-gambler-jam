@@ -62,10 +62,11 @@ size = Vector2(22, 28)
 [sub_resource type="CircleShape2D" id="CircleShape2D_13qdw"]
 radius = 20.0
 
-[node name="Enemy" type="CharacterBody2D" unique_id=749678852 node_paths=PackedStringArray("state_machine", "hurtbox") groups=["ENEMY"]]
+[node name="Enemy" type="CharacterBody2D" unique_id=749678852 node_paths=PackedStringArray("state_machine", "hurtbox", "animated_sprite") groups=["ENEMY"]]
 script = ExtResource("5_u6seo")
 state_machine = NodePath("State Machine")
 hurtbox = NodePath("Hurtbox")
+animated_sprite = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=464126187]
 position = Vector2(0, -10)

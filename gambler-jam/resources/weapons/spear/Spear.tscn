@@ -63,7 +63,6 @@ _data = {
 [node name="Spear" type="Node2D" unique_id=42773551 node_paths=PackedStringArray("anim_player", "hitbox")]
 script = ExtResource("1_2j88d")
 anim_player = NodePath("AnimationPlayer")
-anim_name = &"attack"
 hitbox = NodePath("Hitbox")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=186819305]

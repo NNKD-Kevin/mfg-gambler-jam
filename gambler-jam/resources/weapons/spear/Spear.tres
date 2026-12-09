@@ -1,13 +1,22 @@
-[gd_resource type="Resource" script_class="Weapon_resource" format=3 uid="uid://b6j0h471i4k11"]
+[gd_resource type="Resource" script_class="Item_resource" format=3 uid="uid://b6j0h471i4k11"]
 
-[ext_resource type="SpriteFrames" uid="uid://bjs0wakybi23f" path="res://resources/weapons/spear/Spear_sprite_frame.tres" id="1_j3etg"]
-[ext_resource type="Script" uid="uid://yos3wor3et28" path="res://scripts/weapon, items, and hitbox/Item_resource.gd" id="1_kehjw"]
+[ext_resource type="Texture2D" uid="uid://xnv06a07savk" path="res://resources/weapons/spear/spear.png" id="1_j3etg"]
 [ext_resource type="PackedScene" uid="uid://c2qrbmehljq7u" path="res://resources/weapons/spear/Spear.tscn" id="2_68pvx"]
+[ext_resource type="Script" uid="uid://yos3wor3et28" path="res://scripts/weapon, items, and hitbox/Item_resource.gd" id="3_j3etg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_68pvx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_j3etg")
+}],
+"loop": 1,
+"name": &"0",
+"speed": 5.0
+}]
 
 [resource]
-script = ExtResource("1_kehjw")
-name = "Spear"
-description = "poke holes into people"
+script = ExtResource("3_j3etg")
 packed_scene = ExtResource("2_68pvx")
-display_textures = ExtResource("1_j3etg")
+display_textures = SubResource("SpriteFrames_68pvx")
 metadata/_custom_type_script = "uid://yos3wor3et28"

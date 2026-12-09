@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://8n2uvr5e23jt" path="res://resources/tests/enemy/Enemy.tscn" id="1_gcona"]
 [ext_resource type="PackedScene" uid="uid://cu0b5v7brx8k5" path="res://resources/player/Player.tscn" id="2_ucrt7"]
-[ext_resource type="Texture2D" uid="uid://c0rsbx2nfcnqb" path="res://Ground_item/d712635c-c5ef-4332-b1a4-f3af351792ce.jpg" id="3_vki4p"]
+[ext_resource type="Texture2D" uid="uid://c0rsbx2nfcnqb" path="res://assets/d712635c-c5ef-4332-b1a4-f3af351792ce.jpg" id="3_vki4p"]
 
 [node name="Arena2" type="Node2D" unique_id=655338879]
 y_sort_enabled = true

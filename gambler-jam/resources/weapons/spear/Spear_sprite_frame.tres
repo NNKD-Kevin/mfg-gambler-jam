@@ -1,3 +1,14 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://bjs0wakybi23f"]
 
+[ext_resource type="Texture2D" uid="uid://xnv06a07savk" path="res://resources/weapons/spear/spear.png" id="1_h3bt2"]
+
 [resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_h3bt2")
+}],
+"loop": 1,
+"name": &"0",
+"speed": 5.0
+}]

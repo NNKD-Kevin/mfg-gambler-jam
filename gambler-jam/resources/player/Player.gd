@@ -4,8 +4,12 @@ class_name Player
 @export var state_machine: State_Machine
 @export var starting_weapon: Item_resource
 
+@onready var pickup_region: Area2D = $PickupRegion
+
 var weapon: Weapon
 var attributes: AttributeSet
+var current_pickup: Ground_item = null
+var current_weapon_resource: Item_resource = null
 
 func _ready() -> void:
 	attributes = AttributeSet.new()
@@ -16,7 +20,8 @@ func equip_weapon(resource: Item_resource) -> void:
 		child.queue_free()
 	if not resource or not resource.packed_scene:
 		return
-		
+	
+	current_weapon_resource = resource
 	var weapon_scene: Weapon = resource.packed_scene.instantiate()
 	
 	if weapon_scene.has_signal("attacked"):
@@ -28,10 +33,47 @@ func equip_weapon(resource: Item_resource) -> void:
 	weapon = $WeaponHolder.get_child(0)
 	
 func _physics_process(delta: float) -> void:
-	var mouse_pos: Vector2 = get_global_mouse_position()
-	if not weapon.is_attacking:
-		var target_angle: float = (mouse_pos - $WeaponHolder.global_position).angle()
-		$WeaponHolder.rotation = rotate_toward($WeaponHolder.rotation, target_angle, 12.0 * delta)
+	if weapon and is_instance_valid(weapon):
+		var mouse_pos: Vector2 = get_global_mouse_position()
+		if not weapon.is_attacking:
+			var target_angle: float = (mouse_pos - $WeaponHolder.global_position).angle()
+			$WeaponHolder.rotation = rotate_toward($WeaponHolder.rotation, target_angle, 12.0 * delta)
+		
+	var nearby_pickup = pickup_region.get_overlapping_areas().filter(func(area): return area is Ground_item)
+	
+	nearby_pickup.sort_custom(func(a: Area2D, b: Area2D) -> bool:
+		var origin: Vector2 = pickup_region.global_position
+		return origin.distance_squared_to(a.global_position) < origin.distance_squared_to(b.global_position)
+	)
+	
+	var closest_pickup: Ground_item = nearby_pickup[0] if not nearby_pickup.is_empty() else null
+	
+	if closest_pickup != current_pickup:
+		if is_instance_valid(current_pickup):
+			current_pickup.main_canidate = false
+		
+		current_pickup = closest_pickup
+		
+		if is_instance_valid(current_pickup):
+			current_pickup.main_canidate = true
+		
+	if Input.is_action_just_pressed("drop_weapon") and current_weapon_resource:
+		var ground_item: Ground_item = Ground_item.create(current_weapon_resource)
+		
+		get_tree().current_scene.add_child(ground_item)
+		ground_item.global_position = global_position
+		
+		var throw_dir: Vector2 = global_position.direction_to(get_global_mouse_position())
+		var throw_speed: float = randf_range(180.0, 220.0)
+		ground_item.set_velocity(throw_dir * throw_speed)
+		
+		current_weapon_resource = null
+		equip_weapon(current_weapon_resource)
+	
+	if current_pickup and Input.is_action_just_pressed("pick_up_item"):
+		if current_pickup.is_weapon and not current_weapon_resource:
+			equip_weapon(current_pickup.resource)
+		current_pickup.picked_up()
 
 func _on_attack():
 	transit_state("Attacking")

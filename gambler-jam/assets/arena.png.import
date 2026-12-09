@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0rsbx2nfcnqb"
-path="res://.godot/imported/d712635c-c5ef-4332-b1a4-f3af351792ce.jpg-3ff7cdc841df9e06883255368e66fd87.ctex"
+uid="uid://ccpbfoeor27pb"
+path="res://.godot/imported/arena.png-49309fa67fc73d79c5c2bafc8b6bd553.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Ground_item/d712635c-c5ef-4332-b1a4-f3af351792ce.jpg"
-dest_files=["res://.godot/imported/d712635c-c5ef-4332-b1a4-f3af351792ce.jpg-3ff7cdc841df9e06883255368e66fd87.ctex"]
+source_file="res://assets/arena.png"
+dest_files=["res://.godot/imported/arena.png-49309fa67fc73d79c5c2bafc8b6bd553.ctex"]
 
 [params]
 

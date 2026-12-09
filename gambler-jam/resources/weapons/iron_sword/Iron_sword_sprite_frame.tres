@@ -1,3 +1,14 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://cf5vgcplu8wx2"]
 
+[ext_resource type="Texture2D" uid="uid://l060txdmx14m" path="res://resources/weapons/iron_sword/herosword.png" id="1_k873h"]
+
 [resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_k873h")
+}],
+"loop": 1,
+"name": &"0",
+"speed": 5.0
+}]
