@@ -98,8 +98,10 @@ func _physics_process(delta: float) -> void:
 			current_pickup.picked_up()
 
 func _on_hurt(damage: float, kb: Vector2, attacker: Node2D) -> void:
+	if attacker == self:
+		return
+	
 	health -= damage
-	print("damage")
 	latest_attacker = attacker
 	
 	state_machine.disabled = true

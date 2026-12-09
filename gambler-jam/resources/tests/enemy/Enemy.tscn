@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://v0byk2hp6x0o" path="res://resources/tests/enemy/Orge.gd" id="1_4l7mc"]
 [ext_resource type="Texture2D" uid="uid://devwcgsve8h5f" path="res://resources/tests/enemy/art/ogre_idle_anim_f0.png" id="1_mrg20"]
 [ext_resource type="Texture2D" uid="uid://d3wij23gqhel5" path="res://resources/tests/enemy/art/ogre_idle_anim_f1.png" id="2_6shhm"]
-[ext_resource type="Resource" uid="uid://bhx1vjospftwx" path="res://resources/weapons/mayan/Mayen.tres" id="2_ym7tr"]
+[ext_resource type="Resource" uid="uid://bhx1vjospftwx" path="res://resources/weapons/mayan/Mayan.tres" id="2_ym7tr"]
 [ext_resource type="Texture2D" uid="uid://pk0epbaoaux6" path="res://resources/tests/enemy/art/ogre_idle_anim_f2.png" id="3_4qah5"]
 [ext_resource type="Texture2D" uid="uid://bst0qi47kykv" path="res://resources/tests/enemy/art/ogre_idle_anim_f3.png" id="4_vre86"]
 [ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="6_6shhm"]

@@ -10,7 +10,7 @@ var enemy_path=preload("res://resources/tests/enemy/Enemy.tscn")
 func _ready() -> void:
 	for i in range(4):
 		spawn_weapon()
-	for i in range(100):
+	for i in range(10):
 		spawn_enemies()
 func spawn_weapon():
 	var ground_item:Ground_item = Ground_item.create(weapon_resources[randi_range(0,len(weapon_resources)-1)])
