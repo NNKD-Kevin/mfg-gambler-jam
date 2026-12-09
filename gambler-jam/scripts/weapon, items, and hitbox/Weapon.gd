@@ -14,17 +14,19 @@ var is_attacking: bool = false
 var owner_attributes: AttributeSet
 var hurtbox_hit: Array[Node2D] = []
 var attributes: AttributeSet = AttributeSet.new()
+var is_owned_by_ai = false
 
 func _ready() -> void:
 	
 	load_stat()
 	
-	hitbox.monitoring = false
-	
 	if is_instance_valid(_owner) and "attributes" in _owner and _owner.attributes != null:
 		owner_attributes = _owner.attributes
 	else:
 		owner_attributes = AttributeSet.new()
+	
+	if is_instance_valid(_owner) and _owner is EnemyAI:
+		is_owned_by_ai = true
 	
 	hitbox.area_entered.connect(_on_hitbox_area_entered)
 	anim_player.animation_finished.connect(on_anim_finished)
@@ -50,7 +52,6 @@ func attack():
 	
 	hurtbox_hit.clear()
 	
-	hitbox.monitoring = true
 	anim_player.play(anim_name)
 
 func calculate_damage(critical: bool) -> float:
