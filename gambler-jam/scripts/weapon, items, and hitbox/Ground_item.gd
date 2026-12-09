@@ -8,7 +8,7 @@ const SCENE: PackedScene = preload("res://scenes/items/Ground_item.tscn")
 var main_canidate = false
 var is_weapon: bool
 var velocity: Vector2 = Vector2.ZERO
-var resource: Item_resource
+@export var resource: Item_resource
 
 const FRICTION: float = 400.0
 
@@ -16,6 +16,10 @@ static func create(p_resource: Item_resource) -> Ground_item:
 	var item: Ground_item = SCENE.instantiate()
 	item.load_resource(p_resource)
 	return item
+
+func _ready() -> void:
+	if resource:
+		load_resource(resource)
 
 func load_resource(p_resource: Item_resource):
 	var sprite_frames = p_resource.display_textures
