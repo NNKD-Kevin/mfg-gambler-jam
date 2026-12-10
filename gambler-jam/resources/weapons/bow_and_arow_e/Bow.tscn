@@ -1,27 +1,40 @@
 [gd_scene format=3 uid="uid://dyb8vkvwfkqiq"]
 
 [ext_resource type="Script" uid="uid://b5csc80lsmq1l" path="res://resources/weapons/bow_and_arow_e/Bow.gd" id="1_rur4g"]
-[ext_resource type="Texture2D" uid="uid://vwnkfl0ourp2" path="res://resources/weapons/bow_and_arow_e/art/bow.png" id="1_uq7bt"]
-[ext_resource type="Texture2D" uid="uid://cxt8skx854mel" path="res://resources/weapons/bow_and_arow_e/art/bow_pulling_0.png" id="2_rur4g"]
-[ext_resource type="Texture2D" uid="uid://bu31wv7lj4n5r" path="res://resources/weapons/bow_and_arow_e/art/bow_pulling_1.png" id="3_fhh41"]
-[ext_resource type="Texture2D" uid="uid://6fwbiqs0j3f2" path="res://resources/weapons/bow_and_arow_e/art/bow_pulling_2.png" id="4_ra84c"]
+[ext_resource type="Texture2D" uid="uid://bs2evv8v3fog0" path="res://resources/weapons/bow_and_arow_e/art/bow-and-arrow.png" id="2_fkrci"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l3n01"]
+atlas = ExtResource("2_fkrci")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uq7bt"]
+atlas = ExtResource("2_fkrci")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rur4g"]
+atlas = ExtResource("2_fkrci")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhh41"]
+atlas = ExtResource("2_fkrci")
+region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_uq7bt")
+"texture": SubResource("AtlasTexture_l3n01")
 }, {
 "duration": 1.0,
-"texture": ExtResource("2_rur4g")
+"texture": SubResource("AtlasTexture_uq7bt")
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_fhh41")
+"texture": SubResource("AtlasTexture_rur4g")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_ra84c")
+"texture": SubResource("AtlasTexture_fhh41")
 }],
 "loop": 1,
 "name": &"pulling",
@@ -179,7 +192,7 @@ shape = SubResource("CircleShape2D_xrivr")
 [node name="Holder" type="Node2D" parent="." unique_id=719316215]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Holder" unique_id=251268350]
-rotation = 2.3561945
+rotation = 0.7853982
 scale = Vector2(0.99999994, 0.99999994)
 sprite_frames = SubResource("SpriteFrames_xrivr")
 animation = &"pulling"

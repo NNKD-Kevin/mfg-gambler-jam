@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://sa1i12rtscr2"]
 
-[ext_resource type="Texture2D" uid="uid://l060txdmx14m" path="res://resources/weapons/iron_sword/herosword.png" id="1_7kmyv"]
 [ext_resource type="Script" uid="uid://bf3ynboa3w1wg" path="res://scripts/weapon, items, and hitbox/Projectile.gd" id="1_16p2a"]
+[ext_resource type="Texture2D" uid="uid://nx3k4boogy3h" path="res://resources/weapons/iron_sword/sword.png" id="2_ighdh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ugefv"]
 size = Vector2(33.08846, 7)
@@ -81,7 +81,7 @@ collision_mask = 2
 position = Vector2(-3.0897408, -0.08974028)
 rotation = 0.7853982
 scale = Vector2(1.2, 1.2)
-texture = ExtResource("1_7kmyv")
+texture = ExtResource("2_ighdh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=703649302]
 position = Vector2(2.9102592, -0.089738846)

@@ -9,8 +9,8 @@ func load_stats() -> void:
 	super()
 	attributes.set_("speed", 100.0)
 	attributes.set_("max_health", 100.0)
-	attributes.set_("damage", 1.0)
-	attributes.set_("critical_chance", 5.0)
+	attributes.set_("damage", 5.0)
+	attributes.set_("critical_chance", 10.0)
 	attributes.set_("critical_damage_%", 0.5)
 
 func _on_physics_process(_delta: float) -> void:

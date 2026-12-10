@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://l060txdmx14m"
-path="res://.godot/imported/herosword.png-b5d646f00ed6d92d1dfe55beed2d5f3f.ctex"
+uid="uid://yrkvdmblkxec"
+path="res://.godot/imported/elf_m_hit_anim_f0.png-932f206e3e7d8d11b075898d3c95bb29.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/weapons/iron_sword/herosword.png"
-dest_files=["res://.godot/imported/herosword.png-b5d646f00ed6d92d1dfe55beed2d5f3f.ctex"]
+source_file="res://resources/enemies/archer/art/elf_m_hit_anim_f0.png"
+dest_files=["res://.godot/imported/elf_m_hit_anim_f0.png-932f206e3e7d8d11b075898d3c95bb29.ctex"]
 
 [params]
 

@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://b18nvhuhpu8cp"]
+
+[ext_resource type="Script" uid="uid://ckbdlm4fgvfjx" path="res://resources/enemies/swordsman/Swordsman.gd" id="1_dq36y"]
+[ext_resource type="Texture2D" uid="uid://devwcgsve8h5f" path="res://resources/enemies/brute/art/ogre_idle_anim_f0.png" id="1_i4xwo"]
+[ext_resource type="Resource" uid="uid://bg24newo1j860" path="res://resources/weapons/iron_sword/Iron_sword.tres" id="2_0ncyj"]
+[ext_resource type="Texture2D" uid="uid://d3wij23gqhel5" path="res://resources/enemies/brute/art/ogre_idle_anim_f1.png" id="2_dq36y"]
+[ext_resource type="Texture2D" uid="uid://pk0epbaoaux6" path="res://resources/enemies/brute/art/ogre_idle_anim_f2.png" id="3_1srvq"]
+[ext_resource type="Texture2D" uid="uid://bst0qi47kykv" path="res://resources/enemies/brute/art/ogre_idle_anim_f3.png" id="4_e8at2"]
+[ext_resource type="Texture2D" uid="uid://ci1nx7x0jv4pu" path="res://resources/enemies/swordsman/art/orc_warrior_run_anim_f0.png" id="5_0r5uv"]
+[ext_resource type="Texture2D" uid="uid://cryimtg1fw4mo" path="res://resources/enemies/swordsman/art/orc_warrior_run_anim_f1.png" id="6_0ncyj"]
+[ext_resource type="Texture2D" uid="uid://dt226ehikw20d" path="res://resources/enemies/swordsman/art/orc_warrior_run_anim_f2.png" id="7_ro6h5"]
+[ext_resource type="Texture2D" uid="uid://cg67y1uevvmuu" path="res://resources/enemies/swordsman/art/orc_warrior_run_anim_f3.png" id="8_hwfpy"]
+[ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="9_kd8hw"]
+[ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="10_q5rfr"]
+[ext_resource type="Script" uid="uid://08veud5ky1t5" path="res://resources/enemies/swordsman/states/Chasing.gd" id="12_0r5uv"]
+[ext_resource type="Script" uid="uid://cj1mjb661t1n5" path="res://resources/enemies/swordsman/states/Strafing.gd" id="13_0r5uv"]
+[ext_resource type="Script" uid="uid://yaajbc8uewxr" path="res://resources/enemies/swordsman/states/Lunging.gd" id="14_0ncyj"]
+[ext_resource type="Script" uid="uid://v7hbnqo8dmev" path="res://resources/enemies/swordsman/states/Retreating.gd" id="15_ro6h5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vku5v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_i4xwo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_dq36y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1srvq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_e8at2")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_0r5uv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_0ncyj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ro6h5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_hwfpy")
+}],
+"loop": 1,
+"name": &"running",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(9.5, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jk6i2"]
+size = Vector2(16, 24)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e81tt"]
+radius = 18.0
+
+[node name="Swordsman" type="CharacterBody2D" unique_id=794021318 node_paths=PackedStringArray("hurtbox", "animated_sprite", "state_machine", "weapon_holder") groups=["ENEMY"]]
+script = ExtResource("1_dq36y")
+attack_range = 30.0
+hurtbox = NodePath("Hurtbox")
+animated_sprite = NodePath("AnimatedSprite2D")
+state_machine = NodePath("State Machine")
+s_weapon = ExtResource("2_0ncyj")
+weapon_holder = NodePath("WeaponHolder")
+ally_groups = Array[String](["ENEMY"])
+
+[node name="WeaponHolder" type="Node2D" parent="." unique_id=685192471]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2123833561]
+position = Vector2(-1, -9)
+scale = Vector2(1.2, 1.2)
+sprite_frames = SubResource("SpriteFrames_vku5v")
+animation = &"running"
+frame_progress = 0.00010736121
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1554510220]
+position = Vector2(0.25, -2.5)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=2064711649]
+collision_layer = 2
+script = ExtResource("9_kd8hw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=84080137]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_jk6i2")
+
+[node name="personal_space" type="Area2D" parent="." unique_id=1778403201]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="personal_space" unique_id=251821241]
+shape = SubResource("CircleShape2D_e81tt")
+
+[node name="State Machine" type="Node" parent="." unique_id=1009030871 node_paths=PackedStringArray("starting_state")]
+script = ExtResource("10_q5rfr")
+starting_state = NodePath("Chasing")
+
+[node name="Chasing" type="Node" parent="State Machine" unique_id=1640969230 node_paths=PackedStringArray("animated_sprite", "personal_space")]
+script = ExtResource("12_0r5uv")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+personal_space = NodePath("../../personal_space")
+
+[node name="Strafing" type="Node" parent="State Machine" unique_id=195169440 node_paths=PackedStringArray("animated_sprite", "personal_space")]
+script = ExtResource("13_0r5uv")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+personal_space = NodePath("../../Hurtbox")
+
+[node name="Lunging" type="Node" parent="State Machine" unique_id=1127360197 node_paths=PackedStringArray("animated_sprite", "personal_space")]
+script = ExtResource("14_0ncyj")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+personal_space = NodePath("../../personal_space")
+
+[node name="Retreating" type="Node" parent="State Machine" unique_id=1482150325 node_paths=PackedStringArray("animated_sprite", "personal_space")]
+script = ExtResource("15_ro6h5")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+personal_space = NodePath("../../personal_space")

@@ -4,7 +4,10 @@ var sword_res=preload("res://resources/weapons/iron_sword/Iron_sword.tres")
 var spear_res=preload("res://resources/weapons/spear/Spear.tres")
 var mayan_res=preload("res://resources/weapons/mayan/Mayan.tres")
 var weapon_resources=[sword_res,spear_res,mayan_res]
-var enemy_path=preload("res://resources/enemies/Archers/Archer.tscn")
+var brute_path=preload("res://resources/enemies/brute/Brute.tscn")
+var swordsman_path=preload("res://resources/enemies/swordsman/Swordsman.tscn")
+var archer_path=preload("res://resources/enemies/archer/Archer.tscn")
+var enemy_scenes=[brute_path, swordsman_path, archer_path]
 var spawnpoints=[Vector2(-335,-170),Vector2(-45,-280),Vector2(250,-160),Vector2(375,100),Vector2(240,340),Vector2(-50,420),Vector2(-320,330)]
 @onready var player: Player = $Player
 var spawning=true
@@ -21,12 +24,12 @@ func spawn_weapon():
 	add_child(ground_item)
 
 func spawn_enemies():
-	var enemy=enemy_path.instantiate()
+	var enemy=enemy_scenes[randi_range(0,len(enemy_scenes)-1)].instantiate()
 	enemy.global_position=spawnpoints[randi_range(0,len(spawnpoints)-1)]
 	enemy.target=player
 	add_child(enemy)
 	enemies_count+=1
-	if enemies_count>10:
+	if enemies_count>16:
 		spawning=false
 
 
