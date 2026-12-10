@@ -1,34 +1,46 @@
 extends Weapon
 
-
 func load_stat():
 	super()
-	attributes.set_("damage", 8.0)
-	attributes.set_("knockback", 4.0)
+	attributes.set_("damage", 30.0)
+	attributes.set_("knockback", 6.0)
+	attributes.set_("stun_duration", 0.25)
 
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("left_c") and not is_owned_by_ai:
 		request_attack()
 
-func attack():
-	is_attack_queued = false
-	is_attacking = true
-	
-	hurtbox_hit.clear()
-	
-	anim_player.play(anim_name)
+func _on_hitbox_area_entered(area: Area2D) -> void:
+	if not (area is Hurtbox):
+		return
 
-func get_kb(t: Node2D) -> Vector2:
-	var kb_force:float = (attributes.get_("knockback") + owner_attributes.get_("knockback")) * 64 #64 is an arbitrary value no need to worry
-	var kb_vector = (t.global_position - hitbox.global_position).normalized() * kb_force
-	return kb_vector
-
-func on_anim_finished(fname: StringName):
-	if fname == anim_name:
-		is_attacking = false
+	if area in hurtbox_hit:
+		return
+	
+	if area == _owner.hurtbox:
+		return
 		
-		if is_attack_queued:
-			attack()
-		else:
-			anim_player.play(&"RESET")
+	hurtbox_hit.append(area)
+	var max_dist: float = 64.0
+	var dist: float = hitbox.global_position.distance_to(area.global_position)
+	var falloff: float = clampf(1.0 - (dist / max_dist), 0.2, 1.0) # Change 0.2 to 0.0 if you want full 0% falloff at max range
+
+	var is_crit = check_critical()
+	var dmg = calculate_damage(is_crit) * falloff
+	
+	var stun_duration: float = attributes.get_("stun_duration")
+	
+	area.receive_hit(dmg, kb_dir(area), kb_force() * falloff, stun_duration, is_crit, _owner)
+
+func attack():
+	super()
+	apply_recoil(hitbox)
+
+func apply_recoil(area: Area2D):
+	var from_area = (area.global_position - _owner.global_position).normalized()
+	_owner.apply_knockback(from_area, recoil)
+	_owner.apply_stun(recoil_duration)
+
+func kb_dir(t: Node2D):
+	return (t.global_position - _owner.global_position).normalized()

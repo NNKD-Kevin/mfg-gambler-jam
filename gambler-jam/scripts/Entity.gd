@@ -6,32 +6,36 @@ class_name Entity
 @export var state_machine: State_Machine
 @export var s_weapon: Item_resource
 @export var weapon_holder: Node2D
+@export var ally_groups: Array[String] = []
 
 var attributes: AttributeSet
 var health: float
 var last_attacker: Entity
-var ally_groups: Array[String] = []
 var stun_period: float = 0.25
 var stun_timer: float = 0.0
 var current_weapon_resource: Item_resource
 var weapon: Weapon
 var can_flip_sprite: bool = true
-var can_move: bool = true
+var speed: float
 
 var knockback_velocity: Vector2 = Vector2.ZERO
+var hit_tween: Tween
 
-const KNOCKBACK_FRICTION: float = 1200
+const KNOCKBACK_FRICTION: float = 1200.0
 
 func _ready() -> void:
 	_on_ready()
 
-func _on_ready():
+func _on_ready() -> void:
+	# Run after state machine nodes so knockback layers cleanly on top of movement
+	process_physics_priority = 10
 	load_stats()
 	health = attributes.get_("max_health") if attributes.get_("max_health") != 0.0 else 100.0
+	speed = attributes.get_("speed") if attributes.get_("speed") != 0.0 else 100.0
 	equip_weapon(s_weapon)
 	hurtbox.hurt.connect(_on_hurt)
 
-func load_stats():
+func load_stats() -> void:
 	attributes = AttributeSet.new()
 	attributes.clear_()
 
@@ -40,13 +44,16 @@ func equip_weapon(resource: Item_resource) -> void:
 		weapon_holder.remove_child(child)
 		child.queue_free()
 	
-	current_weapon_resource = resource
+	current_weapon_resource = null
 	weapon = null
 	
 	if not resource or not resource.packed_scene:
 		return
 	
-	var weapon_scene := resource.packed_scene.instantiate() as Weapon
+	# Duplicate the resource so each entity gets its own independent copy
+	current_weapon_resource = resource.duplicate(true)
+	
+	var weapon_scene := current_weapon_resource.packed_scene.instantiate() as Weapon
 	if not weapon_scene:
 		return
 	
@@ -54,24 +61,47 @@ func equip_weapon(resource: Item_resource) -> void:
 	weapon = weapon_scene
 	weapon_holder.add_child(weapon)
 
-func _on_process(_delta: float):
-	pass
+func _process(delta: float) -> void:
+	_on_process(delta)
+	
+func _physics_process(delta: float) -> void:
+	_on_physics_process(delta)
 
-func _on_physics_process(_delta: float):
-	if stun_timer >= 0:
-		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, KNOCKBACK_FRICTION * _delta)
+func _on_process(_delta: float) -> void:
+	handle_weapon(_delta)
+	speed = attributes.get_("speed")
+	if is_instance_valid(weapon):
+		speed += weapon.attributes.get_("speed")
+
+func _on_physics_process(_delta: float) -> void:
+	# Always decay knockback every frame so residual force never lingers or stacks
+	knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, KNOCKBACK_FRICTION * _delta)
+
+	if stun_timer > 0.0:
 		stun_timer -= _delta
+		velocity = knockback_velocity
+		move_and_slide()
 	else:
 		if state_machine.disabled:
 			state_machine.disabled = false
+		if health <= 0.0:
+			queue_free()
+			return
+		
+		# Apply any remaining knockback on top of state machine velocity without accumulating it
+		if knockback_velocity != Vector2.ZERO:
+			velocity += knockback_velocity
+			move_and_slide()
+			velocity -= knockback_velocity
+			
+func handle_weapon(_delta: float) -> void:
+	can_flip_sprite = true
 
-func handle_weapon(_delta: float):
 	if is_instance_valid(weapon):
 		var is_attacking: bool = weapon.is_attacking
-		can_move = not is_attacking or weapon.can_move_when_attack
-		can_flip_sprite = not is_attacking or weapon.can_flip_sprite_when_attack
+		can_flip_sprite = not is_attacking or weapon.can_rotate_sprite_while_attack
 
-		if not is_attacking or weapon.can_move_rotate_when_attack:
+		if not is_attacking or weapon.can_rotate_weapon_while_attack:
 			var mouse_pos: Vector2 = get_global_mouse_position()
 			var target_angle: float = (mouse_pos - weapon_holder.global_position).angle()
 			weapon_holder.rotation = rotate_toward(weapon_holder.rotation, target_angle, 12.0 * _delta)
@@ -86,15 +116,19 @@ func _on_hurt(damage: float, kb_dir: Vector2, force: float, stun_duration: float
 	apply_knockback(kb_dir, force)
 	apply_stun(stun_duration)
 	
-	animated_sprite.modulate = Color(10.0, 2.0, 2.0, 1.0) if critical else Color(255.0, 0.0, 0.0, 1.0)
-	var tween = create_tween()
-	tween.tween_property(animated_sprite, "modulate", Color.WHITE, 0.15)
+	if hit_tween:
+		hit_tween.kill()
+		
+	animated_sprite.modulate = Color(10.0, 2.0, 2.0, 1.0) if critical else Color(10.0, 10.0, 10.0, 1.0)
+	hit_tween = create_tween()
+	hit_tween.tween_property(animated_sprite, "modulate", Color.WHITE, 0.15)
 
-func apply_knockback(direction: Vector2, force: float):
-	knockback_velocity += direction * force
+func apply_knockback(direction: Vector2, force: float) -> void:
+	# Overwrite instead of += so simultaneous hits don't launch the entity at combined speed
+	knockback_velocity = direction.normalized() * force
 
-func apply_stun(duration: float):
-	stun_timer = duration
+func apply_stun(duration: float) -> void:
+	stun_timer = maxf(stun_timer, duration)
 	state_machine.disabled = true
 
 static func is_arrays_intersect(array_a: Array, array_b: Array) -> bool:

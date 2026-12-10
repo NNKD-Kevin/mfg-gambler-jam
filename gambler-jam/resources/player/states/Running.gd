@@ -10,14 +10,6 @@ const friction: float = 3000.0
 func on_physics_process(_delta: float) -> void:
 	animated_sprite.play("running")
 	
-	#handle sprite direction
-	var mouse_pos = player.get_global_mouse_position()
-	var dir_x_of_mouse = mouse_pos.x - player.global_position.x
-	if dir_x_of_mouse < 0:
-		animated_sprite.flip_h = true
-	else:
-		animated_sprite.flip_h = false
-	
 	var direction: Vector2 = GameInputUtils.movement_inputs()
 	var v = player.velocity
 	
@@ -32,6 +24,6 @@ func on_physics_process(_delta: float) -> void:
 func check_transit_condition() -> void:
 	if dash_timer.is_stopped() and GameInputUtils.dash_check():
 		transition.emit("Dashing")
-	if player.velocity == Vector2.ZERO:
+	elif player.velocity == Vector2.ZERO:
 		transition.emit("Idle")
 		

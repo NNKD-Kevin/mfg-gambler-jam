@@ -1,59 +1,30 @@
 extends Entity
 class_name Player
 
-@export var starting_weapon: Item_resource
-
 @onready var pickup_region: Area2D = $PickupRegion
 
 var current_pickup: Ground_item = null
 
-var latest_attacker: Node2D
-var stun_duration: float = 0.2
-const knockback_friction: float = 1200.0
+func load_stats() -> void:
+	super()
+	attributes.set_("speed", 100.0)
+	attributes.set_("max_health", 100.0)
+	attributes.set_("damage", 1.0)
+	attributes.set_("critical_chance", 5.0)
+	attributes.set_("critical_damage_%", 0.5)
 
-func _ready() -> void:
-	attributes = AttributeSet.new()
-	equip_weapon(starting_weapon)
-
-func equip_weapon(resource: Item_resource) -> void:
-	for child: Node2D in $WeaponHolder.get_children():
-		child.queue_free()
-	if not resource or not resource.packed_scene:
-		return
+func _on_physics_process(_delta: float) -> void:
+	super(_delta)
 	
-	current_weapon_resource = resource
-	var weapon_scene: Weapon = resource.packed_scene.instantiate()
+	handle_pick_and_drop()
 	
-	if weapon_scene.has_signal("attacked"):
-		weapon_scene.attacked.connect(_on_attack)
-		
-	weapon_scene._owner = self
-		
-	$WeaponHolder.add_child(weapon_scene)
-	weapon = $WeaponHolder.get_child(0)
-	
-func _physics_process(delta: float) -> void:
-	if health<=0:
-		get_tree().change_scene_to_file("res://scenes/lose.tscn")
-	if stun_timer >= 0:
-		velocity = velocity.move_toward(Vector2.ZERO, knockback_friction * delta)
-		move_and_slide()
-		
-		stun_timer -= delta
-	else:
-		if state_machine.disabled:
-			state_machine.disabled = false
-	
-	if health <= 0 and stun_timer <= 0:
-		queue_free()
-	
-	if weapon and is_instance_valid(weapon):
+	if can_flip_sprite:
 		var mouse_pos: Vector2 = get_global_mouse_position()
-		if not weapon.is_attacking:
-			var target_angle: float = (mouse_pos - $WeaponHolder.global_position).angle()
-			$WeaponHolder.rotation = rotate_toward($WeaponHolder.rotation, target_angle, 12.0 * delta)
-		
-	var nearby_pickup = pickup_region.get_overlapping_areas().filter(func(area): return area is Ground_item)
+		var dir_x_of_mouse: float = mouse_pos.x - global_position.x
+		animated_sprite.flip_h = dir_x_of_mouse < 0.0
+
+func handle_pick_and_drop() -> void:
+	var nearby_pickup := pickup_region.get_overlapping_areas().filter(func(area): return area is Ground_item)
 	
 	nearby_pickup.sort_custom(func(a: Area2D, b: Area2D) -> bool:
 		var origin: Vector2 = pickup_region.global_position
@@ -78,19 +49,12 @@ func _physics_process(delta: float) -> void:
 		ground_item.global_position = global_position
 		
 		var throw_dir: Vector2 = global_position.direction_to(get_global_mouse_position())
-		var throw_speed: float = randf_range(180.0, 220.0)
+		var throw_speed: float = randf_range(160.0, 200.0)
 		ground_item.set_velocity(throw_dir * throw_speed)
 		
-		current_weapon_resource = null
-		equip_weapon(current_weapon_resource)
+		equip_weapon(null)
 	
 	if current_pickup and Input.is_action_just_pressed("pick_up_item") and not weapon:
 		if current_pickup.is_weapon and not current_weapon_resource:
 			equip_weapon(current_pickup.resource)
 			current_pickup.picked_up()
-
-func _on_attack():
-	transit_state("Attacking")
-
-func transit_state(state_name: String) -> void:
-	state_machine.transit_state(state_name)

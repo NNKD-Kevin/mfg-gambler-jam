@@ -1,20 +1,57 @@
 extends Weapon
 
+@export_file("*.tscn") var projectile_path: String
+
+var is_charging = false
+var pull_back_strength = 0.0
+
 func load_stat():
 	super()
 	
 	attributes.set_("damage", 10.0)
 	attributes.set_("knockback", 5.0)
+	attributes.set_("stun_duration", 0.25)
 
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("left_c"):
+	
+	if Input.is_action_pressed("right_c"):
+		charge_throw(delta)
+	elif is_charging:
+		launch_sword()
+	elif Input.is_action_just_pressed("left_c"):
 		request_attack()
 
+func charge_throw(delta: float):
+	if !is_charging:
+			is_charging = true
+			anim_player.play("pull_back")
+		
+	pull_back_strength = min(pull_back_strength + delta * 2, 1.0)
+
+func launch_sword():
+	var projectile_scene = load(projectile_path) as PackedScene
+	var proj = projectile_scene.instantiate()
+	get_tree().current_scene.add_child(proj)
+	proj.global_position = hitbox.global_position
+	
+	var mous_pos: Vector2 = _owner.get_global_mouse_position()
+	
+	var aim_direction: Vector2 = (mous_pos - proj.global_position).normalized()
+	proj.load_(_owner, aim_direction, 600.0 * pull_back_strength, 5)
+	
+	_owner.equip_weapon(null)
+
 func attack():
+	is_attack_queued = false
+	is_attacking = true
+	
+	hurtbox_hit.clear()
+	
 	if _owner.get_global_mouse_position().x < _owner.global_position.x:
-		anim_name = &"attack_2"
+		anim_player.play(anim_names[1])
 	else:
-		anim_name = &"attack"
-	super()
+		anim_player.play(anim_names[0])
+	
+
 	

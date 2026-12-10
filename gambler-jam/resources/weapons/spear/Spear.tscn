@@ -100,10 +100,9 @@ _data = {
 script = ExtResource("1_2j88d")
 anim_player = NodePath("AnimationPlayer")
 hitbox = NodePath("Hitbox")
-anim_names = null
-can_move_while_attack = null
-can_rotate_weapon_while_attack = null
-can_rotate_sprite_while_attack = null
+recoil = 250.0
+can_rotate_weapon_while_attack = false
+can_rotate_sprite_while_attack = false
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=186819305]
 collision_mask = 2

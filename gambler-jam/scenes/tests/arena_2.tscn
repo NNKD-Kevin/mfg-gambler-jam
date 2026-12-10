@@ -1035,7 +1035,7 @@ texture = ExtResource("1_bbtl2")
 31:27/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_bbtl2"]
-physics_layer_0/collision_layer = 1
+physics_layer_0/collision_layer = 3
 sources/0 = SubResource("TileSetAtlasSource_rv1k2")
 
 [node name="Arena2" type="Node2D" unique_id=655338879]

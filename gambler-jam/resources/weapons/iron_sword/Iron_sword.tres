@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Item_resource" format=3 uid="uid://dcimr80umixc1"]
+[gd_resource type="Resource" script_class="Item_resource" format=3 uid="uid://bg24newo1j860"]
 
 [ext_resource type="SpriteFrames" uid="uid://cf5vgcplu8wx2" path="res://resources/weapons/iron_sword/Iron_sword_sprite_frame.tres" id="1_c2ed2"]
 [ext_resource type="PackedScene" uid="uid://b6bm7wy3rc83t" path="res://resources/weapons/iron_sword/Iron_sword.tscn" id="2_d0vq8"]
@@ -6,7 +6,6 @@
 
 [resource]
 script = ExtResource("3_c2ed2")
-name = "Iron Sword"
 packed_scene = ExtResource("2_d0vq8")
 display_textures = ExtResource("1_c2ed2")
 metadata/_custom_type_script = "uid://yos3wor3et28"

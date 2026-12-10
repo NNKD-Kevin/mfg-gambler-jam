@@ -14,8 +14,7 @@
 [ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="10_4l7mc"]
 [ext_resource type="Script" uid="uid://b1hfyqk4744ou" path="res://resources/tests/enemy/states/Chasing.gd" id="11_snvmm"]
 [ext_resource type="Script" uid="uid://dm6h5cxoi0osp" path="res://resources/tests/enemy/states/Strafing.gd" id="12_50rg3"]
-[ext_resource type="Script" uid="uid://bht5tyfo2onm5" path="res://resources/tests/enemy/states/Hurting.gd" id="15_h781b"]
-[ext_resource type="Script" uid="uid://56tqykcd0dp3" path="res://resources/tests/enemy/Lunging.gd" id="15_ym7tr"]
+[ext_resource type="Script" uid="uid://56tqykcd0dp3" path="res://resources/tests/enemy/states/Lunging.gd" id="15_ym7tr"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
 animations = [{
@@ -63,12 +62,14 @@ size = Vector2(22, 28)
 [sub_resource type="CircleShape2D" id="CircleShape2D_13qdw"]
 radius = 20.0
 
-[node name="Enemy" type="CharacterBody2D" unique_id=749678852 node_paths=PackedStringArray("state_machine", "hurtbox", "animated_sprite")]
+[node name="Enemy" type="CharacterBody2D" unique_id=749678852 node_paths=PackedStringArray("hurtbox", "animated_sprite", "state_machine", "weapon_holder") groups=["ENEMY"]]
 script = ExtResource("1_4l7mc")
-state_machine = NodePath("State Machine")
 hurtbox = NodePath("Hurtbox")
 animated_sprite = NodePath("AnimatedSprite2D")
-weapon_resource = ExtResource("2_ym7tr")
+state_machine = NodePath("State Machine")
+s_weapon = ExtResource("2_ym7tr")
+weapon_holder = NodePath("WeaponHolder")
+ally_groups = Array[String](["ENEMY"])
 
 [node name="WeaponHolder" type="Node2D" parent="." unique_id=1575480590]
 
@@ -107,10 +108,6 @@ personal_space = NodePath("../../personal_space")
 script = ExtResource("12_50rg3")
 animated_sprite = NodePath("../../AnimatedSprite2D")
 personal_space = NodePath("../../personal_space")
-
-[node name="Hurting" type="Node" parent="State Machine" unique_id=1438317629 node_paths=PackedStringArray("animated_sprite")]
-script = ExtResource("15_h781b")
-animated_sprite = NodePath("../../AnimatedSprite2D")
 
 [node name="Lunging" type="Node" parent="State Machine" unique_id=617444913 node_paths=PackedStringArray("animated_sprite", "personal_space")]
 script = ExtResource("15_ym7tr")

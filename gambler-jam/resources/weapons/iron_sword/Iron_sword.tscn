@@ -32,6 +32,18 @@ tracks/1/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hitbox:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_8hre7"]
 resource_name = "attack"
@@ -89,17 +101,50 @@ tracks/1/keys = {
 "values": [true, false]
 }
 
+[sub_resource type="Animation" id="Animation_qw3v8"]
+resource_name = "pull_back"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hitbox:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-2, 0), Vector2(-4, 0), Vector2(-6, 0), Vector2(-8, 0), Vector2(-10, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hitbox:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [3.1415927]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ihtsp"]
 _data = {
 &"RESET": SubResource("Animation_27sab"),
 &"attack": SubResource("Animation_8hre7"),
-&"attack_2": SubResource("Animation_ihtsp")
+&"attack_2": SubResource("Animation_ihtsp"),
+&"pull_back": SubResource("Animation_qw3v8")
 }
 
 [node name="Iron_Sword" type="Node2D" unique_id=1147053055 node_paths=PackedStringArray("anim_player", "hitbox")]
 script = ExtResource("1_27sab")
+projectile_path = "uid://sa1i12rtscr2"
 anim_player = NodePath("AnimationPlayer")
 hitbox = NodePath("Hitbox")
+anim_names = Array[String](["attack", "attack_2"])
+can_rotate_weapon_while_attack = false
+can_rotate_sprite_while_attack = false
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=245749936]
 collision_mask = 2

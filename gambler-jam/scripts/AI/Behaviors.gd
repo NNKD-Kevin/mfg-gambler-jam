@@ -1,12 +1,12 @@
 extends Node
 class_name Behaviors
 
-static func chase_target(target:CharacterBody2D, enemy:CharacterBody2D, offset:float=0.0, value:float=1.0):
+static func chase_target(position:Vector2, enemy:CharacterBody2D, offset:float=0.0, value:float=1.0):
 	var weights: Array[float] = []
 	weights.resize(16)
 	weights.fill(0.0)
 
-	var to_target: Vector2 = target.global_position - enemy.global_position
+	var to_target: Vector2 = position - enemy.global_position
 	if to_target.is_zero_approx():
 		return weights
 
@@ -37,12 +37,12 @@ static func avoid_target(target:CharacterBody2D, enemy:CharacterBody2D, offset:f
 
 	return weights
 
-static func strafe(target: CharacterBody2D, enemy: CharacterBody2D, side_bias:float=0.25, strafe_offset:float=0.0, offset:float=0.0, value:float=1.0):
+static func strafe(position: Vector2, enemy: CharacterBody2D, side_bias:float=0.25, strafe_offset:float=0.0, offset:float=0.0, value:float=1.0):
 	var weights: Array[float] = []
 	weights.resize(16)
 	weights.fill(0.0)
 
-	var to_target: Vector2 = target.global_position - enemy.global_position
+	var to_target: Vector2 = position - enemy.global_position
 	if to_target.is_zero_approx():
 		return weights
 

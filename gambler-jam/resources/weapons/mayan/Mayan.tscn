@@ -115,10 +115,14 @@ _data = {
 &"attack": SubResource("Animation_jl266")
 }
 
-[node name="Mayen" type="Node2D" unique_id=125513767 node_paths=PackedStringArray("anim_player", "hitbox")]
+[node name="Mayan" type="Node2D" unique_id=125513767 node_paths=PackedStringArray("anim_player", "hitbox")]
 script = ExtResource("1_kn6li")
 anim_player = NodePath("AnimationPlayer")
 hitbox = NodePath("HitArea")
+recoil = 300.0
+recoil_duration = 0.25
+can_rotate_weapon_while_attack = false
+can_rotate_sprite_while_attack = false
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1343109810]
 modulate = Color(1, 1, 1, 0)
@@ -134,11 +138,11 @@ scale = Vector2(1.5, 1.5)
 texture = ExtResource("3_5lvkj")
 
 [node name="HitArea" type="Area2D" parent="." unique_id=194514493]
+position = Vector2(32, 0)
 collision_mask = 2
 monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" unique_id=171978223]
-position = Vector2(36, 0)
 shape = SubResource("CircleShape2D_xrivr")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=911449238]
