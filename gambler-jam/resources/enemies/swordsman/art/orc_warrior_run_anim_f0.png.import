@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://yrkvdmblkxec"
-path="res://.godot/imported/elf_m_hit_anim_f0.png-e727192c25bae62cf31a84e2c4839fdf.ctex"
+uid="uid://ci1nx7x0jv4pu"
+path="res://.godot/imported/orc_warrior_run_anim_f0.png-61bcbc687720068ad720902a655860b4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/enemies/archers/art/elf_m_hit_anim_f0.png"
-dest_files=["res://.godot/imported/elf_m_hit_anim_f0.png-e727192c25bae62cf31a84e2c4839fdf.ctex"]
+source_file="res://resources/enemies/swordsman/art/orc_warrior_run_anim_f0.png"
+dest_files=["res://.godot/imported/orc_warrior_run_anim_f0.png-61bcbc687720068ad720902a655860b4.ctex"]
 
 [params]
 

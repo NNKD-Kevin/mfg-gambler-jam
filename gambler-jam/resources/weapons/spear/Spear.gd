@@ -10,9 +10,9 @@ var is_charging: bool = false
 #Best game ever
 func load_stat():
 	super()
-	attributes.set_("damage", 20.0)
-	attributes.set_("projectile_damage", 30.0)
-	attributes.set_("knockback", 6.0)
+	attributes.set_("damage", 11.0)
+	attributes.set_("projectile_damage", 15.0)
+	attributes.set_("knockback", 5.0)
 	attributes.set_("stun_duration", 0.25)
 	attributes.set_("critical_chance", 20.0)
 	attributes.set_("critical_damage_%", 0.2)
@@ -39,7 +39,7 @@ func launch_spear():
 	var mous_pos: Vector2 = _owner.get_global_mouse_position()
 	var damage = attributes.get_("projectile_damage") * charging_strength
 	var aim_direction: Vector2 = (mous_pos - proj.global_position).normalized()
-	proj.load_(_owner, aim_direction, 800.0 * charging_strength, 0.0, damage, round(charging_strength * 4))
+	proj.load_(_owner, aim_direction, 600.0 * charging_strength, 0.0, damage, round(charging_strength * 2))
 
 	is_charging = false
 	

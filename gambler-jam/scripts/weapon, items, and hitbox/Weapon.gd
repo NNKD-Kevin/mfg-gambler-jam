@@ -85,7 +85,6 @@ func calculate_damage(critical: bool) -> float:
 func apply_recoil(area: Area2D):
 	var from_area = area.global_position - _owner.global_position
 	_owner.apply_knockback(from_area, -recoil)
-	print(from_area)
 	_owner.apply_stun(recoil_duration)
 
 func check_critical() -> bool:

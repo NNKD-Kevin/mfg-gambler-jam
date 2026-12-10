@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://l060txdmx14m"
-path="res://.godot/imported/herosword.png-b5d646f00ed6d92d1dfe55beed2d5f3f.ctex"
+uid="uid://cg67y1uevvmuu"
+path="res://.godot/imported/orc_warrior_run_anim_f3.png-573e316f6072c5129bac3c77e305a783.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/weapons/iron_sword/herosword.png"
-dest_files=["res://.godot/imported/herosword.png-b5d646f00ed6d92d1dfe55beed2d5f3f.ctex"]
+source_file="res://resources/enemies/swordsman/art/orc_warrior_run_anim_f3.png"
+dest_files=["res://.godot/imported/orc_warrior_run_anim_f3.png-573e316f6072c5129bac3c77e305a783.ctex"]
 
 [params]
 

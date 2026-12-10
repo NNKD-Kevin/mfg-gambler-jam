@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://h224yoku813c"
-path="res://.godot/imported/elf_m_idle_anim_f2.png-42800dc10f868f31315b087b1f606b32.ctex"
+uid="uid://locvt5n5dxhb"
+path="res://.godot/imported/elf_m_idle_anim_f3.png-59b55adda5462abc0ef87b22b56386ce.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/enemies/archers/art/elf_m_idle_anim_f2.png"
-dest_files=["res://.godot/imported/elf_m_idle_anim_f2.png-42800dc10f868f31315b087b1f606b32.ctex"]
+source_file="res://resources/enemies/archer/art/elf_m_idle_anim_f3.png"
+dest_files=["res://.godot/imported/elf_m_idle_anim_f3.png-59b55adda5462abc0ef87b22b56386ce.ctex"]
 
 [params]
 

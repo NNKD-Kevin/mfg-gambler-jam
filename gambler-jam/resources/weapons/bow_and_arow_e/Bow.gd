@@ -7,7 +7,7 @@ var is_charging: bool = false
 #Best game ever
 func load_stat():
 	super()
-	attributes.set_("projectile_damage", 30.0)
+	attributes.set_("projectile_damage", 5.0)
 
 func _process(delta: float) -> void:
 	if not is_owned_by_ai:
@@ -31,8 +31,10 @@ func shoot():
 	else:
 		aim_direction = Vector2.RIGHT.rotated(global_rotation)
 
-	proj.load_(_owner, aim_direction, 1200.0 * charging_strength, 0.0, damage, 1.0)
-	
+	if not is_owned_by_ai:
+		proj.load_(_owner, aim_direction, 800.0 * charging_strength, randf_range(-0.2, 0.2), damage, 1.0)
+	else:
+		proj.load_(_owner, aim_direction, 800.0 * charging_strength, randf_range(-0.5, 0.5), damage, 1.0)
 	force_recoil(-aim_direction)
 	
 	is_charging = false
@@ -52,5 +54,8 @@ func charge_projectile(delta: float):
 	if !is_charging:
 			is_charging = true
 			anim_player.play("pulling_back")
-		
-	charging_strength = min(charging_strength + delta * (0.8/0.9), 1.0)
+	
+	if not is_owned_by_ai:
+		charging_strength = min(charging_strength + delta * (0.8/0.9), 1.0)
+	else:
+		charging_strength = min(charging_strength + delta * (0.4/0.9), 1.0)

@@ -29,7 +29,7 @@ func on_physics_process(_delta: float) -> void:
 	combined = EnemyAIUtils.normalize_array_neg1_1(combined)
 	
 	var chosen_dir: Vector2 = EnemyAIUtils.get_best_unobstructed_path(enemy, combined)
-	var steer_dir: Vector2 = EnemyAIUtils.steer_towards(enemy, chosen_dir, enemy.aggressive_turn_speed, _delta)
+	var steer_dir: Vector2 = EnemyAIUtils.steer_towards(enemy, chosen_dir, enemy.turn_speed, _delta)
 
-	enemy.velocity = steer_dir * enemy.aggressive_speed
+	enemy.velocity = steer_dir * enemy.speed
 	enemy.move_and_slide()

@@ -107,7 +107,6 @@ can_rotate_sprite_while_attack = false
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=186819305]
 collision_mask = 2
-monitoring = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Hitbox" unique_id=772863500]
 position = Vector2(26, 0)
@@ -116,7 +115,7 @@ scale = Vector2(1.5, 1.5)
 texture = ExtResource("1_k0sbd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=714151137]
-position = Vector2(46, 0)
+position = Vector2(50, 0)
 shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=432622084]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://div83vdureqrf"
-path="res://.godot/imported/elf_m_run_anim_f2.png-4d04be10c7a1c13e70badc86ad1aea7b.ctex"
+uid="uid://ceulclmbtx18t"
+path="res://.godot/imported/mace.png-8a11498b3bf7adc3f271bac3715f5c19.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/enemies/archers/art/elf_m_run_anim_f2.png"
-dest_files=["res://.godot/imported/elf_m_run_anim_f2.png-4d04be10c7a1c13e70badc86ad1aea7b.ctex"]
+source_file="res://resources/weapons/mayan/mace.png"
+dest_files=["res://.godot/imported/mace.png-8a11498b3bf7adc3f271bac3715f5c19.ctex"]
 
 [params]
 

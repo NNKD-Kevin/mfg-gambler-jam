@@ -8,8 +8,8 @@ var pull_back_strength = 0.0
 func load_stat():
 	super()
 	
-	attributes.set_("damage", 10.0)
-	attributes.set_("projectile_damage", 20.0)
+	attributes.set_("damage", 7.0)
+	attributes.set_("projectile_damage", 10.0)
 	attributes.set_("knockback", 5.0)
 	attributes.set_("stun_duration", 0.25)
 
@@ -40,7 +40,7 @@ func launch_sword():
 	var mous_pos: Vector2 = _owner.get_global_mouse_position()
 	var damage = attributes.get_("projectile_damage") * pull_back_strength
 	var aim_direction: Vector2 = (mous_pos - proj.global_position).normalized()
-	proj.load_(_owner, aim_direction, 600.0 * pull_back_strength, 5, damage, round(pull_back_strength * 3))
+	proj.load_(_owner, aim_direction, 600.0 * pull_back_strength, randf_range(-1, 1), damage, 1.0)
 	
 	is_charging = false
 	

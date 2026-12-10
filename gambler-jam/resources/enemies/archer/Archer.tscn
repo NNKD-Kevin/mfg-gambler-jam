@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://b6y4yl273p2l1"]
 
-[ext_resource type="Script" uid="uid://rl3onwtrbuqa" path="res://resources/enemies/archers/Archer.gd" id="1_6ki07"]
-[ext_resource type="Texture2D" uid="uid://5bp6w01hydnb" path="res://resources/enemies/archers/art/elf_m_run_anim_f0.png" id="2_2re0t"]
+[ext_resource type="Script" uid="uid://rl3onwtrbuqa" path="res://resources/enemies/archer/Archer.gd" id="1_6ki07"]
+[ext_resource type="Texture2D" uid="uid://5bp6w01hydnb" path="res://resources/enemies/archer/art/elf_m_run_anim_f0.png" id="2_2re0t"]
 [ext_resource type="Resource" uid="uid://d3p0jry3kpwcq" path="res://resources/weapons/bow_and_arow_e/Bow.tres" id="2_ter0r"]
-[ext_resource type="Texture2D" uid="uid://dv63v7pm4wgkw" path="res://resources/enemies/archers/art/elf_m_run_anim_f1.png" id="3_3e1wq"]
-[ext_resource type="Texture2D" uid="uid://div83vdureqrf" path="res://resources/enemies/archers/art/elf_m_run_anim_f2.png" id="4_iwaac"]
-[ext_resource type="Texture2D" uid="uid://dn3aa3mbwlqoi" path="res://resources/enemies/archers/art/elf_m_run_anim_f3.png" id="5_n3ixp"]
+[ext_resource type="Texture2D" uid="uid://dv63v7pm4wgkw" path="res://resources/enemies/archer/art/elf_m_run_anim_f1.png" id="3_3e1wq"]
+[ext_resource type="Texture2D" uid="uid://div83vdureqrf" path="res://resources/enemies/archer/art/elf_m_run_anim_f2.png" id="4_iwaac"]
+[ext_resource type="Texture2D" uid="uid://dn3aa3mbwlqoi" path="res://resources/enemies/archer/art/elf_m_run_anim_f3.png" id="5_n3ixp"]
 [ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="6_e3vrx"]
 [ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="7_iwaac"]
-[ext_resource type="Script" uid="uid://cpttbxslipmjn" path="res://resources/enemies/archers/Aiming.gd" id="8_e3vrx"]
-[ext_resource type="Script" uid="uid://bjd1cei3jp3rc" path="res://resources/enemies/archers/states/Retreating.gd" id="8_n3ixp"]
-[ext_resource type="Script" uid="uid://b3mgc21jept0r" path="res://resources/enemies/archers/Chasing.gd" id="8_ter0r"]
+[ext_resource type="Script" uid="uid://cpttbxslipmjn" path="res://resources/enemies/archer/states/Aiming.gd" id="8_e3vrx"]
+[ext_resource type="Script" uid="uid://bjd1cei3jp3rc" path="res://resources/enemies/archer/states/Retreating.gd" id="8_n3ixp"]
+[ext_resource type="Script" uid="uid://b3mgc21jept0r" path="res://resources/enemies/archer/Chasing.gd" id="8_ter0r"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
 animations = [{
@@ -43,7 +43,7 @@ radius = 16.0
 
 [node name="Archer" type="CharacterBody2D" unique_id=1124046479 node_paths=PackedStringArray("hurtbox", "animated_sprite", "state_machine", "weapon_holder") groups=["ENEMY"]]
 script = ExtResource("1_6ki07")
-attack_range = 120.0
+attack_range = 200.0
 hurtbox = NodePath("Hurtbox")
 animated_sprite = NodePath("AnimatedSprite2D")
 state_machine = NodePath("State Machine")
