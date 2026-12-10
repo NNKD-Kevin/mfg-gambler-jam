@@ -6,10 +6,12 @@ extends State
 
 var player: Node2D
 var safe_distance: float
+
 func on_enter() -> void:
 	player = enemy.target
 	var current_distance: float = enemy.global_position.distance_to(player.global_position)
-	safe_distance = current_distance + randf_range(70.0, 80.0)
+	safe_distance = current_distance + randf_range(50.0, 60.0)
+	enemy.weapon.cancel_charge()
 
 func on_physics_process(_delta: float) -> void:
 	animated_sprite.play("running")

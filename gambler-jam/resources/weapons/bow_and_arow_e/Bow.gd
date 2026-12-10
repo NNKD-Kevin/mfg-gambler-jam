@@ -10,10 +10,11 @@ func load_stat():
 	attributes.set_("projectile_damage", 30.0)
 
 func _process(delta: float) -> void:
-	if Input.is_action_pressed("right_c"):
-		charge_projectile(delta)
-	elif is_charging:
-		shoot()
+	if not is_owned_by_ai:
+		if Input.is_action_pressed("right_c"):
+			charge_projectile(delta)
+		elif is_charging:
+			shoot()
 
 func shoot():
 	var projectile_scene = load(projectile_path) as PackedScene
@@ -21,13 +22,24 @@ func shoot():
 	get_tree().current_scene.add_child(proj)
 	proj.global_position = hitbox.global_position
 	
-	var mous_pos: Vector2 = _owner.get_global_mouse_position()
+	var aim_direction: Vector2 = Vector2.ZERO
 	var damage = attributes.get_("projectile_damage") * charging_strength
-	var aim_direction: Vector2 = (mous_pos - proj.global_position).normalized()
+	
+	if not is_owned_by_ai:
+		var mous_pos: Vector2 = _owner.get_global_mouse_position()
+		aim_direction = (mous_pos - proj.global_position).normalized()
+	else:
+		aim_direction = Vector2.RIGHT.rotated(global_rotation)
+
 	proj.load_(_owner, aim_direction, 1200.0 * charging_strength, 0.0, damage, 1.0)
 	
 	force_recoil(-aim_direction)
 	
+	is_charging = false
+	charging_strength = 0.0
+	anim_player.play(&"RESET")
+
+func cancel_charge():
 	is_charging = false
 	charging_strength = 0.0
 	anim_player.play(&"RESET")

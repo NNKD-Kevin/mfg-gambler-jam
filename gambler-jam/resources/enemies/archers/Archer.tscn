@@ -2,12 +2,15 @@
 
 [ext_resource type="Script" uid="uid://rl3onwtrbuqa" path="res://resources/enemies/archers/Archer.gd" id="1_6ki07"]
 [ext_resource type="Texture2D" uid="uid://5bp6w01hydnb" path="res://resources/enemies/archers/art/elf_m_run_anim_f0.png" id="2_2re0t"]
+[ext_resource type="Resource" uid="uid://d3p0jry3kpwcq" path="res://resources/weapons/bow_and_arow_e/Bow.tres" id="2_ter0r"]
 [ext_resource type="Texture2D" uid="uid://dv63v7pm4wgkw" path="res://resources/enemies/archers/art/elf_m_run_anim_f1.png" id="3_3e1wq"]
 [ext_resource type="Texture2D" uid="uid://div83vdureqrf" path="res://resources/enemies/archers/art/elf_m_run_anim_f2.png" id="4_iwaac"]
 [ext_resource type="Texture2D" uid="uid://dn3aa3mbwlqoi" path="res://resources/enemies/archers/art/elf_m_run_anim_f3.png" id="5_n3ixp"]
 [ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="6_e3vrx"]
 [ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="7_iwaac"]
+[ext_resource type="Script" uid="uid://cpttbxslipmjn" path="res://resources/enemies/archers/Aiming.gd" id="8_e3vrx"]
 [ext_resource type="Script" uid="uid://bjd1cei3jp3rc" path="res://resources/enemies/archers/states/Retreating.gd" id="8_n3ixp"]
+[ext_resource type="Script" uid="uid://b3mgc21jept0r" path="res://resources/enemies/archers/Chasing.gd" id="8_ter0r"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
 animations = [{
@@ -38,8 +41,15 @@ size = Vector2(15, 21)
 [sub_resource type="CircleShape2D" id="CircleShape2D_njqwk"]
 radius = 16.0
 
-[node name="Archer" type="CharacterBody2D" unique_id=1124046479]
+[node name="Archer" type="CharacterBody2D" unique_id=1124046479 node_paths=PackedStringArray("hurtbox", "animated_sprite", "state_machine", "weapon_holder")]
 script = ExtResource("1_6ki07")
+attack_range = 120.0
+hurtbox = NodePath("Hurtbox")
+animated_sprite = NodePath("AnimatedSprite2D")
+state_machine = NodePath("State Machine")
+s_weapon = ExtResource("2_ter0r")
+weapon_holder = NodePath("WeaponHolder")
+ally_groups = Array[String](["ENEMY"])
 
 [node name="WeaponHolder" type="Node2D" parent="." unique_id=352659494]
 
@@ -53,6 +63,7 @@ position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_13qdw")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=823604671]
+collision_layer = 2
 script = ExtResource("6_e3vrx")
 metadata/_custom_type_script = "uid://do8rixo0bq7ro"
 
@@ -65,12 +76,21 @@ shape = SubResource("RectangleShape2D_b1lj4")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PersonalSpace" unique_id=1369251972]
 shape = SubResource("CircleShape2D_njqwk")
 
-[node name="State Machine" type="Node" parent="." unique_id=1403803490]
+[node name="State Machine" type="Node" parent="." unique_id=1403803490 node_paths=PackedStringArray("starting_state")]
 script = ExtResource("7_iwaac")
+starting_state = NodePath("Chasing")
 
-[node name="Chasing" type="Node" parent="State Machine" unique_id=102354638]
+[node name="Chasing" type="Node" parent="State Machine" unique_id=102354638 node_paths=PackedStringArray("animated_sprite", "personal_space")]
+script = ExtResource("8_ter0r")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+personal_space = NodePath("../../PersonalSpace")
 
-[node name="Aiming" type="Node" parent="State Machine" unique_id=3745187]
+[node name="Aiming" type="Node" parent="State Machine" unique_id=3745187 node_paths=PackedStringArray("animated_sprite", "personal_space")]
+script = ExtResource("8_e3vrx")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+personal_space = NodePath("../../PersonalSpace")
 
-[node name="Retreating" type="Node" parent="State Machine" unique_id=1462565058]
+[node name="Retreating" type="Node" parent="State Machine" unique_id=1462565058 node_paths=PackedStringArray("animated_sprite", "personal_space")]
 script = ExtResource("8_n3ixp")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+personal_space = NodePath("../../PersonalSpace")
