@@ -143,8 +143,6 @@ projectile_path = "uid://sa1i12rtscr2"
 anim_player = NodePath("AnimationPlayer")
 hitbox = NodePath("Hitbox")
 anim_names = Array[String](["attack", "attack_2"])
-can_rotate_weapon_while_attack = false
-can_rotate_sprite_while_attack = false
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=245749936]
 collision_mask = 2

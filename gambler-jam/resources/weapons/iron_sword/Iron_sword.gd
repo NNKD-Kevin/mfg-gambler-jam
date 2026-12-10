@@ -16,12 +16,13 @@ func load_stat():
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	
-	if Input.is_action_pressed("right_c"):
-		charge_projectile(delta)
-	elif is_charging:
-		launch_sword()
-	elif Input.is_action_just_pressed("left_c"):
-		request_attack()
+	if not is_owned_by_ai:
+		if Input.is_action_pressed("right_c"):
+			charge_projectile(delta)
+		elif is_charging:
+			launch_sword()
+		elif Input.is_action_just_pressed("left_c"):
+			request_attack()
 
 func charge_projectile(delta: float):
 	if !is_charging:

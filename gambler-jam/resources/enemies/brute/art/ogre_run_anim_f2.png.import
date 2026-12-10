@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jbgsy7gng83w"
-path="res://.godot/imported/ogre_run_anim_f1.png-ca946017fef6e83aceeb1b36d004063a.ctex"
+uid="uid://brjth0wc1fpcw"
+path="res://.godot/imported/ogre_run_anim_f2.png-411b0b63618367798ae07b71f1125c7d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/enemies/enemy/art/ogre_run_anim_f1.png"
-dest_files=["res://.godot/imported/ogre_run_anim_f1.png-ca946017fef6e83aceeb1b36d004063a.ctex"]
+source_file="res://resources/enemies/brute/art/ogre_run_anim_f2.png"
+dest_files=["res://.godot/imported/ogre_run_anim_f2.png-411b0b63618367798ae07b71f1125c7d.ctex"]
 
 [params]
 
