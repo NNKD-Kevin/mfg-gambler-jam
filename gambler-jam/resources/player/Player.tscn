@@ -155,7 +155,6 @@ shape = SubResource("RectangleShape2D_0b3xi")
 shape = SubResource("CircleShape2D_iu2d7")
 
 [node name="Dash Timer" type="Timer" parent="." unique_id=1585397908]
-wait_time = 0.5
 one_shot = true
 
 [node name="State Machine" type="Node" parent="." unique_id=1470583767 node_paths=PackedStringArray("starting_state")]
