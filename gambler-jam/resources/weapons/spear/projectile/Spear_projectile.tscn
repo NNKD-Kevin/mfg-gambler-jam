@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bta3ccfpewx70"]
+
+[ext_resource type="Script" uid="uid://bf3ynboa3w1wg" path="res://scripts/weapon, items, and hitbox/Projectile.gd" id="1_l2xbe"]
+[ext_resource type="Texture2D" uid="uid://xnv06a07savk" path="res://resources/weapons/spear/spear.png" id="2_u3rmq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4pig5"]
+size = Vector2(15, 8.5)
+
+[node name="Spear_projectile" type="Node2D" unique_id=1793873797]
+script = ExtResource("1_l2xbe")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=2143789252]
+collision_mask = 2
+monitoring = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Hitbox" unique_id=1004048380]
+position = Vector2(26, 0)
+rotation = 0.7853982
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_u3rmq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1996045119]
+position = Vector2(46, 0)
+shape = SubResource("RectangleShape2D_4pig5")
