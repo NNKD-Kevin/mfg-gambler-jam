@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://b4k6uam7iklgy"]
+
+[ext_resource type="Script" path="res://resources/tests/enemy/Orge.gd" id="1_g0wcc"]
+[ext_resource type="Resource" uid="uid://bhx1vjospftwx" path="res://resources/weapons/mayan/Mayan.tres" id="2_s1ycm"]
+[ext_resource type="Texture2D" path="res://resources/tests/enemy/art/ogre_idle_anim_f0.png" id="3_shcg2"]
+[ext_resource type="Texture2D" path="res://resources/tests/enemy/art/ogre_idle_anim_f1.png" id="4_ile5s"]
+[ext_resource type="Texture2D" path="res://resources/tests/enemy/art/ogre_idle_anim_f2.png" id="5_1x4g4"]
+[ext_resource type="Texture2D" path="res://resources/tests/enemy/art/ogre_idle_anim_f3.png" id="6_2pwtc"]
+[ext_resource type="Texture2D" path="res://resources/tests/enemy/art/ogre_run_anim_f0.png" id="7_rogs8"]
+[ext_resource type="Texture2D" path="res://resources/tests/enemy/art/ogre_run_anim_f1.png" id="8_wrm80"]
+[ext_resource type="Texture2D" path="res://resources/tests/enemy/art/ogre_run_anim_f2.png" id="9_6awcb"]
+[ext_resource type="Texture2D" path="res://resources/tests/enemy/art/ogre_run_anim_f3.png" id="10_wjec0"]
+[ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="11_i4rgx"]
+[ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="12_2mchx"]
+[ext_resource type="Script" path="res://resources/tests/enemy/states/Chasing.gd" id="13_t3vcr"]
+[ext_resource type="Script" path="res://resources/tests/enemy/states/Strafing.gd" id="14_qaulx"]
+[ext_resource type="Script" path="res://resources/tests/enemy/states/Lunging.gd" id="15_1f82d"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_shcg2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ile5s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1x4g4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_2pwtc")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_rogs8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_wrm80")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_6awcb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_wjec0")
+}],
+"loop": 1,
+"name": &"running",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
+size = Vector2(12, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b1lj4"]
+size = Vector2(22, 28)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_13qdw"]
+radius = 20.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=749678852 node_paths=PackedStringArray("hurtbox", "animated_sprite", "state_machine", "weapon_holder") groups=["ENEMY"]]
+script = ExtResource("1_g0wcc")
+hurtbox = NodePath("Hurtbox")
+animated_sprite = NodePath("AnimatedSprite2D")
+state_machine = NodePath("State Machine")
+s_weapon = ExtResource("2_s1ycm")
+weapon_holder = NodePath("WeaponHolder")
+ally_groups = Array[String](["ENEMY"])
+
+[node name="WeaponHolder" type="Node2D" parent="." unique_id=1575480590]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=464126187]
+position = Vector2(0, -10)
+sprite_frames = SubResource("SpriteFrames_xrivr")
+animation = &"running"
+frame_progress = 0.4227681
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2016595529]
+shape = SubResource("RectangleShape2D_13qdw")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=843478414]
+collision_layer = 2
+script = ExtResource("11_i4rgx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1305824544]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_b1lj4")
+
+[node name="personal_space" type="Area2D" parent="." unique_id=2013806158]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="personal_space" unique_id=1295590496]
+shape = SubResource("CircleShape2D_13qdw")
+
+[node name="State Machine" type="Node" parent="." unique_id=1936680902 node_paths=PackedStringArray("starting_state")]
+script = ExtResource("12_2mchx")
+starting_state = NodePath("Chasing")
+
+[node name="Chasing" type="Node" parent="State Machine" unique_id=587140035 node_paths=PackedStringArray("animated_sprite", "personal_space")]
+script = ExtResource("13_t3vcr")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+personal_space = NodePath("../../personal_space")
+
+[node name="Strafing" type="Node" parent="State Machine" unique_id=39533096 node_paths=PackedStringArray("animated_sprite", "personal_space")]
+script = ExtResource("14_qaulx")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+personal_space = NodePath("../../personal_space")
+
+[node name="Lunging" type="Node" parent="State Machine" unique_id=617444913 node_paths=PackedStringArray("animated_sprite", "personal_space")]
+script = ExtResource("15_1f82d")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+personal_space = NodePath("../../personal_space")

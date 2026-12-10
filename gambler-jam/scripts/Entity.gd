@@ -85,6 +85,7 @@ func _on_physics_process(_delta: float) -> void:
 		if state_machine.disabled:
 			state_machine.disabled = false
 		if health <= 0.0:
+			Global.enemy_count-=1
 			queue_free()
 			return
 		

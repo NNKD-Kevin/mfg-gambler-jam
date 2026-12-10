@@ -3,15 +3,15 @@ var weapon=preload("res://scenes/items/Ground_item.tscn")
 var sword_res=preload("res://resources/weapons/iron_sword/Iron_sword.tres")
 var spear_res=preload("res://resources/weapons/spear/Spear.tres")
 var mayan_res=preload("res://resources/weapons/mayan/Mayan.tres")
-var weapon_resources=[sword_res,spear_res,mayan_res]
-var brute_path=preload("res://resources/enemies/brute/Brute.tscn")
-var swordsman_path=preload("res://resources/enemies/swordsman/Swordsman.tscn")
-var archer_path=preload("res://resources/enemies/archer/Archer.tscn")
-var enemy_scenes=[brute_path, swordsman_path, archer_path]
+var bow_res=preload("res://resources/weapons/bow_and_arow_e/Bow.tres")
+var weapon_resources=[sword_res,spear_res,mayan_res,bow_res]
+var enemy_path=preload("res://resources/enemies/brute/Brute.tscn")
+var enemy_archer_path=preload("res://resources/enemies/Archers/Archer.tscn")
 var spawnpoints=[Vector2(-335,-170),Vector2(-45,-280),Vector2(250,-160),Vector2(375,100),Vector2(240,340),Vector2(-50,420),Vector2(-320,330)]
 @onready var player: Player = $Player
-var spawning=true
-var enemies_count=0
+var spawning=false
+var enemy_list=[]
+var num=0
 func _ready() -> void:
 	for i in range(4):
 		spawn_weapon()
@@ -23,17 +23,33 @@ func spawn_weapon():
 	ground_item.global_position=Vector2(randi_range(-350,225),randi_range(-175,330))
 	add_child(ground_item)
 
-func spawn_enemies():
-	var enemy=enemy_scenes[randi_range(0,len(enemy_scenes)-1)].instantiate()
+func spawn_enemies(type:String):
+	var enemy=null
+	if type=='normal':
+		enemy=enemy_path.instantiate()
+	elif type=='archer':
+		enemy=enemy_archer_path.instantiate()
 	enemy.global_position=spawnpoints[randi_range(0,len(spawnpoints)-1)]
-	enemy.target=player
+	if player: enemy.target=player
 	add_child(enemy)
-	enemies_count+=1
-	if enemies_count>16:
-		spawning=false
+	Global.enemy_count+=1
 
 
 func _on_spawning_smoothener_timeout() -> void:
 	if spawning:
-		spawn_enemies()
+		spawn_enemies(enemy_list[num])
+		num+=1
+		if num==len(enemy_list):
+			spawning=false
+			num=0
+		queue_redraw()
+	if Global.enemy_count<=0:
+		Global.enemy_count=0
+		spawning=true
+		if Global.wave<5: Global.wave+=1
+		enemy_list=Global.enemy_list[Global.wave]
+		
+
+		
+		
 		
