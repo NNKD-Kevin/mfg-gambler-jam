@@ -1,0 +1,547 @@
+[gd_scene format=3 uid="uid://bu6v3mk3olgq4"]
+
+[ext_resource type="Texture2D" uid="uid://cbwbr82hqpshx" path="res://assets/AncientRome/People/Emperor.png" id="1_0vjt2"]
+[ext_resource type="Script" uid="uid://b7olv2g4vnu6n" path="res://scenes/ending_scene.gd" id="1_u14vp"]
+[ext_resource type="Texture2D" uid="uid://broxf37jgu2uq" path="res://assets/AncientRome/People/Slave.png" id="2_u14vp"]
+[ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://assets/fonts/Pix32.ttf" id="4_agp5w"]
+[ext_resource type="Texture2D" uid="uid://663veg7d6l2v" path="res://assets/Freedom png.jpg" id="5_qar6k"]
+[ext_resource type="FontFile" uid="uid://dv1b3wslrbo68" path="res://assets/fonts/Pixelout Personal Use Only.ttf" id="6_5cw1r"]
+
+[sub_resource type="Animation" id="Animation_agp5w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(5, 5)]
+}
+
+[sub_resource type="Animation" id="Animation_i70nl"]
+resource_name = "diminish"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(8, 8), Vector2(5, 5)]
+}
+
+[sub_resource type="Animation" id="Animation_qar6k"]
+resource_name = "enlarge"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(5, 5), Vector2(8, 8)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5cw1r"]
+_data = {
+&"RESET": SubResource("Animation_agp5w"),
+&"diminish": SubResource("Animation_i70nl"),
+&"enlarge": SubResource("Animation_qar6k")
+}
+
+[sub_resource type="Animation" id="Animation_tnx00"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(5, 5)]
+}
+
+[sub_resource type="Animation" id="Animation_7678q"]
+resource_name = "diminish"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(8, 8), Vector2(5, 5)]
+}
+
+[sub_resource type="Animation" id="Animation_6x60d"]
+resource_name = "enlarge"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(5, 5), Vector2(8, 8)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_segms"]
+_data = {
+&"RESET": SubResource("Animation_tnx00"),
+&"diminish": SubResource("Animation_7678q"),
+&"enlarge": SubResource("Animation_6x60d")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ejki1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iqkd1"]
+
+[sub_resource type="Animation" id="Animation_u14vp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_mgabq"]
+resource_name = "curtain"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_5cw1r"]
+resource_name = "lighten"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tnx00"]
+_data = {
+&"RESET": SubResource("Animation_u14vp"),
+&"curtain": SubResource("Animation_mgabq"),
+&"lighten": SubResource("Animation_5cw1r")
+}
+
+[sub_resource type="Animation" id="Animation_segms"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_7jup5"]
+resource_name = "flash"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 4, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mgabq"]
+_data = {
+&"RESET": SubResource("Animation_segms"),
+&"flash": SubResource("Animation_7jup5")
+}
+
+[sub_resource type="Animation" id="Animation_iryql"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ol5xn"]
+resource_name = "flash"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b1xvo"]
+_data = {
+&"RESET": SubResource("Animation_iryql"),
+&"flash": SubResource("Animation_ol5xn")
+}
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iqkd1"]
+texture = ExtResource("5_qar6k")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eeo6d"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_size = 5
+shadow_offset = Vector2(-5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iryql"]
+bg_color = Color(0.18598092, 0.18598092, 0.18598092, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_size = 5
+shadow_offset = Vector2(-5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ol5xn"]
+bg_color = Color(0.33163944, 0.33163944, 0.3316394, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_size = 5
+shadow_offset = Vector2(-5, 5)
+
+[sub_resource type="Animation" id="Animation_b1xvo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_fl2pe"]
+resource_name = "show"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ld8d1"]
+_data = {
+&"RESET": SubResource("Animation_b1xvo"),
+&"show": SubResource("Animation_fl2pe")
+}
+
+[node name="Ending Scene" type="Node2D" unique_id=1740568239]
+script = ExtResource("1_u14vp")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=21101471]
+offset_left = -103.0
+offset_top = -37.0
+offset_right = 754.0
+offset_bottom = 438.0
+
+[node name="Emperor" type="Sprite2D" parent="." unique_id=1396349313]
+z_index = 1
+position = Vector2(93, 124)
+scale = Vector2(5, 5)
+texture = ExtResource("1_0vjt2")
+
+[node name="Emperor_a" type="AnimationPlayer" parent="Emperor" unique_id=259991506]
+libraries/ = SubResource("AnimationLibrary_5cw1r")
+
+[node name="Slave" type="Sprite2D" parent="." unique_id=353093288]
+z_index = 1
+position = Vector2(540.00006, 129)
+scale = Vector2(5, 5)
+texture = ExtResource("2_u14vp")
+flip_h = true
+
+[node name="Slave_a" type="AnimationPlayer" parent="Slave" unique_id=1061258635]
+libraries/ = SubResource("AnimationLibrary_segms")
+
+[node name="Dialogue" type="Label" parent="." unique_id=1530116990]
+offset_left = 8.0
+offset_top = 266.0
+offset_right = 629.0
+offset_bottom = 351.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_ejki1")
+
+[node name="Character" type="Label" parent="." unique_id=1925943374]
+offset_left = 8.0
+offset_top = 242.0
+offset_right = 629.0
+offset_bottom = 269.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_iqkd1")
+
+[node name="Timers" type="Node" parent="." unique_id=943868398]
+
+[node name="Timer1" type="Timer" parent="Timers" unique_id=1573933625]
+wait_time = 9.0
+one_shot = true
+
+[node name="Timer2" type="Timer" parent="Timers" unique_id=127245464]
+wait_time = 4.0
+one_shot = true
+
+[node name="Timer3" type="Timer" parent="Timers" unique_id=1273620581]
+wait_time = 9.5
+one_shot = true
+
+[node name="Timer4" type="Timer" parent="Timers" unique_id=620130675]
+wait_time = 8.0
+one_shot = true
+
+[node name="Timer5" type="Timer" parent="Timers" unique_id=481559637]
+wait_time = 5.0
+one_shot = true
+
+[node name="Timer6" type="Timer" parent="Timers" unique_id=1574700941]
+wait_time = 5.0
+one_shot = true
+
+[node name="Timer7" type="Timer" parent="Timers" unique_id=491981482]
+wait_time = 8.0
+one_shot = true
+
+[node name="Timer8" type="Timer" parent="Timers" unique_id=1200199788]
+wait_time = 2.0
+one_shot = true
+
+[node name="Timer9" type="Timer" parent="Timers" unique_id=725701953]
+wait_time = 8.0
+one_shot = true
+
+[node name="Timer10" type="Timer" parent="Timers" unique_id=1364887243]
+wait_time = 4.0
+one_shot = true
+
+[node name="Timer11" type="Timer" parent="Timers" unique_id=882356036]
+wait_time = 8.0
+one_shot = true
+
+[node name="Timer12" type="Timer" parent="Timers" unique_id=1813764556]
+wait_time = 5.0
+one_shot = true
+
+[node name="Timer13" type="Timer" parent="Timers" unique_id=673190321]
+wait_time = 5.0
+one_shot = true
+
+[node name="Timer14" type="Timer" parent="Timers" unique_id=439507181]
+wait_time = 8.0
+one_shot = true
+
+[node name="Timer15" type="Timer" parent="Timers" unique_id=315222097]
+wait_time = 3.0
+one_shot = true
+
+[node name="heaven_t" type="Timer" parent="Timers" unique_id=707261101]
+wait_time = 5.0
+one_shot = true
+
+[node name="angels_t" type="Timer" parent="Timers" unique_id=1673699259]
+wait_time = 6.0
+one_shot = true
+
+[node name="reflection_t" type="Timer" parent="Timers" unique_id=493651773]
+wait_time = 5.0
+
+[node name="Curtain" type="ColorRect" parent="." unique_id=284775762]
+z_index = 2
+offset_left = -38.0
+offset_top = -18.0
+offset_right = 705.0
+offset_bottom = 392.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Curtain" unique_id=517042000]
+libraries/ = SubResource("AnimationLibrary_tnx00")
+
+[node name="Angels" type="Label" parent="." unique_id=950873412]
+z_index = 3
+offset_left = 37.0
+offset_top = 167.0
+offset_right = 607.0
+offset_bottom = 200.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_agp5w")
+theme_override_font_sizes/font_size = 32
+text = "Angels from the sky flooded the arena"
+
+[node name="Angels_a" type="AnimationPlayer" parent="Angels" unique_id=1642483776]
+libraries/ = SubResource("AnimationLibrary_mgabq")
+
+[node name="Heaven" type="Label" parent="." unique_id=130401912]
+z_index = 3
+offset_left = 121.0
+offset_top = 171.0
+offset_right = 542.0
+offset_bottom = 204.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_agp5w")
+theme_override_font_sizes/font_size = 32
+text = "You were escorted to heaven"
+
+[node name="Heaven_a" type="AnimationPlayer" parent="Heaven" unique_id=2062091223]
+libraries/ = SubResource("AnimationLibrary_b1xvo")
+
+[node name="Panel" type="Panel" parent="." unique_id=131097009]
+visible = false
+z_index = 4
+offset_right = 640.0
+offset_bottom = 360.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_iqkd1")
+
+[node name="Life" type="Label" parent="Panel" unique_id=1120984125]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 42.0
+offset_right = 620.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_5cw1r")
+theme_override_font_sizes/font_size = 60
+text = "A NEW LIFE AWAITS"
+
+[node name="Continue" type="Label" parent="Panel" unique_id=1271925616]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 100.0
+offset_right = 677.0
+offset_bottom = 160.0
+theme_override_fonts/font = ExtResource("6_5cw1r")
+theme_override_font_sizes/font_size = 40
+text = "To be Continued"
+
+[node name="Button" type="Button" parent="Panel" unique_id=2064474102]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 225.0
+offset_right = 537.0
+offset_bottom = 342.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_5cw1r")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_eeo6d")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_iryql")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ol5xn")
+text = "Replay
+"
+
+[node name="Reflection" type="Label" parent="." unique_id=1589315391]
+z_index = 4
+offset_left = 83.0
+offset_top = 144.0
+offset_right = 565.0
+offset_bottom = 213.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_agp5w")
+theme_override_font_sizes/font_size = 32
+text = "From the sands of the Colosseum
+ to the lands beyond Rome"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="reflection_a" type="AnimationPlayer" parent="Reflection" unique_id=851580409]
+libraries/ = SubResource("AnimationLibrary_ld8d1")
+
+[connection signal="timeout" from="Timers/Timer1" to="." method="_on_timer_1_timeout"]
+[connection signal="timeout" from="Timers/Timer2" to="." method="_on_timer_2_timeout"]
+[connection signal="timeout" from="Timers/Timer3" to="." method="_on_timer_3_timeout"]
+[connection signal="timeout" from="Timers/Timer4" to="." method="_on_timer_4_timeout"]
+[connection signal="timeout" from="Timers/Timer5" to="." method="_on_timer_5_timeout"]
+[connection signal="timeout" from="Timers/Timer6" to="." method="_on_timer_6_timeout"]
+[connection signal="timeout" from="Timers/Timer7" to="." method="_on_timer_7_timeout"]
+[connection signal="timeout" from="Timers/Timer8" to="." method="_on_timer_8_timeout"]
+[connection signal="timeout" from="Timers/Timer9" to="." method="_on_timer_9_timeout"]
+[connection signal="timeout" from="Timers/Timer10" to="." method="_on_timer_10_timeout"]
+[connection signal="timeout" from="Timers/Timer11" to="." method="_on_timer_11_timeout"]
+[connection signal="timeout" from="Timers/Timer12" to="." method="_on_timer_12_timeout"]
+[connection signal="timeout" from="Timers/Timer13" to="." method="_on_timer_13_timeout"]
+[connection signal="timeout" from="Timers/Timer14" to="." method="_on_timer_14_timeout"]
+[connection signal="timeout" from="Timers/Timer15" to="." method="_on_timer_15_timeout"]
+[connection signal="timeout" from="Timers/heaven_t" to="." method="_on_heaven_t_timeout"]
+[connection signal="timeout" from="Timers/angels_t" to="." method="_on_angels_t_timeout"]
+[connection signal="timeout" from="Timers/reflection_t" to="." method="_on_reflection_t_timeout"]

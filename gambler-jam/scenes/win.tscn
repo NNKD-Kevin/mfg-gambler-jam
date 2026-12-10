@@ -429,4 +429,5 @@ text = "Skip >>>"
 [connection signal="timeout" from="rome/rome_t" to="." method="_on_rome_t_timeout"]
 [connection signal="timeout" from="victory/victory_t" to="." method="_on_victory_t_timeout"]
 [connection signal="timeout" from="triumph/triumph_t" to="." method="_on_triumph_t_timeout"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Skip" to="." method="_on_skip_pressed"]

@@ -107,3 +107,7 @@ func _on_skip_pressed() -> void:
 	drums.stop()
 	skip.visible = false
 	
+
+
+func _on_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/ending_scene.tscn")
