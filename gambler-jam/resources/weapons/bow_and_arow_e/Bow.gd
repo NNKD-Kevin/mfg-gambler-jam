@@ -23,7 +23,7 @@ func shoot():
 	proj.global_position = hitbox.global_position
 	
 	var aim_direction: Vector2 = Vector2.ZERO
-	var damage = attributes.get_("projectile_damage") * charging_strength
+	var damage = (attributes.get_("projectile_damage")+owner_attributes.get_("shoot_damage")) * charging_strength
 	
 	if not is_owned_by_ai:
 		var mous_pos: Vector2 = _owner.get_global_mouse_position()

@@ -7,6 +7,8 @@ var current_pickup: Ground_item = null
 var own_speed=100.0
 var own_max_health=100.0
 var own_damage=5.0
+var own_throw_damage=0.0
+var own_shoot_damage=5.0
 var own_critical_chance=100.0
 var own_critical_damage_percent=0.5
 
@@ -19,6 +21,8 @@ func load_stats() -> void:
 	attributes.set_("speed", own_speed)
 	attributes.set_("max_health", own_max_health)
 	attributes.set_("damage", own_damage)
+	attributes.set_("throw_damage",own_throw_damage)
+	attributes.set_("shoot_damage",own_shoot_damage)
 	attributes.set_("critical_chance", own_critical_chance)
 	attributes.set_("critical_damage_%", own_critical_damage_percent)
 
