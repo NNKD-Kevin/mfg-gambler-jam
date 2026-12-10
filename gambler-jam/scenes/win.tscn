@@ -392,7 +392,7 @@ theme_override_font_sizes/font_size = 70
 theme_override_styles/normal = SubResource("StyleBoxFlat_ejki1")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_mxx0x")
 theme_override_styles/hover = SubResource("StyleBoxFlat_aphvf")
-text = "Replay"
+text = "Continue"
 
 [node name="Sounds" type="Node" parent="." unique_id=1719520496]
 

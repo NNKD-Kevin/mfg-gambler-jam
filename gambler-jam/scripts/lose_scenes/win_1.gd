@@ -106,6 +106,7 @@ func _on_skip_pressed() -> void:
 	trumpet.play()
 	drums.stop()
 	skip.visible = false
+	darken_t.stop()
 	
 
 
