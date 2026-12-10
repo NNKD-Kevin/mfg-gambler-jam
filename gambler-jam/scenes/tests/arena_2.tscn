@@ -1184,6 +1184,9 @@ theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 12
 text = "Training 3"
 
+[node name="Player" parent="." unique_id=1636907745 instance=ExtResource("2_ucrt7")]
+position = Vector2(-392, 113)
+
 [connection signal="timeout" from="Spawning_Smoothener" to="." method="_on_spawning_smoothener_timeout"]
 [connection signal="pressed" from="CanvasLayer/Training/Train1" to="." method="_on_train_1_pressed"]
 [connection signal="pressed" from="CanvasLayer/Training/Train2" to="." method="_on_train_2_pressed"]

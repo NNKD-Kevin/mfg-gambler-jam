@@ -61,9 +61,9 @@ func spawn_enemies(type:String):
 
 
 func _on_spawning_smoothener_timeout() -> void:
-	if not player:
-		var character=player_path.instantiate()
-		add_child(character)
+	#if not player:
+		#var character=player_path.instantiate()
+		#add_child(character)
 	if spawning:
 		spawn_enemies(enemy_list[num])
 		num+=1
