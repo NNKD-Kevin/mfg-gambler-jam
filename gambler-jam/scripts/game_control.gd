@@ -29,7 +29,7 @@ func spawn_enemies(type:String):
 	elif type=='archer':
 		enemy=enemy_archer_path.instantiate()
 	enemy.global_position=spawnpoints[randi_range(0,len(spawnpoints)-1)]
-	enemy.target=player
+	if player: enemy.target=player
 	add_child(enemy)
 	Global.enemy_count+=1
 
