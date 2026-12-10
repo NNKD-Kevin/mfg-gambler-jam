@@ -2,7 +2,7 @@ extends Weapon
 
 @export_file("*.tscn") var projectile_path: String
 
-var charging_strength: float = 0.0
+var charging_strength: float = 0.2
 var is_charging: bool = false
 #Best game ever
 func load_stat():
@@ -41,4 +41,4 @@ func charge_projectile(delta: float):
 			is_charging = true
 			anim_player.play("pulling_back")
 		
-	charging_strength = min(charging_strength + delta * (1/0.9), 1.0)
+	charging_strength = min(charging_strength + delta * (0.8/0.9), 1.0)

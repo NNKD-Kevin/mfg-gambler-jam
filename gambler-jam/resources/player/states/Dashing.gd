@@ -14,6 +14,8 @@ var dash_direction: Vector2 = Vector2.ZERO
 var dash_timer: float
 
 func on_enter() -> void:
+	animated_sprite.play("rolling")
+	
 	var input_dir = GameInputUtils.movement_inputs()
 	
 	if input_dir != Vector2.ZERO:
