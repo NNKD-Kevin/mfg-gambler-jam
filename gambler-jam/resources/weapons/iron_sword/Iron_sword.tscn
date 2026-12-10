@@ -30,7 +30,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
+"values": [false]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -148,6 +148,7 @@ can_rotate_sprite_while_attack = false
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=245749936]
 collision_mask = 2
+monitoring = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Hitbox" unique_id=317081363]
 position = Vector2(21, -1.4305115e-06)

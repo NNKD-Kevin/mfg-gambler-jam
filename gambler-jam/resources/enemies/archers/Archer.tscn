@@ -1,6 +1,76 @@
 [gd_scene format=3 uid="uid://b6y4yl273p2l1"]
 
 [ext_resource type="Script" uid="uid://rl3onwtrbuqa" path="res://resources/enemies/archers/Archer.gd" id="1_6ki07"]
+[ext_resource type="Texture2D" uid="uid://5bp6w01hydnb" path="res://resources/enemies/archers/art/elf_m_run_anim_f0.png" id="2_2re0t"]
+[ext_resource type="Texture2D" uid="uid://dv63v7pm4wgkw" path="res://resources/enemies/archers/art/elf_m_run_anim_f1.png" id="3_3e1wq"]
+[ext_resource type="Texture2D" uid="uid://div83vdureqrf" path="res://resources/enemies/archers/art/elf_m_run_anim_f2.png" id="4_iwaac"]
+[ext_resource type="Texture2D" uid="uid://dn3aa3mbwlqoi" path="res://resources/enemies/archers/art/elf_m_run_anim_f3.png" id="5_n3ixp"]
+[ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="6_e3vrx"]
+[ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="7_iwaac"]
+[ext_resource type="Script" uid="uid://bjd1cei3jp3rc" path="res://resources/enemies/archers/states/Retreating.gd" id="8_n3ixp"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2re0t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_3e1wq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_iwaac")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_n3ixp")
+}],
+"loop": 1,
+"name": &"running",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b1lj4"]
+size = Vector2(15, 21)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_njqwk"]
+radius = 16.0
 
 [node name="Archer" type="CharacterBody2D" unique_id=1124046479]
 script = ExtResource("1_6ki07")
+
+[node name="WeaponHolder" type="Node2D" parent="." unique_id=352659494]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1300803040]
+position = Vector2(0, -7)
+sprite_frames = SubResource("SpriteFrames_xrivr")
+animation = &"running"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1614415680]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_13qdw")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=823604671]
+script = ExtResource("6_e3vrx")
+metadata/_custom_type_script = "uid://do8rixo0bq7ro"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=759148610]
+position = Vector2(0.5, -2.5)
+shape = SubResource("RectangleShape2D_b1lj4")
+
+[node name="PersonalSpace" type="Area2D" parent="." unique_id=1989879125]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PersonalSpace" unique_id=1369251972]
+shape = SubResource("CircleShape2D_njqwk")
+
+[node name="State Machine" type="Node" parent="." unique_id=1403803490]
+script = ExtResource("7_iwaac")
+
+[node name="Chasing" type="Node" parent="State Machine" unique_id=102354638]
+
+[node name="Aiming" type="Node" parent="State Machine" unique_id=3745187]
+
+[node name="Retreating" type="Node" parent="State Machine" unique_id=1462565058]
+script = ExtResource("8_n3ixp")

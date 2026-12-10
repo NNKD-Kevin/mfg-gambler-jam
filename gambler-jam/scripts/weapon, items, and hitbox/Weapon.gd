@@ -33,6 +33,9 @@ func _ready() -> void:
 func load_stat():
 	attributes.clear_()
 
+func charge_projectile(delta: float):
+	pass
+
 func request_attack():
 	if !is_attacking:
 		attack()

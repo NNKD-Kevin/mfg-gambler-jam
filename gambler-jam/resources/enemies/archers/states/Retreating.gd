@@ -5,10 +5,6 @@ extends State
 @export var personal_space: Area2D
 
 var player: Node2D
-
-const SPEED: float = 75.0
-const TURN_SPEED: float = 8.0
-
 var safe_distance: float
 func on_enter() -> void:
 	player = enemy.target
@@ -32,14 +28,17 @@ func on_physics_process(_delta: float) -> void:
 	
 	#movement
 	var chosen_dir: Vector2 = EnemyAIUtils.get_best_unobstructed_path(enemy, combined)
-	var steer_dir: Vector2 = EnemyAIUtils.steer_towards(enemy, chosen_dir, TURN_SPEED, _delta)
+	var steer_dir: Vector2 = EnemyAIUtils.steer_towards(enemy, chosen_dir, enemy.aggressive_turn_speed, _delta)
 
-	enemy.velocity = steer_dir * SPEED
+	enemy.velocity = steer_dir * enemy.aggressive_speed
 	enemy.move_and_slide()
 
 func check_transit_condition() -> void:
 	var distance_to_player: float = enemy.global_position.distance_to(player.global_position)
 	if distance_to_player >= safe_distance:
-		transition.emit("Chasing")
+		if distance_to_player <= enemy.attack_range:
+			transition.emit("Aiming")
+		else:
+			transition.emit("Chasing")
 	
 	
