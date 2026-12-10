@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dp7yobnrecrnb"]
+
+[ext_resource type="Script" uid="uid://bf3ynboa3w1wg" path="res://scripts/weapon, items, and hitbox/Projectile.gd" id="1_ffamr"]
+[ext_resource type="Texture2D" uid="uid://bptbgkc6e7oct" path="res://resources/weapons/bow_and_arow_e/arrow/arrow.png" id="1_ti2ne"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(6, 4)
+
+[sub_resource type="Animation" id="Animation_ffamr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hitbox:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.3, 0.7)]
+}
+
+[sub_resource type="Animation" id="Animation_elog4"]
+resource_name = "unstretch"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hitbox:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.3, 0.7), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ml5pc"]
+_data = {
+&"RESET": SubResource("Animation_ffamr"),
+&"unstretch": SubResource("Animation_elog4")
+}
+
+[node name="Arrow" type="Node2D" unique_id=1851051129 node_paths=PackedStringArray("hitbox")]
+script = ExtResource("1_ffamr")
+hitbox = NodePath("Hitbox")
+kbforce = 300.0
+stun_duration = 0.3
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=557547118]
+scale = Vector2(1.3, 0.7)
+collision_mask = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Hitbox" unique_id=68399725]
+position = Vector2(9, 0)
+rotation = 2.3561945
+texture = ExtResource("1_ti2ne")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1441973389]
+position = Vector2(22, 0)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1010950470]
+libraries/ = SubResource("AnimationLibrary_ml5pc")
+autoplay = &"unstretch"

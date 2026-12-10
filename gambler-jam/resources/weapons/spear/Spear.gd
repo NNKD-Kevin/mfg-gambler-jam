@@ -11,7 +11,7 @@ var is_charging: bool = false
 func load_stat():
 	super()
 	attributes.set_("damage", 20.0)
-	attributes.set_("throw_damage", 30.0)
+	attributes.set_("projectile_damage", 30.0)
 	attributes.set_("knockback", 6.0)
 	attributes.set_("stun_duration", 0.25)
 	attributes.set_("critical_chance", 20.0)
@@ -22,7 +22,7 @@ func _process(delta: float) -> void:
 		return
 	
 	if Input.is_action_pressed("right_c"):
-		charge_throw(delta)
+		charge_projectile(delta)
 	elif is_charging:
 		launch_spear()
 	elif Input.is_action_pressed("left_c"):
@@ -37,13 +37,15 @@ func launch_spear():
 	proj.global_position = hitbox.global_position
 	
 	var mous_pos: Vector2 = _owner.get_global_mouse_position()
-	var damage = attributes.get_("throw_damage") * pull_back_strength
+	var damage = attributes.get_("projectile_damage") * charging_strength
 	var aim_direction: Vector2 = (mous_pos - proj.global_position).normalized()
 	proj.load_(_owner, aim_direction, 800.0 * charging_strength, 0.0, damage, round(charging_strength * 4))
 
+	is_charging = false
+	
 	_owner.equip_weapon(null)
 
-func charge_throw(delta: float):
+func charge_projectile(delta: float):
 	if !is_charging:
 			is_charging = true
 			anim_player.play("pulling_back")

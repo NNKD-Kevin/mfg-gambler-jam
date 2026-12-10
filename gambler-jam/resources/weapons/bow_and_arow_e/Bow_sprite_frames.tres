@@ -1,0 +1,14 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://b84dlv6u34ugt"]
+
+[ext_resource type="Texture2D" uid="uid://vwnkfl0ourp2" path="res://resources/weapons/bow_and_arow_e/art/bow.png" id="1_6nm4x"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6nm4x")
+}],
+"loop": 1,
+"name": &"9",
+"speed": 5.0
+}]

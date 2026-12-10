@@ -1,0 +1,44 @@
+extends Weapon
+
+@export_file("*.tscn") var projectile_path: String
+
+var charging_strength: float = 0.0
+var is_charging: bool = false
+#Best game ever
+func load_stat():
+	super()
+	attributes.set_("projectile_damage", 30.0)
+
+func _process(delta: float) -> void:
+	if Input.is_action_pressed("right_c"):
+		charge_projectile(delta)
+	elif is_charging:
+		shoot()
+
+func shoot():
+	var projectile_scene = load(projectile_path) as PackedScene
+	var proj = projectile_scene.instantiate()
+	get_tree().current_scene.add_child(proj)
+	proj.global_position = hitbox.global_position
+	
+	var mous_pos: Vector2 = _owner.get_global_mouse_position()
+	var damage = attributes.get_("projectile_damage") * charging_strength
+	var aim_direction: Vector2 = (mous_pos - proj.global_position).normalized()
+	proj.load_(_owner, aim_direction, 1200.0 * charging_strength, 0.0, damage, 1.0)
+	
+	force_recoil(-aim_direction)
+	
+	is_charging = false
+	charging_strength = 0.0
+	anim_player.play(&"RESET")
+
+func force_recoil(dir: Vector2):
+	_owner.apply_knockback(dir, -recoil)
+	_owner.apply_stun(recoil_duration)
+
+func charge_projectile(delta: float):
+	if !is_charging:
+			is_charging = true
+			anim_player.play("pulling_back")
+		
+	charging_strength = min(charging_strength + delta * (1/0.9), 1.0)

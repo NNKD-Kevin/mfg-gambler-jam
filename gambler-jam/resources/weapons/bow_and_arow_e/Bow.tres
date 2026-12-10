@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item_resource" format=3 uid="uid://d3p0jry3kpwcq"]
+
+[ext_resource type="SpriteFrames" uid="uid://b84dlv6u34ugt" path="res://resources/weapons/bow_and_arow_e/Bow_sprite_frames.tres" id="1_2negy"]
+[ext_resource type="Script" uid="uid://yos3wor3et28" path="res://scripts/weapon, items, and hitbox/Item_resource.gd" id="1_q02dg"]
+[ext_resource type="PackedScene" uid="uid://dyb8vkvwfkqiq" path="res://resources/weapons/bow_and_arow_e/Bow.tscn" id="2_wfxfw"]
+
+[resource]
+script = ExtResource("1_q02dg")
+name = "Bow"
+packed_scene = ExtResource("2_wfxfw")
+display_textures = ExtResource("1_2negy")
+metadata/_custom_type_script = "uid://yos3wor3et28"

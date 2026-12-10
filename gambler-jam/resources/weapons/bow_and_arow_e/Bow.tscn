@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://dyb8vkvwfkqiq"]
+
+[ext_resource type="Script" uid="uid://b5csc80lsmq1l" path="res://resources/weapons/bow_and_arow_e/Bow.gd" id="1_rur4g"]
+[ext_resource type="Texture2D" uid="uid://vwnkfl0ourp2" path="res://resources/weapons/bow_and_arow_e/art/bow.png" id="1_uq7bt"]
+[ext_resource type="Texture2D" uid="uid://cxt8skx854mel" path="res://resources/weapons/bow_and_arow_e/art/bow_pulling_0.png" id="2_rur4g"]
+[ext_resource type="Texture2D" uid="uid://bu31wv7lj4n5r" path="res://resources/weapons/bow_and_arow_e/art/bow_pulling_1.png" id="3_fhh41"]
+[ext_resource type="Texture2D" uid="uid://6fwbiqs0j3f2" path="res://resources/weapons/bow_and_arow_e/art/bow_pulling_2.png" id="4_ra84c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_uq7bt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_rur4g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_fhh41")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ra84c")
+}],
+"loop": 1,
+"name": &"pulling",
+"speed": 2.0
+}]
+
+[sub_resource type="Animation" id="Animation_plce6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Holder/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"pulling"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Holder/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Holder:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Arrow_spawn_position:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(-2, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hitbox:monitoring")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_gvpcn"]
+resource_name = "pulling_back"
+length = 0.9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Holder/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [&"pulling", &"pulling", &"pulling", &"pulling"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Holder/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Holder:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.8999999),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(1, 1), Vector2(1.1, 0.9), Vector2(1.2, 0.8), Vector2(1.3, 0.7)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Arrow_spawn_position:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.8999999),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-2, 0), Vector2(-7, 0), Vector2(-11, 0), Vector2(-15, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hitbox:monitoring")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hru07"]
+_data = {
+&"RESET": SubResource("Animation_plce6"),
+&"pulling_back": SubResource("Animation_gvpcn")
+}
+
+[node name="Bow" type="Node2D" unique_id=166511735 node_paths=PackedStringArray("anim_player", "hitbox")]
+script = ExtResource("1_rur4g")
+projectile_path = "uid://dp7yobnrecrnb"
+anim_player = NodePath("AnimationPlayer")
+hitbox = NodePath("Hitbox")
+
+[node name="Arrow_spawn_position" type="Node2D" parent="." unique_id=758818940]
+position = Vector2(-2, 0)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1559393158]
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2145521647]
+shape = SubResource("CircleShape2D_xrivr")
+
+[node name="Holder" type="Node2D" parent="." unique_id=719316215]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Holder" unique_id=251268350]
+rotation = 2.3561945
+scale = Vector2(0.99999994, 0.99999994)
+sprite_frames = SubResource("SpriteFrames_xrivr")
+animation = &"pulling"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=39744078]
+libraries/ = SubResource("AnimationLibrary_hru07")
