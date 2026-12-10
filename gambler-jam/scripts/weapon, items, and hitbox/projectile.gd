@@ -2,8 +2,6 @@ extends Node2D
 
 @export var hitbox: Area2D
 @export var deceleratation: float = 200.0
-@export var damage: float = 10.0
-@export var pierce: float = 1.0
 @export var use_velocty_in_calculating_damage: bool = false
 @export var kbforce: float = 400.0
 @export var stun_duration: float = 0.2
@@ -12,20 +10,22 @@ extends Node2D
 
 var hurtbox_hit: Array[Node2D] = []
 var is_fired: bool = false
-var piercing: float = 0.0
 
+var piercing: int = 1
 var _owner: Entity
 var current_direction: Vector2 = Vector2.ZERO
 var current_speed: float = 0.0
 var veering: float = 0.0
+var damage: float = 10.0
 
-func load_(o: Entity, d: Vector2, s: float, v: float):
+func load_(o: Entity, d: Vector2, s: float, v: float, dmg: float, p: int):
 	_owner = o
 	current_direction = d.normalized()
 	current_speed = s
 	veering = v
+	damage = dmg
+	piercing = p
 	rotation = current_direction.angle()
-	piercing = pierce
 	is_fired = true
 
 func _ready() -> void:

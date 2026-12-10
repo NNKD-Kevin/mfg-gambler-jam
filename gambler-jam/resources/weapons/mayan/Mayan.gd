@@ -20,7 +20,10 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	
 	if area == _owner.hurtbox:
 		return
-		
+	
+	if hurtbox_hit.is_empty():
+		apply_recoil(area)
+	
 	hurtbox_hit.append(area)
 	var max_dist: float = 64.0
 	var dist: float = hitbox.global_position.distance_to(area.global_position)
@@ -35,12 +38,6 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 
 func attack():
 	super()
-	apply_recoil(hitbox)
-
-func apply_recoil(area: Area2D):
-	var from_area = (area.global_position - _owner.global_position).normalized()
-	_owner.apply_knockback(from_area, recoil)
-	_owner.apply_stun(recoil_duration)
 
 func kb_dir(t: Node2D):
 	return (t.global_position - _owner.global_position).normalized()

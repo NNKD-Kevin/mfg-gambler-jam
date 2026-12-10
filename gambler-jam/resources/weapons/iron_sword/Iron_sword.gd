@@ -9,6 +9,7 @@ func load_stat():
 	super()
 	
 	attributes.set_("damage", 10.0)
+	attributes.set_("throw_damage", 20.0)
 	attributes.set_("knockback", 5.0)
 	attributes.set_("stun_duration", 0.25)
 
@@ -36,9 +37,9 @@ func launch_sword():
 	proj.global_position = hitbox.global_position
 	
 	var mous_pos: Vector2 = _owner.get_global_mouse_position()
-	
+	var damage = attributes.get_("throw_damage") * pull_back_strength
 	var aim_direction: Vector2 = (mous_pos - proj.global_position).normalized()
-	proj.load_(_owner, aim_direction, 600.0 * pull_back_strength, 5)
+	proj.load_(_owner, aim_direction, 600.0 * pull_back_strength, 5, damage, round(pull_back_strength * 3))
 	
 	_owner.equip_weapon(null)
 
