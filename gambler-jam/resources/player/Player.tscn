@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cu0b5v7brx8k5"]
 
 [ext_resource type="Script" uid="uid://d0nax7d0dwmgl" path="res://resources/player/Player.gd" id="1_wtcdt"]
-[ext_resource type="Resource" uid="uid://d3p0jry3kpwcq" path="res://resources/weapons/bow_and_arow_e/Bow.tres" id="2_iu2d7"]
+[ext_resource type="Resource" uid="uid://bg24newo1j860" path="res://resources/weapons/iron_sword/Iron_sword.tres" id="2_iu2d7"]
 [ext_resource type="Texture2D" uid="uid://c21o568rysexa" path="res://resources/player/art/player_idle.png" id="3_wtcdt"]
 [ext_resource type="Texture2D" uid="uid://bnww1mf7esupp" path="res://resources/player/art/player_rolling.png" id="4_el7bj"]
 [ext_resource type="Texture2D" uid="uid://bbhibnos8kao6" path="res://resources/player/art/player_running.png" id="5_hfb7j"]

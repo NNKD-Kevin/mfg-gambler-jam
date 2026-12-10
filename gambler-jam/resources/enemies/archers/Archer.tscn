@@ -41,7 +41,7 @@ size = Vector2(15, 21)
 [sub_resource type="CircleShape2D" id="CircleShape2D_njqwk"]
 radius = 16.0
 
-[node name="Archer" type="CharacterBody2D" unique_id=1124046479 node_paths=PackedStringArray("hurtbox", "animated_sprite", "state_machine", "weapon_holder")]
+[node name="Archer" type="CharacterBody2D" unique_id=1124046479 node_paths=PackedStringArray("hurtbox", "animated_sprite", "state_machine", "weapon_holder") groups=["ENEMY"]]
 script = ExtResource("1_6ki07")
 attack_range = 120.0
 hurtbox = NodePath("Hurtbox")
