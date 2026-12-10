@@ -3,7 +3,7 @@ extends Weapon
 var pull_back_strength: float = 0.2
 var active_strength: float = 0.2
 var is_pulling_back: bool = false
-
+#Best game ever
 func load_stat():
 	super()
 	attributes.set_("damage", 20.0)
