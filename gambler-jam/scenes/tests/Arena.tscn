@@ -2,6 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://cu0b5v7brx8k5" path="res://resources/player/Player.tscn" id="1_1n3co"]
 [ext_resource type="Script" uid="uid://bnha42a1j2l6l" path="res://scripts/game_control.gd" id="1_asxl4"]
+[ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://assets/fonts/Pix32.ttf" id="3_eoj6i"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eoj6i"]
+bg_color = Color(0.79027, 0.65540564, 0.38248023, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.57505614, 0.31983522, 5.7756904e-07, 1)
 
 [node name="Arena" type="Node2D" unique_id=793993211]
 script = ExtResource("1_asxl4")
@@ -13,43 +22,113 @@ position = Vector2(0, 2)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=574666731]
 
-[node name="Options" type="Panel" parent="CanvasLayer" unique_id=81703866]
+[node name="Potions" type="Panel" parent="CanvasLayer" unique_id=81703866]
+visible = false
 offset_left = 85.0
 offset_top = 56.0
 offset_right = 560.0
 offset_bottom = 274.0
 
-[node name="Label" type="Label" parent="CanvasLayer/Options" unique_id=1564806149]
+[node name="Label" type="Label" parent="CanvasLayer/Potions" unique_id=1564806149]
 layout_mode = 0
-offset_left = -1.0
-offset_top = -48.0
-offset_right = 470.0
-text = "grrgrgrgrgrgr"
+offset_left = 26.0
+offset_top = 5.0
+offset_right = 497.0
+offset_bottom = 53.0
+theme_override_fonts/font = ExtResource("3_eoj6i")
+text = "Choose your potion"
 
-[node name="Button" type="Button" parent="CanvasLayer/Options" unique_id=1274648140]
+[node name="Button" type="Button" parent="CanvasLayer/Potions" unique_id=1274648140]
 layout_mode = 0
 offset_left = 22.0
 offset_top = 30.0
 offset_right = 114.0
 offset_bottom = 150.0
 
-[node name="Button2" type="Button" parent="CanvasLayer/Options" unique_id=2125900032]
+[node name="Button2" type="Button" parent="CanvasLayer/Potions" unique_id=2125900032]
 layout_mode = 0
 offset_left = 136.0
 offset_top = 30.0
 offset_right = 228.0
 offset_bottom = 150.0
 
-[node name="Button3" type="Button" parent="CanvasLayer/Options" unique_id=1898548409]
+[node name="Button3" type="Button" parent="CanvasLayer/Potions" unique_id=1898548409]
 layout_mode = 0
 offset_left = 252.0
 offset_top = 32.0
 offset_right = 344.0
 offset_bottom = 151.0
 
-[node name="Button4" type="Button" parent="CanvasLayer/Options" unique_id=556647887]
+[node name="Button4" type="Button" parent="CanvasLayer/Potions" unique_id=556647887]
 layout_mode = 0
 offset_left = 364.0
 offset_top = 31.0
 offset_right = 456.0
 offset_bottom = 152.0
+
+[node name="Training" type="Panel" parent="CanvasLayer" unique_id=1231052452]
+offset_left = 85.0
+offset_top = 56.0
+offset_right = 560.0
+offset_bottom = 274.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_eoj6i")
+
+[node name="Label" type="Label" parent="CanvasLayer/Training" unique_id=283743308]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 9.0
+offset_right = 490.0
+offset_bottom = 57.0
+theme_override_fonts/font = ExtResource("3_eoj6i")
+text = "Choose your training"
+
+[node name="Button" type="Button" parent="CanvasLayer/Training" unique_id=430746187]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 58.0
+offset_right = 122.0
+offset_bottom = 150.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Training/Button" unique_id=1270011362]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -18.0
+offset_right = 54.0
+offset_bottom = 5.0
+theme_override_fonts/font = ExtResource("3_eoj6i")
+theme_override_font_sizes/font_size = 12
+text = "Training 1"
+
+[node name="Button2" type="Button" parent="CanvasLayer/Training" unique_id=1237838547]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 58.0
+offset_right = 282.0
+offset_bottom = 150.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Training/Button2" unique_id=1764157147]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -18.0
+offset_right = 54.0
+offset_bottom = 5.0
+theme_override_fonts/font = ExtResource("3_eoj6i")
+theme_override_font_sizes/font_size = 12
+text = "Training 2"
+
+[node name="Button3" type="Button" parent="CanvasLayer/Training" unique_id=1892091762]
+layout_mode = 0
+offset_left = 350.0
+offset_top = 62.0
+offset_right = 442.00024
+offset_bottom = 151.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Training/Button3" unique_id=666304811]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -18.0
+offset_right = 54.0
+offset_bottom = 5.0
+theme_override_fonts/font = ExtResource("3_eoj6i")
+theme_override_font_sizes/font_size = 12
+text = "Training 3"

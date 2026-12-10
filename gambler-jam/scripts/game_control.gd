@@ -1,4 +1,10 @@
 extends Node2D
+@onready var potions: Panel = $CanvasLayer/Potions
+@onready var training: Panel = $CanvasLayer/Training
+@onready var train_1: Button = $CanvasLayer/Training/Train1
+@onready var train_2: Button = $CanvasLayer/Training/Train2
+@onready var train_3: Button = $CanvasLayer/Training/Train3
+@onready var train_buttons=[train_1,train_2,train_3]
 var weapon=preload("res://scenes/items/Ground_item.tscn")
 var sword_res=preload("res://resources/weapons/iron_sword/Iron_sword.tres")
 var spear_res=preload("res://resources/weapons/spear/Spear.tres")
@@ -10,15 +16,31 @@ var swordman_path=preload("res://resources/enemies/swordsman/Swordsman.tscn")
 var melee_enemies=[brute_path,swordman_path]
 var enemy_archer_path=preload("res://resources/enemies/archer/Archer.tscn")
 var spawnpoints=[Vector2(-335,-170),Vector2(-45,-280),Vector2(250,-160),Vector2(375,100),Vector2(240,340),Vector2(-50,420),Vector2(-320,330)]
+var defeat_scene=preload('res://scenes/lose.tscn')
 @onready var player: Player = $Player
-var spawning=false
-var enemy_list=[]
+var spawning=true
+var enemy_list=Global.enemy_list[Global.wave]
 var num=0
+var phases=['fighting','potions','training']
+var phase="fight"
 func _ready() -> void:
+	Global.losing.connect(func():lose_scene())
+	potions.visible=false
+	training.visible=false
 	for i in range(4):
 		spawn_weapon()
-		
-		
+
+func _process(delta: float) -> void:
+	match phase:
+		"fighting":
+			potions.visible=false
+			training.visible=false
+		"potions":
+			potions.visible=true
+			training.visible=false
+		"training":
+			potions.visible=false
+			training.visible=true
 		
 func spawn_weapon():
 	var ground_item:Ground_item = Ground_item.create(weapon_resources[randi_range(0,len(weapon_resources)-1)])
@@ -45,13 +67,30 @@ func _on_spawning_smoothener_timeout() -> void:
 			spawning=false
 			num=0
 		queue_redraw()
-	if Global.enemy_count<=0:
+	if Global.enemy_count<=0 and not spawning:
 		Global.enemy_count=0
-		spawning=true
-		if Global.wave<5: Global.wave+=1
-		enemy_list=Global.enemy_list[Global.wave]
-		
+		phase='training'
 
 		
 		
 		
+func choose_training(number):
+	phase='fighting'
+	spawning=true
+	if Global.wave<5: Global.wave+=1
+	enemy_list=Global.enemy_list[Global.wave]
+
+func _on_train_1_pressed() -> void:
+	choose_training(0)
+
+func _on_train_2_pressed() -> void:
+	choose_training(1)
+
+func _on_train_3_pressed() -> void:
+	choose_training(2)
+
+
+func lose_scene():
+	var i=defeat_scene.instantiate()
+	add_child(i)
+	Global.lose=true

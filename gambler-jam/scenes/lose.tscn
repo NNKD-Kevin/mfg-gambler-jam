@@ -228,7 +228,7 @@ shadow_offset = Vector2(-5, 5)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r44po"]
 
-[node name="LoseBad" type="Node2D" unique_id=361160478]
+[node name="LoseBad" type="CanvasLayer" unique_id=1391309046]
 script = ExtResource("1_10rtl")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1830749200]
