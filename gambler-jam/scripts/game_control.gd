@@ -10,6 +10,7 @@ var swordman_path=preload("res://resources/enemies/swordsman/Swordsman.tscn")
 var melee_enemies=[brute_path,swordman_path]
 var enemy_archer_path=preload("res://resources/enemies/archer/Archer.tscn")
 var spawnpoints=[Vector2(-335,-170),Vector2(-45,-280),Vector2(250,-160),Vector2(375,100),Vector2(240,340),Vector2(-50,420),Vector2(-320,330)]
+var player_path=preload("res://resources/player/Player.tscn")
 @onready var player: Player = $Player
 var spawning=false
 var enemy_list=[]
@@ -38,6 +39,9 @@ func spawn_enemies(type:String):
 
 
 func _on_spawning_smoothener_timeout() -> void:
+	if not player:
+		var character=player_path.instantiate()
+		add_child(character)
 	if spawning:
 		spawn_enemies(enemy_list[num])
 		num+=1
