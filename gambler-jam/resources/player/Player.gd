@@ -9,7 +9,7 @@ func load_stats() -> void:
 	super()
 	attributes.set_("speed", 100.0)
 	attributes.set_("max_health", 100.0)
-	attributes.set_("damage", 5000.0)
+	attributes.set_("damage", 1.0)
 	attributes.set_("critical_chance", 5.0)
 	attributes.set_("critical_damage_%", 0.5)
 
