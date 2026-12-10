@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brjth0wc1fpcw"
-path="res://.godot/imported/ogre_run_anim_f2.png-38ca9c5a799219006770bfd0f7f0988a.ctex"
+uid="uid://6fwbiqs0j3f2"
+path="res://.godot/imported/bow_pulling_2.png-da7659a8633a889feadce792aa7a4ab6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/tests/enemy/art/ogre_run_anim_f2.png"
-dest_files=["res://.godot/imported/ogre_run_anim_f2.png-38ca9c5a799219006770bfd0f7f0988a.ctex"]
+source_file="res://resources/weapons/bow_and_arow_e/art/bow_pulling_2.png"
+dest_files=["res://.godot/imported/bow_pulling_2.png-da7659a8633a889feadce792aa7a4ab6.ctex"]
 
 [params]
 

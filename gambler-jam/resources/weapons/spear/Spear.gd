@@ -1,12 +1,17 @@
 extends Weapon
 
+@export_file("*.tscn") var projectile_path: String
+
 var pull_back_strength: float = 0.2
+var charging_strength: float = 0.0
 var active_strength: float = 0.2
 var is_pulling_back: bool = false
+var is_charging: bool = false
 #Best game ever
 func load_stat():
 	super()
 	attributes.set_("damage", 20.0)
+	attributes.set_("projectile_damage", 30.0)
 	attributes.set_("knockback", 6.0)
 	attributes.set_("stun_duration", 0.25)
 	attributes.set_("critical_chance", 20.0)
@@ -15,28 +20,59 @@ func load_stat():
 func _process(delta: float) -> void:
 	if is_attacking:
 		return
-		
-	if Input.is_action_pressed("left_c"):
-		if !is_pulling_back:
-			is_pulling_back = true
+	
+	if Input.is_action_pressed("right_c"):
+		charge_projectile(delta)
+	elif is_charging:
+		launch_spear()
+	elif Input.is_action_pressed("left_c"):
+		pull_back(delta)
+	elif is_pulling_back:
+		release_pull_back()
+
+func launch_spear():
+	var projectile_scene = load(projectile_path) as PackedScene
+	var proj = projectile_scene.instantiate()
+	get_tree().current_scene.add_child(proj)
+	proj.global_position = hitbox.global_position
+	
+	var mous_pos: Vector2 = _owner.get_global_mouse_position()
+	var damage = attributes.get_("projectile_damage") * charging_strength
+	var aim_direction: Vector2 = (mous_pos - proj.global_position).normalized()
+	proj.load_(_owner, aim_direction, 800.0 * charging_strength, 0.0, damage, round(charging_strength * 4))
+
+	is_charging = false
+	
+	_owner.equip_weapon(null)
+
+func charge_projectile(delta: float):
+	if !is_charging:
+			is_charging = true
 			anim_player.play("pulling_back")
 		
-		pull_back_strength = min(pull_back_strength + delta, 1.0)
-	else:
-		if is_pulling_back:
-			is_pulling_back = false
+	charging_strength = min(charging_strength + delta * (1/0.8), 1.0)
+
+func release_pull_back():
+	is_pulling_back = false
 			
-			active_strength = pull_back_strength
-			pull_back_strength = 0.2
+	active_strength = pull_back_strength
+	pull_back_strength = 0.2
 			
-			var anim: Animation = anim_player.get_animation(anim_names[0])
-			var track_idx: int = anim.find_track("Hitbox:position", Animation.TYPE_VALUE) # <-- Match your Hitbox node name!
-			if track_idx != -1:
-				var key_pos: Vector2 = anim.track_get_key_value(track_idx, 0)
-				key_pos.x = hitbox.position.x
-				anim.track_set_key_value(track_idx, 0, key_pos)
+	var anim: Animation = anim_player.get_animation(anim_names[0])
+	var track_idx: int = anim.find_track("Hitbox:position", Animation.TYPE_VALUE) # <-- Match your Hitbox node name!
+	if track_idx != -1:
+		var key_pos: Vector2 = anim.track_get_key_value(track_idx, 0)
+		key_pos.x = hitbox.position.x
+		anim.track_set_key_value(track_idx, 0, key_pos)
 				
-			attack()
+	attack()
+
+func pull_back(delta: float):
+	if !is_pulling_back:
+		is_pulling_back = true
+		anim_player.play("pulling_back")
+		
+	pull_back_strength = min(pull_back_strength + delta, 1.0)
 
 func calculate_damage(critical: bool) -> float:
 	var weapon_damage: float = attributes.get_("damage")

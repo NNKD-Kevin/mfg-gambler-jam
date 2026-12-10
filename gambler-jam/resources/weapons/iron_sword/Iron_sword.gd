@@ -9,6 +9,7 @@ func load_stat():
 	super()
 	
 	attributes.set_("damage", 10.0)
+	attributes.set_("projectile_damage", 20.0)
 	attributes.set_("knockback", 5.0)
 	attributes.set_("stun_duration", 0.25)
 
@@ -16,13 +17,13 @@ func load_stat():
 func _process(delta: float) -> void:
 	
 	if Input.is_action_pressed("right_c"):
-		charge_throw(delta)
+		charge_projectile(delta)
 	elif is_charging:
 		launch_sword()
 	elif Input.is_action_just_pressed("left_c"):
 		request_attack()
 
-func charge_throw(delta: float):
+func charge_projectile(delta: float):
 	if !is_charging:
 			is_charging = true
 			anim_player.play("pull_back")
@@ -36,9 +37,11 @@ func launch_sword():
 	proj.global_position = hitbox.global_position
 	
 	var mous_pos: Vector2 = _owner.get_global_mouse_position()
-	
+	var damage = attributes.get_("projectile_damage") * pull_back_strength
 	var aim_direction: Vector2 = (mous_pos - proj.global_position).normalized()
-	proj.load_(_owner, aim_direction, 600.0 * pull_back_strength, 5)
+	proj.load_(_owner, aim_direction, 600.0 * pull_back_strength, 5, damage, round(pull_back_strength * 3))
+	
+	is_charging = false
 	
 	_owner.equip_weapon(null)
 

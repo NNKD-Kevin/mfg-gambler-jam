@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jbgsy7gng83w"
-path="res://.godot/imported/ogre_run_anim_f1.png-2121d14df29f2d55fb7c422094de52c2.ctex"
+uid="uid://c21o568rysexa"
+path="res://.godot/imported/player_idle.png-3561be3adb0845a4663ae4706883d149.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/tests/enemy/art/ogre_run_anim_f1.png"
-dest_files=["res://.godot/imported/ogre_run_anim_f1.png-2121d14df29f2d55fb7c422094de52c2.ctex"]
+source_file="res://resources/player/art/player_idle.png"
+dest_files=["res://.godot/imported/player_idle.png-3561be3adb0845a4663ae4706883d149.ctex"]
 
 [params]
 

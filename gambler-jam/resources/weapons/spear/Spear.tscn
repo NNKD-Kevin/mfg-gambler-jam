@@ -27,7 +27,7 @@ tracks/1/path = NodePath("Hitbox:monitoring")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
+"times": PackedFloat32Array(0.001),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
@@ -98,6 +98,7 @@ _data = {
 
 [node name="Spear" type="Node2D" unique_id=42773551 node_paths=PackedStringArray("anim_player", "hitbox")]
 script = ExtResource("1_2j88d")
+projectile_path = "uid://bta3ccfpewx70"
 anim_player = NodePath("AnimationPlayer")
 hitbox = NodePath("Hitbox")
 recoil = 250.0

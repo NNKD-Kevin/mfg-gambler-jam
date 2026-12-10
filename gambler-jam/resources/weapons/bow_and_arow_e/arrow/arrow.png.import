@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3wij23gqhel5"
-path="res://.godot/imported/ogre_idle_anim_f1.png-d8acb1be2bd462001aaa508240158853.ctex"
+uid="uid://bptbgkc6e7oct"
+path="res://.godot/imported/arrow.png-ae2f0a9df5adc1544fabe13f3f142ce4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/tests/enemy/art/ogre_idle_anim_f1.png"
-dest_files=["res://.godot/imported/ogre_idle_anim_f1.png-d8acb1be2bd462001aaa508240158853.ctex"]
+source_file="res://resources/weapons/bow_and_arow_e/arrow/arrow.png"
+dest_files=["res://.godot/imported/arrow.png-ae2f0a9df5adc1544fabe13f3f142ce4.ctex"]
 
 [params]
 
