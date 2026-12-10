@@ -6,6 +6,7 @@
 [ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://assets/fonts/Pix32.ttf" id="4_agp5w"]
 [ext_resource type="Texture2D" uid="uid://663veg7d6l2v" path="res://assets/Freedom png.jpg" id="5_qar6k"]
 [ext_resource type="FontFile" uid="uid://dv1b3wslrbo68" path="res://assets/fonts/Pixelout Personal Use Only.ttf" id="6_5cw1r"]
+[ext_resource type="AudioStream" uid="uid://blus2sh71qg1g" path="res://assets/tatamusic-epic-epic-music-644601.mp3" id="7_5cw1r"]
 
 [sub_resource type="Animation" id="Animation_agp5w"]
 length = 0.001
@@ -314,6 +315,43 @@ _data = {
 &"show": SubResource("Animation_fl2pe")
 }
 
+[sub_resource type="Animation" id="Animation_ld8d1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_5envq"]
+resource_name = "show"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1xr5s"]
+_data = {
+&"RESET": SubResource("Animation_ld8d1"),
+&"show": SubResource("Animation_5envq")
+}
+
 [node name="Ending Scene" type="Node2D" unique_id=1740568239]
 script = ExtResource("1_u14vp")
 
@@ -428,6 +466,15 @@ one_shot = true
 
 [node name="reflection_t" type="Timer" parent="Timers" unique_id=493651773]
 wait_time = 5.0
+one_shot = true
+
+[node name="Timer16" type="Timer" parent="Timers" unique_id=796053077]
+wait_time = 5.0
+one_shot = true
+
+[node name="Timer17" type="Timer" parent="Timers" unique_id=943924084]
+wait_time = 7.0
+one_shot = true
 
 [node name="Curtain" type="ColorRect" parent="." unique_id=284775762]
 z_index = 2
@@ -527,6 +574,26 @@ vertical_alignment = 1
 [node name="reflection_a" type="AnimationPlayer" parent="Reflection" unique_id=851580409]
 libraries/ = SubResource("AnimationLibrary_ld8d1")
 
+[node name="Chain" type="Label" parent="." unique_id=511503832]
+z_index = 4
+offset_left = -159.0
+offset_top = 152.0
+offset_right = 814.0
+offset_bottom = 221.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_agp5w")
+theme_override_font_sizes/font_size = 32
+text = "From a life bound by chains to 
+a destiny written among the stars"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="show" type="AnimationPlayer" parent="Chain" unique_id=410951540]
+libraries/ = SubResource("AnimationLibrary_1xr5s")
+
+[node name="Phonk" type="AudioStreamPlayer2D" parent="." unique_id=1481224379]
+stream = ExtResource("7_5cw1r")
+
 [connection signal="timeout" from="Timers/Timer1" to="." method="_on_timer_1_timeout"]
 [connection signal="timeout" from="Timers/Timer2" to="." method="_on_timer_2_timeout"]
 [connection signal="timeout" from="Timers/Timer3" to="." method="_on_timer_3_timeout"]
@@ -545,3 +612,6 @@ libraries/ = SubResource("AnimationLibrary_ld8d1")
 [connection signal="timeout" from="Timers/heaven_t" to="." method="_on_heaven_t_timeout"]
 [connection signal="timeout" from="Timers/angels_t" to="." method="_on_angels_t_timeout"]
 [connection signal="timeout" from="Timers/reflection_t" to="." method="_on_reflection_t_timeout"]
+[connection signal="timeout" from="Timers/Timer16" to="." method="_on_timer_16_timeout"]
+[connection signal="timeout" from="Timers/Timer17" to="." method="_on_timer_17_timeout"]
+[connection signal="pressed" from="Panel/Button" to="." method="_on_button_pressed"]
