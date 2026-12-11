@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b0syh5joabyj5" path="res://resources/weapons/mayan/Mayan.gd" id="1_kn6li"]
 [ext_resource type="Texture2D" uid="uid://dke5lcugbrgmd" path="res://resources/weapons/mayan/crack.png" id="2_vefxj"]
-[ext_resource type="Texture2D" uid="uid://b4n3vapxxhp3n" path="res://resources/weapons/mayan/mayan.png" id="3_5lvkj"]
+[ext_resource type="Texture2D" uid="uid://ceulclmbtx18t" path="res://resources/weapons/mayan/mace.png" id="3_h08w1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
 radius = 32.0
@@ -127,8 +127,8 @@ can_rotate_sprite_while_attack = false
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1343109810]
 modulate = Color(1, 1, 1, 0)
-self_modulate = Color(1, 0.45882353, 0, 1)
-position = Vector2(36, 0)
+self_modulate = Color(1, 0.45882353, 0, 0.29411766)
+position = Vector2(32.5, 0)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_vefxj")
 
@@ -136,7 +136,7 @@ texture = ExtResource("2_vefxj")
 position = Vector2(16, 0)
 rotation = 0.7853982
 scale = Vector2(1.5, 1.5)
-texture = ExtResource("3_5lvkj")
+texture = ExtResource("3_h08w1")
 
 [node name="HitArea" type="Area2D" parent="." unique_id=194514493]
 position = Vector2(32, 0)
