@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://co4ubwu17wbui"
+path="res://.godot/imported/mixkit-cinematic-heartbeat-ambience-497.mp3-0a47cdc1a89a2a867aba46cbb30e8167.mp3str"
+
+[deps]
+
+source_file="res://assets/sounds/losing sounds/mixkit-cinematic-heartbeat-ambience-497.mp3"
+dest_files=["res://.godot/imported/mixkit-cinematic-heartbeat-ambience-497.mp3-0a47cdc1a89a2a867aba46cbb30e8167.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4
