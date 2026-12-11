@@ -3,10 +3,11 @@ extends State
 @onready var player: Player = owner
 @export var animated_sprite: AnimatedSprite2D
 @export var dash_timer: Timer
+@export var random_timer: Timer
 const speed: float = 150.0
 const acceleration: float = 4500.0
 const friction: float = 3000.0
-
+var random_vector=Vector2.RIGHT.rotated(randf()*TAU)
 func on_physics_process(_delta: float) -> void:
 	animated_sprite.play("running")
 	var direction:Vector2 = GameInputUtils.movement_inputs()
@@ -15,7 +16,7 @@ func on_physics_process(_delta: float) -> void:
 	if direction != Vector2.ZERO:
 		v = v.move_toward(direction * speed, acceleration * _delta)
 	else:
-		v = v.move_toward(Vector2.ZERO, friction * _delta)
+		v = v.move_toward(Vector2.ZERO, friction * _delta) if not Data.DEBUFFS['restless']['state'] else v.move_toward(random_vector*speed, 0) 
 	player.velocity = v
 	
 	player.move_and_slide()
@@ -26,3 +27,7 @@ func check_transit_condition() -> void:
 	elif player.velocity == Vector2.ZERO:
 		transition.emit("Idle")
 		
+
+
+func _on_dash_timer_timeout() -> void:
+	random_vector=Vector2.RIGHT.rotated(randf()*TAU)

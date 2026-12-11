@@ -165,6 +165,9 @@ shape = SubResource("RectangleShape2D_0b3xi")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PickupRegion" unique_id=1532665872]
 shape = SubResource("CircleShape2D_iu2d7")
 
+[node name="RandomTimer" type="Timer" parent="." unique_id=1564456349]
+wait_time = 3.0
+
 [node name="Dash Timer" type="Timer" parent="." unique_id=1585397908]
 one_shot = true
 
@@ -177,12 +180,15 @@ script = ExtResource("11_el7bj")
 animated_sprite = NodePath("../../AnimatedSprite2D")
 dash_timer = NodePath("../../Dash Timer")
 
-[node name="Running" type="Node" parent="State Machine" unique_id=452364170 node_paths=PackedStringArray("animated_sprite", "dash_timer")]
+[node name="Running" type="Node" parent="State Machine" unique_id=452364170 node_paths=PackedStringArray("animated_sprite", "dash_timer", "random_timer")]
 script = ExtResource("12_hfb7j")
 animated_sprite = NodePath("../../AnimatedSprite2D")
 dash_timer = NodePath("../../Dash Timer")
+random_timer = NodePath("../../RandomTimer")
 
 [node name="Dashing" type="Node" parent="State Machine" unique_id=733321967 node_paths=PackedStringArray("animated_sprite", "cooldown_timer")]
 script = ExtResource("13_ac267")
 animated_sprite = NodePath("../../AnimatedSprite2D")
 cooldown_timer = NodePath("../../Dash Timer")
+
+[connection signal="timeout" from="Dash Timer" to="State Machine/Running" method="_on_dash_timer_timeout"]

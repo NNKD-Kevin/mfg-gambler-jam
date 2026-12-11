@@ -18,8 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 Stats="*uid://deufj6yd6ji4j"
-Data="*uid://c7tjd78a1miog"
 Global="*uid://sy363fywtvqs"
+Data="*uid://c7tjd78a1miog"
 
 [display]
 
@@ -109,7 +109,8 @@ left2={
 }
 right2={
 "deadzone": 0.2,
-"events": []
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":76,"key_label":0,"unicode":108,"location":0,"echo":false,"script":null)
+]
 }
 
 [physics]
