@@ -2,7 +2,8 @@ extends Node2D
 
 #Sprite
 @onready var emperor: Sprite2D = $Emperor
-@onready var slave: Sprite2D = $Slave
+@onready var slave: AnimatedSprite2D = $Slave
+
 
 #animations
 @onready var emperor_a: AnimationPlayer = $Emperor/Emperor_a
