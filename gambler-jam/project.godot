@@ -18,8 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 Stats="*uid://deufj6yd6ji4j"
-Global="*uid://sy363fywtvqs"
 Data="*uid://c7tjd78a1miog"
+Global="*uid://sy363fywtvqs"
 
 [display]
 
