@@ -1097,40 +1097,160 @@ offset_bottom = 274.0
 
 [node name="Label" type="Label" parent="CanvasLayer/Potions" unique_id=580744334]
 layout_mode = 0
-offset_left = 26.0
-offset_top = 5.0
-offset_right = 497.0
-offset_bottom = 53.0
+offset_left = 169.0
+offset_top = -1.0
+offset_right = 640.0
+offset_bottom = 47.0
 theme_override_fonts/font = ExtResource("5_2yl3n")
 text = "Choose your potion"
 
-[node name="Button" type="Button" parent="CanvasLayer/Potions" unique_id=980585325]
+[node name="Potion1" type="Button" parent="CanvasLayer/Potions" unique_id=980585325]
 layout_mode = 0
 offset_left = 22.0
-offset_top = 30.0
+offset_top = 51.0
 offset_right = 114.0
 offset_bottom = 150.0
 
-[node name="Button2" type="Button" parent="CanvasLayer/Potions" unique_id=1937646351]
+[node name="Label1" type="Label" parent="CanvasLayer/Potions/Potion1" unique_id=633762212]
+layout_mode = 0
+offset_left = -10.0
+offset_top = -18.0
+offset_right = 82.0
+offset_bottom = 30.0
+theme_override_fonts/font = ExtResource("5_2yl3n")
+theme_override_font_sizes/font_size = 12
+text = "Moonwalk"
+
+[node name="Value1" type="Label" parent="CanvasLayer/Potions/Potion1" unique_id=912270669]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 7.0
+offset_right = 146.0
+offset_bottom = 55.0
+theme_override_fonts/font = ExtResource("5_2yl3n")
+theme_override_font_sizes/font_size = 12
+text = "+30 HP"
+
+[node name="Description1" type="Label" parent="CanvasLayer/Potions/Potion1" unique_id=299011989]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 104.0
+offset_right = 96.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("5_2yl3n")
+theme_override_font_sizes/font_size = 10
+text = "Moonwalk"
+
+[node name="Potion2" type="Button" parent="CanvasLayer/Potions" unique_id=1937646351]
 layout_mode = 0
 offset_left = 136.0
-offset_top = 30.0
+offset_top = 52.0
 offset_right = 228.0
 offset_bottom = 150.0
 
-[node name="Button3" type="Button" parent="CanvasLayer/Potions" unique_id=1771510089]
+[node name="Value2" type="Label" parent="CanvasLayer/Potions/Potion2" unique_id=659555881]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 9.0
+offset_right = 153.0
+offset_bottom = 57.0
+theme_override_fonts/font = ExtResource("5_2yl3n")
+theme_override_font_sizes/font_size = 12
+text = "+30 HP"
+
+[node name="Label2" type="Label" parent="CanvasLayer/Potions/Potion2" unique_id=737829565]
+layout_mode = 0
+offset_left = -3.0
+offset_top = -17.0
+offset_right = 89.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("5_2yl3n")
+theme_override_font_sizes/font_size = 12
+text = "Moonwalk"
+
+[node name="Description2" type="Label" parent="CanvasLayer/Potions/Potion2" unique_id=909386689]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 103.0
+offset_right = 98.0
+offset_bottom = 151.0
+theme_override_fonts/font = ExtResource("5_2yl3n")
+theme_override_font_sizes/font_size = 10
+text = "Moonwalk"
+
+[node name="Potion3" type="Button" parent="CanvasLayer/Potions" unique_id=1771510089]
 layout_mode = 0
 offset_left = 252.0
-offset_top = 32.0
+offset_top = 53.0
 offset_right = 344.0
 offset_bottom = 151.0
 
-[node name="Button4" type="Button" parent="CanvasLayer/Potions" unique_id=1434990454]
+[node name="Label3" type="Label" parent="CanvasLayer/Potions/Potion3" unique_id=1573811408]
+layout_mode = 0
+offset_left = -4.0
+offset_top = -19.0
+offset_right = 88.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("5_2yl3n")
+theme_override_font_sizes/font_size = 12
+text = "Moonwalk"
+
+[node name="Description3" type="Label" parent="CanvasLayer/Potions/Potion3" unique_id=856178769]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 101.0
+offset_right = 96.0
+offset_bottom = 149.0
+theme_override_fonts/font = ExtResource("5_2yl3n")
+theme_override_font_sizes/font_size = 10
+text = "Moonwalk"
+
+[node name="Value3" type="Label" parent="CanvasLayer/Potions/Potion3" unique_id=294148232]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 10.0
+offset_right = 161.0
+offset_bottom = 58.0
+theme_override_fonts/font = ExtResource("5_2yl3n")
+theme_override_font_sizes/font_size = 12
+text = "+30 HP"
+
+[node name="Water" type="Button" parent="CanvasLayer/Potions" unique_id=1434990454]
 layout_mode = 0
 offset_left = 364.0
-offset_top = 31.0
+offset_top = 54.0
 offset_right = 456.0
 offset_bottom = 152.0
+
+[node name="Label4" type="Label" parent="CanvasLayer/Potions/Water" unique_id=243921140]
+layout_mode = 0
+offset_left = 27.0
+offset_top = -19.0
+offset_right = 119.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("5_2yl3n")
+theme_override_font_sizes/font_size = 12
+text = "Water"
+
+[node name="Description4" type="Label" parent="CanvasLayer/Potions/Water" unique_id=1253412971]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 100.0
+offset_right = 99.0
+offset_bottom = 148.0
+theme_override_fonts/font = ExtResource("5_2yl3n")
+theme_override_font_sizes/font_size = 12
+text = "Hydrate"
+
+[node name="Value4" type="Label" parent="CanvasLayer/Potions/Water" unique_id=1302927769]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 9.0
+offset_right = 161.0
+offset_bottom = 57.0
+theme_override_fonts/font = ExtResource("5_2yl3n")
+theme_override_font_sizes/font_size = 12
+text = "+0 HP"
 
 [node name="Training" type="Panel" parent="CanvasLayer" unique_id=818763020]
 visible = false
@@ -1224,8 +1344,13 @@ value = 100.0
 
 [node name="Player" parent="." unique_id=1636907745 instance=ExtResource("2_ucrt7")]
 position = Vector2(-392, 113)
+s_weapon = null
 
 [connection signal="timeout" from="Spawning_Smoothener" to="." method="_on_spawning_smoothener_timeout"]
+[connection signal="pressed" from="CanvasLayer/Potions/Potion1" to="." method="_on_potion_1_pressed"]
+[connection signal="pressed" from="CanvasLayer/Potions/Potion2" to="." method="_on_potion_2_pressed"]
+[connection signal="pressed" from="CanvasLayer/Potions/Potion3" to="." method="_on_potion_3_pressed"]
+[connection signal="pressed" from="CanvasLayer/Potions/Water" to="." method="_on_water_pressed"]
 [connection signal="pressed" from="CanvasLayer/Training/Train1" to="." method="_on_train_1_pressed"]
 [connection signal="pressed" from="CanvasLayer/Training/Train2" to="." method="_on_train_2_pressed"]
 [connection signal="pressed" from="CanvasLayer/Training/Train3" to="." method="_on_train_3_pressed"]

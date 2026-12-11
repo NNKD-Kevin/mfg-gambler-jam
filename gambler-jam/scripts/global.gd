@@ -2,11 +2,14 @@ extends Node
 var level = 1
 var wave=1
 var lose=false
-signal losing
 var enemy_count=0
 var player_health=100
+
+signal losing
+signal add_health(value)
+
 var enemy_list={
-	1:['normal','normal','normal','normal'],
+	1:['normal'],
 	2:['normal','normal','normal','normal','normal'],
 	3:['archer','archer'],
 	4:['archer','archer','normal','normal'],
