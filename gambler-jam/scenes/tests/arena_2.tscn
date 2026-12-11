@@ -1349,6 +1349,10 @@ value = 100.0
 position = Vector2(-392, 113)
 s_weapon = null
 
+[node name="weapon_timer" type="Timer" parent="." unique_id=42457788]
+wait_time = 15.0
+autostart = true
+
 [connection signal="timeout" from="Spawning_Smoothener" to="." method="_on_spawning_smoothener_timeout"]
 [connection signal="pressed" from="CanvasLayer/Potions/Potion1" to="." method="_on_potion_1_pressed"]
 [connection signal="pressed" from="CanvasLayer/Potions/Potion2" to="." method="_on_potion_2_pressed"]
@@ -1357,3 +1361,4 @@ s_weapon = null
 [connection signal="pressed" from="CanvasLayer/Training/Train1" to="." method="_on_train_1_pressed"]
 [connection signal="pressed" from="CanvasLayer/Training/Train2" to="." method="_on_train_2_pressed"]
 [connection signal="pressed" from="CanvasLayer/Training/Train3" to="." method="_on_train_3_pressed"]
+[connection signal="timeout" from="weapon_timer" to="." method="_on_weapon_timer_timeout"]

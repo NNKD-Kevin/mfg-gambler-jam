@@ -38,24 +38,20 @@ func launch_sword():
 		print(durability)
 	if durability==0 and not is_owned_by_ai:
 		_owner.equip_weapon(null)
+		Global.weapon_num-=1
 		queue_free()
 		return
 	var projectile_scene = load(projectile_path) as PackedScene
 	var proj = projectile_scene.instantiate()
 	get_tree().current_scene.add_child(proj)
 	proj.global_position = hitbox.global_position
-	
+	proj.durability=durability
 	var mous_pos: Vector2 = _owner.get_global_mouse_position()
 	var damage = attributes.get_("projectile_damage") * pull_back_strength
 	var aim_direction: Vector2 = (mous_pos - proj.global_position).normalized()
 	proj.load_(_owner, aim_direction, 600.0 * pull_back_strength, randf_range(-1, 1), damage, 1.0)
 	
 	is_charging = false
-	if not is_owned_by_ai: durability-=1
-	if durability==0 and not is_owned_by_ai:
-		_owner.equip_weapon(null)
-		queue_free()
-		return
 	
 	_owner.equip_weapon(null)
 
@@ -74,6 +70,7 @@ func attack():
 		Global.player_weapon_durability-=1
 	if durability==0 and not is_owned_by_ai:
 		_owner.equip_weapon(null)
+		Global.weapon_num-=1
 		queue_free()
 		return
 	

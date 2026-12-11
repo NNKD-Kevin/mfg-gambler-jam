@@ -65,11 +65,11 @@ func _process(delta: float) -> void:
 		"training":
 			potions.visible=false
 			training.visible=true
-		
 func spawn_weapon():
 	var ground_item:Ground_item = Ground_item.create(weapon_resources[randi_range(0,len(weapon_resources)-1)],durability)
 	ground_item.global_position=Vector2(randi_range(-350,225),randi_range(-175,330))
 	add_child(ground_item)
+	Global.weapon_num+=1
 
 func spawn_enemies(type:String):
 	var enemy=null
@@ -154,3 +154,9 @@ func _on_water_pressed() -> void:
 		spawning=true
 		if Global.wave<5: Global.wave+=1
 		enemy_list=Global.enemy_list[Global.wave]
+
+
+func _on_weapon_timer_timeout() -> void:
+	print(Global.weapon_num)
+	if Global.weapon_num<5:
+		spawn_weapon()

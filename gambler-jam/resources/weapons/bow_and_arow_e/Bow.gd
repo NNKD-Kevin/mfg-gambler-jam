@@ -45,6 +45,7 @@ func shoot():
 		Global.player_weapon_durability-=1
 	if durability==0 and not is_owned_by_ai:
 		_owner.equip_weapon(null)
+		Global.weapon_num-=1
 		queue_free()
 		return
 

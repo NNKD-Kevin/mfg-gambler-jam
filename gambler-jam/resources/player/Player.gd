@@ -62,7 +62,6 @@ func handle_pick_and_drop() -> void:
 		
 	if Input.is_action_just_pressed("drop_weapon") and current_weapon_resource:
 		durability=Global.player_weapon_durability
-		print(durability)
 		var ground_item: Ground_item = Ground_item.create(current_weapon_resource,durability)
 		
 		get_tree().current_scene.add_child(ground_item)
