@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bfbee3ehmgv87"]
 
-[ext_resource type="Texture2D" uid="uid://c0rsbx2nfcnqb" path="res://assets/d712635c-c5ef-4332-b1a4-f3af351792ce.jpg" id="1_l6cm7"]
 [ext_resource type="Script" uid="uid://dttmk576riry4" path="res://scripts/main_menu.gd" id="1_wu84c"]
 [ext_resource type="FontFile" uid="uid://dv1b3wslrbo68" path="res://assets/fonts/Pixelout Personal Use Only.ttf" id="2_ekxnf"]
+[ext_resource type="Texture2D" uid="uid://ccpbfoeor27pb" path="res://assets/arena.png" id="2_hstxw"]
 [ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://assets/fonts/Pix32.ttf" id="3_bqqt6"]
 [ext_resource type="Texture2D" uid="uid://bxr720gx3clc6" path="res://assets/Keys/E.png" id="5_lgwnu"]
 [ext_resource type="Texture2D" uid="uid://dmx3po2ok08dq" path="res://assets/AncientRome/Misc/Gear.png" id="5_rcqid"]
@@ -325,7 +325,8 @@ script = ExtResource("1_wu84c")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=714950531]
 position = Vector2(318, 173)
-texture = ExtResource("1_l6cm7")
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_hstxw")
 
 [node name="Colourwall" type="ColorRect" parent="." unique_id=384255246]
 layout_mode = 0
