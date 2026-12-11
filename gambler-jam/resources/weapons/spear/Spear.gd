@@ -20,15 +20,15 @@ func load_stat():
 func _process(delta: float) -> void:
 	if is_attacking:
 		return
-	
-	if Input.is_action_pressed("right_c"):
-		charge_projectile(delta)
-	elif is_charging:
-		launch_spear()
-	elif Input.is_action_pressed("left_c"):
-		pull_back(delta)
-	elif is_pulling_back:
-		release_pull_back()
+	if not is_owned_by_ai:
+		if Input.is_action_pressed("right_c"):
+			charge_projectile(delta)
+		elif is_charging:
+			launch_spear()
+		elif Input.is_action_pressed("left_c"):
+			pull_back(delta)
+		elif is_pulling_back:
+			release_pull_back()
 
 func launch_spear():
 	var projectile_scene = load(projectile_path) as PackedScene
@@ -39,7 +39,7 @@ func launch_spear():
 	var mous_pos: Vector2 = _owner.get_global_mouse_position()
 	var damage = attributes.get_("projectile_damage") * charging_strength
 	var aim_direction: Vector2 = (mous_pos - proj.global_position).normalized()
-	proj.load_(_owner, aim_direction, 600.0 * charging_strength, 0.0, damage, round(charging_strength * 2))
+	proj.load_(_owner, aim_direction, 600.0 * charging_strength, randf_range(-0.2, 0.2), damage, round(charging_strength * 2))
 
 	is_charging = false
 	
@@ -65,6 +65,11 @@ func release_pull_back():
 		anim.track_set_key_value(track_idx, 0, key_pos)
 				
 	attack()
+
+func cancel_pull():
+	is_pulling_back = false
+	pull_back_strength = 0.2
+	anim_player.play(&"RESET")
 
 func pull_back(delta: float):
 	if !is_pulling_back:

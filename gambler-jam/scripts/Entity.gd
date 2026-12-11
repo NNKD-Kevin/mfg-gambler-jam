@@ -131,7 +131,7 @@ func _on_hurt(damage: float, kb_dir: Vector2, force: float, stun_duration: float
 
 func apply_knockback(direction: Vector2, force: float) -> void:
 	# Overwrite instead of += so simultaneous hits don't launch the entity at combined speed
-	knockback_velocity = direction.normalized() * force
+	knockback_velocity = direction.normalized() * max((force - (attributes.get_("kb_resistance") * 64)), 0.0)
 
 func apply_stun(duration: float) -> void:
 	stun_timer = maxf(stun_timer, duration)

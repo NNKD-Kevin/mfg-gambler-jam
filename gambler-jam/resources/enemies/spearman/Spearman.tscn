@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://e2in88i6ikx"]
+
+[ext_resource type="Script" uid="uid://bmebshprtmqeq" path="res://resources/enemies/spearman/Spearman.gd" id="1_hs2s5"]
+[ext_resource type="Texture2D" uid="uid://c8lx7nqcsx7dn" path="res://resources/enemies/spearman/art/knight_f_run_anim_f0.png" id="2_2ij2a"]
+[ext_resource type="Resource" uid="uid://b6j0h471i4k11" path="res://resources/weapons/spear/Spear.tres" id="2_qku7v"]
+[ext_resource type="Texture2D" uid="uid://bf5j3wx62borg" path="res://resources/enemies/spearman/art/knight_f_run_anim_f1.png" id="3_xlf0k"]
+[ext_resource type="Texture2D" uid="uid://ctm3tasv1dbbl" path="res://resources/enemies/spearman/art/knight_f_run_anim_f2.png" id="4_2ugo5"]
+[ext_resource type="Texture2D" uid="uid://7cbu11cq6o0b" path="res://resources/enemies/spearman/art/knight_f_run_anim_f3.png" id="5_nxv4y"]
+[ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="6_adhhr"]
+[ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="7_ya1pb"]
+[ext_resource type="Script" uid="uid://cwyjunakrst6t" path="res://resources/enemies/spearman/states/Chasing.gd" id="9_hs2s5"]
+[ext_resource type="Script" uid="uid://blsa6ru4fce5w" path="res://resources/enemies/spearman/states/Strafing.gd" id="10_2ij2a"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jawf5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2ij2a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_xlf0k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_2ugo5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_nxv4y")
+}],
+"loop": 1,
+"name": &"running",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b2wxr"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a4xqp"]
+size = Vector2(15, 21)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7tr05"]
+radius = 16.0
+
+[node name="Spearman" type="CharacterBody2D" unique_id=396113588 node_paths=PackedStringArray("hurtbox", "animated_sprite", "state_machine", "weapon_holder") groups=["ENEMY"]]
+script = ExtResource("1_hs2s5")
+attack_range = 50.0
+hurtbox = NodePath("Hurtbox")
+animated_sprite = NodePath("AnimatedSprite2D")
+state_machine = NodePath("State Machine")
+s_weapon = ExtResource("2_qku7v")
+weapon_holder = NodePath("WeaponHolder")
+ally_groups = Array[String](["ENEMY"])
+
+[node name="WeaponHolder" type="Node2D" parent="." unique_id=2032098831]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=135353845]
+position = Vector2(0, -7)
+sprite_frames = SubResource("SpriteFrames_jawf5")
+animation = &"running"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=502820246]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_b2wxr")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=992761243]
+collision_layer = 2
+script = ExtResource("6_adhhr")
+metadata/_custom_type_script = "uid://do8rixo0bq7ro"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1352756207]
+position = Vector2(0.5, -2.5)
+shape = SubResource("RectangleShape2D_a4xqp")
+
+[node name="PersonalSpace" type="Area2D" parent="." unique_id=578768272]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PersonalSpace" unique_id=153006778]
+shape = SubResource("CircleShape2D_7tr05")
+
+[node name="State Machine" type="Node" parent="." unique_id=1318929012 node_paths=PackedStringArray("starting_state")]
+script = ExtResource("7_ya1pb")
+starting_state = NodePath("Chasing")
+
+[node name="Chasing" type="Node" parent="State Machine" unique_id=1939636760 node_paths=PackedStringArray("animated_sprite", "personal_space")]
+script = ExtResource("9_hs2s5")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+personal_space = NodePath("../../PersonalSpace")
+
+[node name="Strafing" type="Node" parent="State Machine" unique_id=1756009561 node_paths=PackedStringArray("animated_sprite", "personal_space")]
+script = ExtResource("10_2ij2a")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+personal_space = NodePath("../../PersonalSpace")
