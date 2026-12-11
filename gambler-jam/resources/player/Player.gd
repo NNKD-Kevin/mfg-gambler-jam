@@ -32,7 +32,7 @@ func load_stats() -> void:
 
 func _on_physics_process(_delta: float) -> void:
 	super(_delta)
-	camera_2d.zoom=Vector2(1.5,1.5) if Data.DEBUFFS['self_centered']['state'] else Vector2(1.0,1.0)
+	camera_2d.zoom=Vector2(1.5,1.5) if Data.DEBUFFS['short_sight']['state'] else Vector2(1.0,1.0)
 	dash_timer.wait_time=1.0 if not Data.DEBUFFS['crippled']['state'] else 0.5
 	handle_pick_and_drop()
 	

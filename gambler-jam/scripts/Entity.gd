@@ -19,12 +19,18 @@ var can_flip_sprite: bool = true
 var speed: float
 var knockback_velocity: Vector2 = Vector2.ZERO
 var hit_tween: Tween
-
+var is_player=not is_in_group("ENEMY")
 const KNOCKBACK_FRICTION: float = 1200.0
 
 func _ready() -> void:
 	_on_ready()
-
+	is_player=not is_in_group("ENEMY")
+	if is_player:
+		Global.add_health.connect(_add_health)
+func _add_health(value:int):
+	health+=value
+func plus_health(value:int):
+	health+=value
 func _on_ready() -> void:
 	# Run after state machine nodes so knockback layers cleanly on top of movement
 	process_physics_priority = 10
@@ -62,7 +68,7 @@ func equip_weapon(resource: Item_resource) -> void:
 
 func _process(delta: float) -> void:
 	_on_process(delta)
-	if not is_in_group("ENEMY"):
+	if is_player:
 		Global.player_health=health
 func _physics_process(delta: float) -> void:
 	_on_physics_process(delta)

@@ -5,6 +5,23 @@ extends Node2D
 @onready var train_2: Button = $CanvasLayer/Training/Train2
 @onready var train_3: Button = $CanvasLayer/Training/Train3
 @onready var train_buttons=[train_1,train_2,train_3]
+@onready var potion_1: Button = $CanvasLayer/Potions/Potion1
+@onready var potion_2: Button = $CanvasLayer/Potions/Potion2
+@onready var potion_3: Button = $CanvasLayer/Potions/Potion3
+@onready var potion_buttons=[potion_1,potion_2,potion_3]
+@onready var label_1: Label = $CanvasLayer/Potions/Potion1/Label1
+@onready var label_2: Label = $CanvasLayer/Potions/Potion2/Label2
+@onready var label_3: Label = $CanvasLayer/Potions/Potion3/Label3
+@onready var potion_labels=[label_1,label_2,label_3]
+@onready var value_1: Label = $CanvasLayer/Potions/Potion1/Value1
+@onready var description_1: Label = $CanvasLayer/Potions/Potion1/Description1
+@onready var value_2: Label = $CanvasLayer/Potions/Potion2/Value2
+@onready var description_2: Label = $CanvasLayer/Potions/Potion2/Description2
+@onready var description_3: Label = $CanvasLayer/Potions/Potion3/Description3
+@onready var value_3: Label = $CanvasLayer/Potions/Potion3/Value3
+@onready var potion_descriptions=[description_1,description_2,description_3]
+@onready var potion_values=[value_1,value_2,value_3]
+@onready var water: Button = $CanvasLayer/Potions/Water
 @onready var health_bar: ProgressBar = $CanvasLayer/Stats/HealthBar
 var weapon=preload("res://scenes/items/Ground_item.tscn")
 var sword_res=preload("res://resources/weapons/iron_sword/Iron_sword.tres")
@@ -25,12 +42,14 @@ var spawning=true
 var enemy_list=Global.enemy_list[Global.wave]
 var num=0
 var phases=['fighting','potions','training']
-var phase="fight"
+var phase="fighting"
+var training_choices=[]
+var potion_choices=[]
 func _ready() -> void:
 	Global.losing.connect(func():lose_scene())
 	potions.visible=false
 	training.visible=false
-	for i in range(4):
+	for i in range(5):
 		spawn_weapon()
 
 func _process(delta: float) -> void:
@@ -74,7 +93,7 @@ func _on_spawning_smoothener_timeout() -> void:
 			spawning=false
 			num=0
 		queue_redraw()
-	if Global.enemy_count<=0 and not spawning:
+	if Global.enemy_count<=0 and not spawning and phase=='fighting':
 		Global.enemy_count=0
 		phase='training'
 
@@ -82,22 +101,53 @@ func _on_spawning_smoothener_timeout() -> void:
 		
 		
 func choose_training(number):
+	phase='potions'
+	load_potions()
+	print(potion_choices)
+	
+func _on_train_1_pressed() -> void:
+	choose_training(0)
+func _on_train_2_pressed() -> void:
+	choose_training(1)
+func _on_train_3_pressed() -> void:
+	choose_training(2)
+func load_potions():
+	while len(potion_choices)<3:
+		var a=Data.DEBUFFS.keys()[randi()%len(Data.DEBUFFS)]
+		if Data.DEBUFFS[a] not in potion_choices and Data.DEBUFFS[a]["state"]!=true:
+			potion_choices.append(Data.DEBUFFS[a])
+	for i in range(3):
+		potion_labels[i].text=potion_choices[i]['name']
+		potion_values[i].text="+"+str(potion_choices[i]['value']) +'HP'
+		potion_descriptions[i].text=potion_choices[i]['description']
+func choose_potion(index):
+	potion_choices[index]["state"]=true
+	Global.add_health.emit(potion_choices[index]["value"])
 	phase='fighting'
 	spawning=true
 	if Global.wave<5: Global.wave+=1
 	enemy_list=Global.enemy_list[Global.wave]
 
-func _on_train_1_pressed() -> void:
-	choose_training(0)
-
-func _on_train_2_pressed() -> void:
-	choose_training(1)
-
-func _on_train_3_pressed() -> void:
-	choose_training(2)
-
-
 func lose_scene():
 	var i=defeat_scene.instantiate()
 	add_child(i)
 	Global.lose=true
+
+
+func _on_potion_1_pressed() -> void:
+	choose_potion(0)
+
+
+func _on_potion_2_pressed() -> void:
+	choose_potion(1)
+
+
+func _on_potion_3_pressed() -> void:
+	choose_potion(2)
+
+
+func _on_water_pressed() -> void:
+	phase='fighting'
+	spawning=true
+	if Global.wave<5: Global.wave+=1
+	enemy_list=Global.enemy_list[Global.wave]
