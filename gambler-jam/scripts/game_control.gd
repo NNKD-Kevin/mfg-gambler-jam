@@ -5,6 +5,7 @@ extends Node2D
 @onready var train_2: Button = $CanvasLayer/Training/Train2
 @onready var train_3: Button = $CanvasLayer/Training/Train3
 @onready var train_buttons=[train_1,train_2,train_3]
+@onready var health_bar: ProgressBar = $CanvasLayer/Stats/HealthBar
 var weapon=preload("res://scenes/items/Ground_item.tscn")
 var sword_res=preload("res://resources/weapons/iron_sword/Iron_sword.tres")
 var spear_res=preload("res://resources/weapons/spear/Spear.tres")
@@ -32,6 +33,7 @@ func _ready() -> void:
 		spawn_weapon()
 
 func _process(delta: float) -> void:
+	health_bar.value=Global.player_health
 	match phase:
 		"fighting":
 			potions.visible=false

@@ -4,6 +4,7 @@ var wave=1
 var lose=false
 signal losing
 var enemy_count=0
+var player_health=100
 var enemy_list={
 	1:['normal','normal','normal','normal'],
 	2:['normal','normal','normal','normal','normal'],

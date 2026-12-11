@@ -62,7 +62,8 @@ func equip_weapon(resource: Item_resource) -> void:
 
 func _process(delta: float) -> void:
 	_on_process(delta)
-	
+	if not is_in_group("ENEMY"):
+		Global.player_health=health
 func _physics_process(delta: float) -> void:
 	_on_physics_process(delta)
 
