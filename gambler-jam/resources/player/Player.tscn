@@ -115,10 +115,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
-size = Vector2(8, 10)
+size = Vector2(9, 9)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0b3xi"]
-size = Vector2(9, 14)
+size = Vector2(11, 16)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iu2d7"]
 radius = 36.0
@@ -134,16 +134,19 @@ weapon_holder = NodePath("WeaponHolder")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=796521613]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1749493623]
-position = Vector2(0, -1.785)
-scale = Vector2(0.6, 0.6)
+modulate = Color(1, 1, 1, 0.19607843)
+position = Vector2(0.125, -3.75)
+scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_el7bj")
 
 [node name="WeaponHolder" type="Node2D" parent="." unique_id=1506018873]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=442969330]
-position = Vector2(0, -7)
+position = Vector2(0, -6.5)
 sprite_frames = SubResource("SpriteFrames_xrivr")
-animation = &"rolling"
+animation = &"idle"
+frame = 3
+frame_progress = 0.7807295
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2009945130]
 shape = SubResource("RectangleShape2D_13qdw")
@@ -154,7 +157,7 @@ script = ExtResource("11_el3np")
 metadata/_custom_type_script = "uid://do8rixo0bq7ro"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2066621602]
-position = Vector2(0.5, -1)
+position = Vector2(0.5, -3.5)
 shape = SubResource("RectangleShape2D_0b3xi")
 
 [node name="PickupRegion" type="Area2D" parent="." unique_id=486924388]

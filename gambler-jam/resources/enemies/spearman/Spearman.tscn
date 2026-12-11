@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bmebshprtmqeq" path="res://resources/enemies/spearman/Spearman.gd" id="1_hs2s5"]
 [ext_resource type="Texture2D" uid="uid://c8lx7nqcsx7dn" path="res://resources/enemies/spearman/art/knight_f_run_anim_f0.png" id="2_2ij2a"]
 [ext_resource type="Resource" uid="uid://b6j0h471i4k11" path="res://resources/weapons/spear/Spear.tres" id="2_qku7v"]
+[ext_resource type="Texture2D" uid="uid://dr6t0ilprnnl7" path="res://resources/player/art/shadow.png" id="3_2ij2a"]
 [ext_resource type="Texture2D" uid="uid://bf5j3wx62borg" path="res://resources/enemies/spearman/art/knight_f_run_anim_f1.png" id="3_xlf0k"]
 [ext_resource type="Texture2D" uid="uid://ctm3tasv1dbbl" path="res://resources/enemies/spearman/art/knight_f_run_anim_f2.png" id="4_2ugo5"]
 [ext_resource type="Texture2D" uid="uid://7cbu11cq6o0b" path="res://resources/enemies/spearman/art/knight_f_run_anim_f3.png" id="5_nxv4y"]
@@ -50,12 +51,19 @@ s_weapon = ExtResource("2_qku7v")
 weapon_holder = NodePath("WeaponHolder")
 ally_groups = Array[String](["ENEMY"])
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1967549234]
+modulate = Color(1, 1, 1, 0.19607843)
+position = Vector2(-0.25, -2.25)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_2ij2a")
+
 [node name="WeaponHolder" type="Node2D" parent="." unique_id=2032098831]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=135353845]
 position = Vector2(0, -7)
 sprite_frames = SubResource("SpriteFrames_jawf5")
 animation = &"running"
+frame_progress = 0.2720728
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=502820246]
 position = Vector2(0, 2)

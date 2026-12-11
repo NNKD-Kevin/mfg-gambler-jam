@@ -7,13 +7,26 @@
 [ext_resource type="Texture2D" uid="uid://d3wij23gqhel5" path="res://resources/enemies/brute/art/ogre_idle_anim_f1.png" id="4_r640q"]
 [ext_resource type="Texture2D" uid="uid://pk0epbaoaux6" path="res://resources/enemies/brute/art/ogre_idle_anim_f2.png" id="5_bhsxj"]
 [ext_resource type="Texture2D" uid="uid://bst0qi47kykv" path="res://resources/enemies/brute/art/ogre_idle_anim_f3.png" id="6_px5lf"]
-[ext_resource type="Texture2D" uid="uid://dctg3uwdj2qpf" path="res://resources/enemies/brute/art/ogre_run_anim_f0.png" id="7_o23j0"]
-[ext_resource type="Texture2D" uid="uid://jbgsy7gng83w" path="res://resources/enemies/brute/art/ogre_run_anim_f1.png" id="8_yiwi5"]
-[ext_resource type="Texture2D" uid="uid://brjth0wc1fpcw" path="res://resources/enemies/brute/art/ogre_run_anim_f2.png" id="9_l2scn"]
-[ext_resource type="Texture2D" uid="uid://c0u1vguysf417" path="res://resources/enemies/brute/art/ogre_run_anim_f3.png" id="10_ks765"]
+[ext_resource type="Texture2D" uid="uid://bm5nfrmbqpbfv" path="res://resources/enemies/brute/art/brute_running.png" id="8_feik1"]
 [ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="11_05cmv"]
 [ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="12_h2lsi"]
 [ext_resource type="Script" uid="uid://56tqykcd0dp3" path="res://resources/enemies/brute/states/Chasing.gd" id="13_3c5ds"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xe4nt"]
+atlas = ExtResource("8_feik1")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hakyl"]
+atlas = ExtResource("8_feik1")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tmyhh"]
+atlas = ExtResource("8_feik1")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2dvv6"]
+atlas = ExtResource("8_feik1")
+region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
 animations = [{
@@ -36,16 +49,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("7_o23j0")
+"texture": SubResource("AtlasTexture_xe4nt")
 }, {
 "duration": 1.0,
-"texture": ExtResource("8_yiwi5")
+"texture": SubResource("AtlasTexture_hakyl")
 }, {
 "duration": 1.0,
-"texture": ExtResource("9_l2scn")
+"texture": SubResource("AtlasTexture_tmyhh")
 }, {
 "duration": 1.0,
-"texture": ExtResource("10_ks765")
+"texture": SubResource("AtlasTexture_2dvv6")
 }],
 "loop": 1,
 "name": &"running",
@@ -56,7 +69,7 @@ animations = [{
 size = Vector2(12, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b1lj4"]
-size = Vector2(22, 28)
+size = Vector2(15, 22)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_13qdw"]
 radius = 20.0
@@ -72,16 +85,18 @@ weapon_holder = NodePath("WeaponHolder")
 ally_groups = Array[String](["ENEMY"])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2058171342]
-position = Vector2(0, -1.785)
+modulate = Color(1, 1, 1, 0.19607843)
+position = Vector2(0, -5)
 texture = ExtResource("3_tmyhh")
 
 [node name="WeaponHolder" type="Node2D" parent="." unique_id=1575480590]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=464126187]
-position = Vector2(0, -10)
+position = Vector2(0, -5)
 sprite_frames = SubResource("SpriteFrames_xrivr")
 animation = &"running"
-frame_progress = 0.4227681
+frame = 3
+frame_progress = 0.74948364
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2016595529]
 shape = SubResource("RectangleShape2D_13qdw")
@@ -91,7 +106,7 @@ collision_layer = 2
 script = ExtResource("11_05cmv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1305824544]
-position = Vector2(0, -5)
+position = Vector2(0.5, -5)
 shape = SubResource("RectangleShape2D_b1lj4")
 
 [node name="personal_space" type="Area2D" parent="." unique_id=2013806158]
