@@ -9,6 +9,7 @@ extends Control
 @onready var option: ColorRect = $Settings
 @onready var v_box_container: VBoxContainer = $VBoxContainer
 @onready var control: ColorRect = $Control
+@onready var bgm: AudioStreamPlayer2D = $BGM
 
 
 func _ready() -> void:
@@ -18,10 +19,11 @@ func _ready() -> void:
 	title.visible = true
 	v_box_container.visible = true
 	control.visible = false
-	
+	bgm.play()
 
 
 func _on_play_pressed() -> void:
+	#bgm.stop()
 	get_tree().change_scene_to_file("res://scenes/tests/arena_2.tscn")
 
 

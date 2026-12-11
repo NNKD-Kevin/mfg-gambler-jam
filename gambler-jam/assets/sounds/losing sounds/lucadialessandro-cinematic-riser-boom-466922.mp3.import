@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dv0ovpka4m2ih"
+path="res://.godot/imported/lucadialessandro-cinematic-riser-boom-466922.mp3-91cbc28cf0757423396b159a1856b355.mp3str"
+
+[deps]
+
+source_file="res://assets/sounds/losing sounds/lucadialessandro-cinematic-riser-boom-466922.mp3"
+dest_files=["res://.godot/imported/lucadialessandro-cinematic-riser-boom-466922.mp3-91cbc28cf0757423396b159a1856b355.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4
