@@ -45,7 +45,7 @@ var phases=['fighting','potions','training']
 var phase="fighting"
 var training_choices=[]
 var potion_choices=[]
-var durability=5
+var durability=20
 func _ready() -> void:
 	Global.losing.connect(func():lose_scene())
 	potions.visible=false

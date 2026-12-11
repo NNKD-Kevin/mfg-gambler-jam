@@ -18,7 +18,7 @@ var current_speed: float = 0.0
 var veering: float = 0.0
 var damage: float = 10.0
 
-var durability=5
+var durability=20
 func load_(o: Entity, d: Vector2, s: float, v: float, dmg: float, p: int):
 	_owner = o
 	current_direction = d.normalized()

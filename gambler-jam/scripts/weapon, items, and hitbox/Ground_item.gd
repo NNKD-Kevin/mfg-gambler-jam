@@ -11,7 +11,7 @@ var velocity: Vector2 = Vector2.ZERO
 
 const FRICTION: float = 400.0
 
-var durability=5
+var durability=20
 static func create(p_resource: Item_resource,p_durability: int) -> Ground_item:
 	var item: Ground_item = SCENE.instantiate()
 	item.load_resource(p_resource)
