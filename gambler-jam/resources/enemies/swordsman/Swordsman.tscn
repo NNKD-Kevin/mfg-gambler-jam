@@ -75,6 +75,7 @@ weapon_holder = NodePath("WeaponHolder")
 ally_groups = Array[String](["ENEMY"])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=973799953]
+modulate = Color(1, 1, 1, 0.19607843)
 position = Vector2(-1, -3)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_ro6h5")

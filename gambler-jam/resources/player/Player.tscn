@@ -134,8 +134,9 @@ weapon_holder = NodePath("WeaponHolder")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=796521613]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1749493623]
-position = Vector2(0, -1.785)
-scale = Vector2(0.6, 0.6)
+modulate = Color(1, 1, 1, 0.19607843)
+position = Vector2(0, -3.5)
+scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_el7bj")
 
 [node name="WeaponHolder" type="Node2D" parent="." unique_id=1506018873]
@@ -143,7 +144,9 @@ texture = ExtResource("3_el7bj")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=442969330]
 position = Vector2(0, -7)
 sprite_frames = SubResource("SpriteFrames_xrivr")
-animation = &"rolling"
+animation = &"idle"
+frame = 3
+frame_progress = 0.7807295
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2009945130]
 shape = SubResource("RectangleShape2D_13qdw")
