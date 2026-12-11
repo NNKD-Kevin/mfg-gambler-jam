@@ -31,7 +31,8 @@ func _process(delta: float) -> void:
 			release_pull_back()
 
 func launch_spear():
-	if not is_owned_by_ai: 
+	if not is_owned_by_ai:
+		Global.player_weapon_durability-=1
 		durability-=1
 		print(durability)
 	if durability==0 and not is_owned_by_ai:

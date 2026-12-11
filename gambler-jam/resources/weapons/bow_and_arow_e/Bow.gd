@@ -40,7 +40,9 @@ func shoot():
 	is_charging = false
 	charging_strength = 0.0
 	anim_player.play(&"RESET")
-	if not is_owned_by_ai: durability-=1
+	if not is_owned_by_ai: 
+		durability-=1
+		Global.player_weapon_durability-=1
 	if durability==0 and not is_owned_by_ai:
 		_owner.equip_weapon(null)
 		queue_free()

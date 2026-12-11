@@ -4,6 +4,7 @@ var wave=1
 var lose=false
 var enemy_count=0
 var player_health=100
+var player_weapon_durability=0
 
 signal losing
 signal add_health(value)
