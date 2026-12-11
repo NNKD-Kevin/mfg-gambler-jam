@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://rl3onwtrbuqa" path="res://resources/enemies/archer/Archer.gd" id="1_6ki07"]
 [ext_resource type="Texture2D" uid="uid://5bp6w01hydnb" path="res://resources/enemies/archer/art/elf_m_run_anim_f0.png" id="2_2re0t"]
 [ext_resource type="Resource" uid="uid://d3p0jry3kpwcq" path="res://resources/weapons/bow_and_arow_e/Bow.tres" id="2_ter0r"]
+[ext_resource type="Texture2D" uid="uid://dr6t0ilprnnl7" path="res://resources/player/art/shadow.png" id="3_1fbuj"]
 [ext_resource type="Texture2D" uid="uid://dv63v7pm4wgkw" path="res://resources/enemies/archer/art/elf_m_run_anim_f1.png" id="3_3e1wq"]
 [ext_resource type="Texture2D" uid="uid://div83vdureqrf" path="res://resources/enemies/archer/art/elf_m_run_anim_f2.png" id="4_iwaac"]
 [ext_resource type="Texture2D" uid="uid://dn3aa3mbwlqoi" path="res://resources/enemies/archer/art/elf_m_run_anim_f3.png" id="5_n3ixp"]
@@ -51,6 +52,11 @@ s_weapon = ExtResource("2_ter0r")
 weapon_holder = NodePath("WeaponHolder")
 ally_groups = Array[String](["ENEMY"])
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1591247079]
+position = Vector2(0, 0.515)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3_1fbuj")
+
 [node name="WeaponHolder" type="Node2D" parent="." unique_id=352659494]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1300803040]
@@ -59,6 +65,7 @@ sprite_frames = SubResource("SpriteFrames_xrivr")
 animation = &"running"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1614415680]
+visible = false
 position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_13qdw")
 
@@ -72,6 +79,7 @@ position = Vector2(0.5, -2.5)
 shape = SubResource("RectangleShape2D_b1lj4")
 
 [node name="PersonalSpace" type="Area2D" parent="." unique_id=1989879125]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PersonalSpace" unique_id=1369251972]
 shape = SubResource("CircleShape2D_njqwk")

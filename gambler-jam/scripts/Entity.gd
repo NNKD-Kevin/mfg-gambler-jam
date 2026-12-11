@@ -17,7 +17,6 @@ var current_weapon_resource: Item_resource
 var weapon: Weapon
 var can_flip_sprite: bool = true
 var speed: float
-
 var knockback_velocity: Vector2 = Vector2.ZERO
 var hit_tween: Tween
 
@@ -85,9 +84,14 @@ func _on_physics_process(_delta: float) -> void:
 		if state_machine.disabled:
 			state_machine.disabled = false
 		if health <= 0.0:
-			Global.enemy_count-=1
-			queue_free()
-			return
+			if is_in_group("ENEMY"):
+				Global.enemy_count-=1
+				queue_free()
+				return
+			else:
+				if not Global.lose:
+					Global.losing.emit()
+			
 		
 		# Apply any remaining knockback on top of state machine velocity without accumulating it
 		if knockback_velocity != Vector2.ZERO:

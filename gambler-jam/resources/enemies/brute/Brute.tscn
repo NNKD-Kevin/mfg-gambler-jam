@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://v0byk2hp6x0o" path="res://resources/enemies/brute/Brute.gd" id="1_hakyl"]
 [ext_resource type="Resource" uid="uid://bhx1vjospftwx" path="res://resources/weapons/mayan/Mayan.tres" id="2_tmyhh"]
 [ext_resource type="Texture2D" uid="uid://devwcgsve8h5f" path="res://resources/enemies/brute/art/ogre_idle_anim_f0.png" id="3_2dvv6"]
+[ext_resource type="Texture2D" uid="uid://dr6t0ilprnnl7" path="res://resources/player/art/shadow.png" id="3_tmyhh"]
 [ext_resource type="Texture2D" uid="uid://d3wij23gqhel5" path="res://resources/enemies/brute/art/ogre_idle_anim_f1.png" id="4_r640q"]
 [ext_resource type="Texture2D" uid="uid://pk0epbaoaux6" path="res://resources/enemies/brute/art/ogre_idle_anim_f2.png" id="5_bhsxj"]
 [ext_resource type="Texture2D" uid="uid://bst0qi47kykv" path="res://resources/enemies/brute/art/ogre_idle_anim_f3.png" id="6_px5lf"]
@@ -69,6 +70,10 @@ state_machine = NodePath("State Machine")
 s_weapon = ExtResource("2_tmyhh")
 weapon_holder = NodePath("WeaponHolder")
 ally_groups = Array[String](["ENEMY"])
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2058171342]
+position = Vector2(0, -1.785)
+texture = ExtResource("3_tmyhh")
 
 [node name="WeaponHolder" type="Node2D" parent="." unique_id=1575480590]
 

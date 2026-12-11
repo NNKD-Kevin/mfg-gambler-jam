@@ -1,21 +1,39 @@
 extends Entity
 class_name Player
+@onready var camera_2d: Camera2D = $Camera2D
 
 @onready var pickup_region: Area2D = $PickupRegion
+@onready var dash_timer: Timer = $"Dash Timer"
 
 var current_pickup: Ground_item = null
+var own_speed=100.0
+var own_max_health=100.0
+var own_damage=5.0
+var own_throw_damage=0.0
+var own_shoot_damage=5.0
+var own_critical_chance=100.0
+var own_critical_damage_percent=0.5
+
+
+
+func set_stats() -> void:
+	pass
 
 func load_stats() -> void:
 	super()
-	attributes.set_("speed", 100.0)
-	attributes.set_("max_health", 100.0)
-	attributes.set_("damage", 5.0)
-	attributes.set_("critical_chance", 10.0)
-	attributes.set_("critical_damage_%", 0.5)
+	set_stats()
+	attributes.set_("speed", own_speed)
+	attributes.set_("max_health", own_max_health)
+	attributes.set_("damage", own_damage)
+	attributes.set_("throw_damage",own_throw_damage)
+	attributes.set_("shoot_damage",own_shoot_damage)
+	attributes.set_("critical_chance", own_critical_chance)
+	attributes.set_("critical_damage_%", own_critical_damage_percent)
 
 func _on_physics_process(_delta: float) -> void:
 	super(_delta)
-	
+	camera_2d.zoom=Vector2(1.5,1.5) if Data.DEBUFFS['self_centered'] else Vector2(1.0,1.0)
+	dash_timer.wait_time=1.0 if not Data.DEBUFFS['crippled'] else 0.5
 	handle_pick_and_drop()
 	
 	if can_flip_sprite:

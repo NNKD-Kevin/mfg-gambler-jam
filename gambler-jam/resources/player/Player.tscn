@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0nax7d0dwmgl" path="res://resources/player/Player.gd" id="1_wtcdt"]
 [ext_resource type="Resource" uid="uid://bg24newo1j860" path="res://resources/weapons/iron_sword/Iron_sword.tres" id="2_iu2d7"]
+[ext_resource type="Texture2D" uid="uid://dr6t0ilprnnl7" path="res://resources/player/art/shadow.png" id="3_el7bj"]
 [ext_resource type="Texture2D" uid="uid://c21o568rysexa" path="res://resources/player/art/player_idle.png" id="3_wtcdt"]
 [ext_resource type="Texture2D" uid="uid://bnww1mf7esupp" path="res://resources/player/art/player_rolling.png" id="4_el7bj"]
 [ext_resource type="Texture2D" uid="uid://bbhibnos8kao6" path="res://resources/player/art/player_running.png" id="5_hfb7j"]
@@ -130,6 +131,13 @@ state_machine = NodePath("State Machine")
 s_weapon = ExtResource("2_iu2d7")
 weapon_holder = NodePath("WeaponHolder")
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=796521613]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1749493623]
+position = Vector2(0, -1.785)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3_el7bj")
+
 [node name="WeaponHolder" type="Node2D" parent="." unique_id=1506018873]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=442969330]
@@ -155,7 +163,6 @@ shape = SubResource("RectangleShape2D_0b3xi")
 shape = SubResource("CircleShape2D_iu2d7")
 
 [node name="Dash Timer" type="Timer" parent="." unique_id=1585397908]
-wait_time = 0.5
 one_shot = true
 
 [node name="State Machine" type="Node" parent="." unique_id=1470583767 node_paths=PackedStringArray("starting_state")]
@@ -176,5 +183,3 @@ dash_timer = NodePath("../../Dash Timer")
 script = ExtResource("13_ac267")
 animated_sprite = NodePath("../../AnimatedSprite2D")
 cooldown_timer = NodePath("../../Dash Timer")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=796521613]

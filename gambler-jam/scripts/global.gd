@@ -1,6 +1,8 @@
 extends Node
 var level = 1
-var wave=0
+var wave=1
+var lose=false
+signal losing
 var enemy_count=0
 var enemy_list={
 	1:['normal','normal','normal','normal'],

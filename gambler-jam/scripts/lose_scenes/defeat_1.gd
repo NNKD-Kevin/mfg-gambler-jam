@@ -1,4 +1,4 @@
-extends Node2D
+extends CanvasLayer
 
 #labels 
 @onready var color_rect: ColorRect = $ColorRect

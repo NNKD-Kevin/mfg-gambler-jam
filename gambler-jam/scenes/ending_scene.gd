@@ -11,6 +11,7 @@ extends Node2D
 @onready var angels_a: AnimationPlayer = $Angels/Angels_a
 @onready var heaven_a: AnimationPlayer = $Heaven/Heaven_a
 @onready var reflection_a: AnimationPlayer = $Reflection/reflection_a
+@onready var show: AnimationPlayer = $Chain/show
 
 #Labels
 @onready var dialogue: Label = $Dialogue
@@ -20,6 +21,7 @@ extends Node2D
 @onready var heaven: Label = $Heaven
 @onready var reflection: Label = $Reflection
 @onready var panel: Panel = $Panel
+@onready var chain: Label = $Chain
 
 #timers
 @onready var timer_1: Timer = $Timers/Timer1
@@ -40,6 +42,11 @@ extends Node2D
 @onready var heaven_t: Timer = $Timers/heaven_t
 @onready var angels_t: Timer = $Timers/angels_t
 @onready var reflection_t: Timer = $Timers/reflection_t
+@onready var timer_16: Timer = $Timers/Timer16
+@onready var timer_17: Timer = $Timers/Timer17
+
+#sounds
+@onready var phonk: AudioStreamPlayer2D = $Phonk
 
 
 var TEXT_SPEED = 0.05
@@ -49,6 +56,7 @@ func speak():
 		dialogue.text += MSG[i]
 		await get_tree().create_timer(TEXT_SPEED).timeout
 func _ready() -> void:
+	phonk.play()
 	panel.visible = false
 	reflection.visible = false
 	angels.visible = false
@@ -58,6 +66,7 @@ func _ready() -> void:
 	curtain.visible = true
 	heaven.visible = false
 	angels.visible = true
+	chain.visible = false
 	angels_a.play("flash")
 	angels_t.start()
 	
@@ -222,5 +231,25 @@ func _on_timer_15_timeout() -> void:
 	reflection_t.start()
 
 func _on_reflection_t_timeout() -> void:
-	panel.visible = true
+	chain.visible = true
+	$Chain.text = "From a life bound by chains to 
+a destiny written among the stars"
+	show.play("show")
+	timer_16.start()
+	
+
+func _on_timer_16_timeout() -> void:
+	$Chain.text = "You have finally claimed the 
+	freedom you deserve."
+	show.play("show")
+	timer_17.start()
+	
+func _on_timer_17_timeout() -> void:
+	chain.visible = false
 	reflection.visible = false
+	panel.visible = true
+	
+
+
+func _on_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")

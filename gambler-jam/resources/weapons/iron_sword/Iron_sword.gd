@@ -29,7 +29,7 @@ func charge_projectile(delta: float):
 			is_charging = true
 			anim_player.play("pull_back")
 		
-	pull_back_strength = min(pull_back_strength + delta * 2, 1.0)
+	pull_back_strength = min(pull_back_strength + delta * (2+owner_attributes.get_("throw_damage")), 1.0)
 
 func launch_sword():
 	var projectile_scene = load(projectile_path) as PackedScene

@@ -17,8 +17,8 @@ func on_enter() -> void:
 	
 func on_physics_process(_delta: float) -> void:
 	animated_sprite.play("running")
-
-	animated_sprite.flip_h = player.global_position.x < enemy.global_position.x
+	if player:
+		animated_sprite.flip_h = player.global_position.x < enemy.global_position.x
 	
 	timer -= _delta
 	
