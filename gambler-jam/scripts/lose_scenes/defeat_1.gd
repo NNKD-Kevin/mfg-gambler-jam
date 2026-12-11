@@ -72,6 +72,7 @@ func _on_defeat_t_timeout() -> void:
 
 func _on_glory_t_timeout() -> void:
 	button.visible = true
+	skip.visible = false
 
 
 func _on_skip_pressed() -> void:
