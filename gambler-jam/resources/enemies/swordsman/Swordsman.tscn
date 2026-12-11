@@ -7,16 +7,29 @@
 [ext_resource type="Texture2D" uid="uid://pk0epbaoaux6" path="res://resources/enemies/brute/art/ogre_idle_anim_f2.png" id="3_1srvq"]
 [ext_resource type="Texture2D" uid="uid://dr6t0ilprnnl7" path="res://resources/player/art/shadow.png" id="3_ro6h5"]
 [ext_resource type="Texture2D" uid="uid://bst0qi47kykv" path="res://resources/enemies/brute/art/ogre_idle_anim_f3.png" id="4_e8at2"]
-[ext_resource type="Texture2D" uid="uid://ci1nx7x0jv4pu" path="res://resources/enemies/swordsman/art/orc_warrior_run_anim_f0.png" id="5_0r5uv"]
-[ext_resource type="Texture2D" uid="uid://cryimtg1fw4mo" path="res://resources/enemies/swordsman/art/orc_warrior_run_anim_f1.png" id="6_0ncyj"]
-[ext_resource type="Texture2D" uid="uid://dt226ehikw20d" path="res://resources/enemies/swordsman/art/orc_warrior_run_anim_f2.png" id="7_ro6h5"]
-[ext_resource type="Texture2D" uid="uid://cg67y1uevvmuu" path="res://resources/enemies/swordsman/art/orc_warrior_run_anim_f3.png" id="8_hwfpy"]
+[ext_resource type="Texture2D" uid="uid://bpp20pnvv7jqx" path="res://resources/enemies/swordsman/art/swordsman_running.png" id="8_e8at2"]
 [ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="9_kd8hw"]
 [ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="10_q5rfr"]
 [ext_resource type="Script" uid="uid://08veud5ky1t5" path="res://resources/enemies/swordsman/states/Chasing.gd" id="12_0r5uv"]
 [ext_resource type="Script" uid="uid://cj1mjb661t1n5" path="res://resources/enemies/swordsman/states/Strafing.gd" id="13_0r5uv"]
 [ext_resource type="Script" uid="uid://yaajbc8uewxr" path="res://resources/enemies/swordsman/states/Lunging.gd" id="14_0ncyj"]
 [ext_resource type="Script" uid="uid://v7hbnqo8dmev" path="res://resources/enemies/swordsman/states/Retreating.gd" id="15_ro6h5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0r5uv"]
+atlas = ExtResource("8_e8at2")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ncyj"]
+atlas = ExtResource("8_e8at2")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ro6h5"]
+atlas = ExtResource("8_e8at2")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwfpy"]
+atlas = ExtResource("8_e8at2")
+region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vku5v"]
 animations = [{
@@ -39,16 +52,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("5_0r5uv")
+"texture": SubResource("AtlasTexture_0r5uv")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_0ncyj")
+"texture": SubResource("AtlasTexture_0ncyj")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_ro6h5")
+"texture": SubResource("AtlasTexture_ro6h5")
 }, {
 "duration": 1.0,
-"texture": ExtResource("8_hwfpy")
+"texture": SubResource("AtlasTexture_hwfpy")
 }],
 "loop": 1,
 "name": &"running",
@@ -59,7 +72,7 @@ animations = [{
 size = Vector2(9.5, 9)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jk6i2"]
-size = Vector2(16, 24)
+size = Vector2(11, 17)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_e81tt"]
 radius = 18.0
@@ -76,21 +89,20 @@ ally_groups = Array[String](["ENEMY"])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=973799953]
 modulate = Color(1, 1, 1, 0.19607843)
-position = Vector2(-1, -3)
+position = Vector2(0.125, -3.75)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_ro6h5")
 
 [node name="WeaponHolder" type="Node2D" parent="." unique_id=685192471]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2123833561]
-position = Vector2(-1, -9)
-scale = Vector2(1.2, 1.2)
+position = Vector2(0, -6.5)
 sprite_frames = SubResource("SpriteFrames_vku5v")
 animation = &"running"
-frame_progress = 0.00010736121
+frame = 3
+frame_progress = 0.025131954
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1554510220]
-position = Vector2(0.25, -2.5)
 shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=2064711649]
@@ -98,7 +110,7 @@ collision_layer = 2
 script = ExtResource("9_kd8hw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=84080137]
-position = Vector2(0, -7)
+position = Vector2(0.5, -4)
 shape = SubResource("RectangleShape2D_jk6i2")
 
 [node name="personal_space" type="Area2D" parent="." unique_id=1778403201]

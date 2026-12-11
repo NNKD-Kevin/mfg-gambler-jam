@@ -1,32 +1,45 @@
 [gd_scene format=3 uid="uid://b6y4yl273p2l1"]
 
 [ext_resource type="Script" uid="uid://rl3onwtrbuqa" path="res://resources/enemies/archer/Archer.gd" id="1_6ki07"]
-[ext_resource type="Texture2D" uid="uid://5bp6w01hydnb" path="res://resources/enemies/archer/art/elf_m_run_anim_f0.png" id="2_2re0t"]
 [ext_resource type="Resource" uid="uid://d3p0jry3kpwcq" path="res://resources/weapons/bow_and_arow_e/Bow.tres" id="2_ter0r"]
 [ext_resource type="Texture2D" uid="uid://dr6t0ilprnnl7" path="res://resources/player/art/shadow.png" id="3_1fbuj"]
-[ext_resource type="Texture2D" uid="uid://dv63v7pm4wgkw" path="res://resources/enemies/archer/art/elf_m_run_anim_f1.png" id="3_3e1wq"]
-[ext_resource type="Texture2D" uid="uid://div83vdureqrf" path="res://resources/enemies/archer/art/elf_m_run_anim_f2.png" id="4_iwaac"]
-[ext_resource type="Texture2D" uid="uid://dn3aa3mbwlqoi" path="res://resources/enemies/archer/art/elf_m_run_anim_f3.png" id="5_n3ixp"]
+[ext_resource type="Texture2D" uid="uid://xuw12d3k3rfj" path="res://resources/enemies/archer/art/archer_running.png" id="4_stbj4"]
 [ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="6_e3vrx"]
 [ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="7_iwaac"]
 [ext_resource type="Script" uid="uid://cpttbxslipmjn" path="res://resources/enemies/archer/states/Aiming.gd" id="8_e3vrx"]
 [ext_resource type="Script" uid="uid://bjd1cei3jp3rc" path="res://resources/enemies/archer/states/Retreating.gd" id="8_n3ixp"]
 [ext_resource type="Script" uid="uid://b3mgc21jept0r" path="res://resources/enemies/archer/Chasing.gd" id="8_ter0r"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_uuf35"]
+atlas = ExtResource("4_stbj4")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmma8"]
+atlas = ExtResource("4_stbj4")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1fbuj"]
+atlas = ExtResource("4_stbj4")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vsaar"]
+atlas = ExtResource("4_stbj4")
+region = Rect2(96, 0, 32, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_2re0t")
+"texture": SubResource("AtlasTexture_uuf35")
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_3e1wq")
+"texture": SubResource("AtlasTexture_lmma8")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_iwaac")
+"texture": SubResource("AtlasTexture_1fbuj")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_n3ixp")
+"texture": SubResource("AtlasTexture_vsaar")
 }],
 "loop": 1,
 "name": &"running",
@@ -37,7 +50,7 @@ animations = [{
 size = Vector2(8, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b1lj4"]
-size = Vector2(15, 21)
+size = Vector2(11, 16)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_njqwk"]
 radius = 16.0
@@ -54,7 +67,7 @@ ally_groups = Array[String](["ENEMY"])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1397597327]
 modulate = Color(1, 1, 1, 0.19607843)
-position = Vector2(-1, -1.25)
+position = Vector2(0.125, -4.25)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_1fbuj")
 
@@ -65,10 +78,9 @@ position = Vector2(0, -7)
 sprite_frames = SubResource("SpriteFrames_xrivr")
 animation = &"running"
 frame = 3
-frame_progress = 0.24226512
+frame_progress = 0.37643144
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1614415680]
-position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_13qdw")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=823604671]
@@ -77,7 +89,7 @@ script = ExtResource("6_e3vrx")
 metadata/_custom_type_script = "uid://do8rixo0bq7ro"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=759148610]
-position = Vector2(0.5, -2.5)
+position = Vector2(0.5, -4)
 shape = SubResource("RectangleShape2D_b1lj4")
 
 [node name="PersonalSpace" type="Area2D" parent="." unique_id=1989879125]
