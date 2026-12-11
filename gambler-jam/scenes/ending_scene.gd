@@ -23,6 +23,8 @@ extends Node2D
 @onready var reflection: Label = $Reflection
 @onready var panel: Panel = $Panel
 @onready var chain: Label = $Chain
+@onready var color_rect_2: ColorRect = $ColorRect2
+@onready var tile_map: TileMap = $TileMap
 
 #timers
 @onready var timer_1: Timer = $Timers/Timer1
@@ -91,10 +93,10 @@ func _on_timer_13_timeout() -> void:
 	dialogue.visible = true
 	character.visible = true
 	emperor_a.play("enlarge")
-	$Character.text = "God"
+	$Character.text = " God"
 	
-	MSG = "Mortal... step forward. You stand before the heavens, having accomplished 
-	what no man has ever dared."
+	MSG = " Mortal... step forward. You stand before the heavens, having accomplished 
+	 what no man has ever dared."
 	dialogue.text=""
 	speak()
 	timer_1.start()
@@ -104,9 +106,9 @@ func _on_timer_13_timeout() -> void:
 func _on_timer_1_timeout() -> void:
 	emperor_a.play("diminish")
 	slave_a.play("enlarge")
-	$Character.text = "Slave"
+	$Character.text = " You"
 	$Dialogue.text = ""
-	MSG = "My lord... I merely fought for my freedom."
+	MSG = " My lord... I merely fought for my freedom."
 	speak()
 	timer_2.start()
 
@@ -114,28 +116,28 @@ func _on_timer_1_timeout() -> void:
 func _on_timer_2_timeout() -> void:
 	emperor_a.play("enlarge")
 	slave_a.play("diminish")
-	$Character.text = "God"
+	$Character.text = " God"
 	$Dialogue.text = ""
-	MSG = "Merely? You challenged Zeus himself in the Colosseum and emerged victorious!
-	Even the heavens trembled at your strength!"
+	MSG = " Merely? You challenged Zeus himself in the Colosseum and emerged victorious!
+	 Even the heavens trembled at your strength!"
 	speak()
 	timer_3.start()
 
 func _on_timer_3_timeout() -> void:
 	emperor_a.play("diminish")
 	slave_a.play("enlarge")
-	$Character.text = "Slave"
+	$Character.text = " You"
 	$Dialogue.text = ""
-	MSG = "It was not strength alone, my lord. It was my will to live as a free man."
+	MSG = " It was not strength alone, my lord. It was my will to live as a free man."
 	speak()
 	timer_4.start()
 
 func _on_timer_4_timeout() -> void:
 	emperor_a.play("enlarge")
 	slave_a.play("diminish")
-	$Character.text = "God"
+	$Character.text = " God"
 	$Dialogue.text = ""
-	MSG = "Hahaha! Such courage deserves a reward beyond mortal dreams."
+	MSG = " Hahaha! Such courage deserves a reward beyond mortal dreams."
 	speak()
 	timer_5.start()
 
@@ -143,9 +145,9 @@ func _on_timer_4_timeout() -> void:
 func _on_timer_5_timeout() -> void:
 	emperor_a.play("diminish")
 	slave_a.play("enlarge")
-	$Character.text = "Slave"
+	$Character.text = " You"
 	$Dialogue.text = ""
-	MSG = "What would you grant me, my lord?"
+	MSG = " What would you grant me, my lord?"
 	speak()
 	timer_6.start()
 
@@ -153,29 +155,29 @@ func _on_timer_5_timeout() -> void:
 func _on_timer_6_timeout() -> void:
 	emperor_a.play("enlarge")
 	slave_a.play("diminish")
-	$Character.text = "God"
+	$Character.text = " God"
 	$Dialogue.text = ""
-	MSG = "Gold, enough to last you a lifetime, and a vast piece of land beyond the borders 
-	of Rome."
+	MSG = " Gold, enough to last you a lifetime, and a vast piece of land beyond the borders 
+	 of Rome."
 	speak()
 	timer_7.start()
 
 func _on_timer_7_timeout() -> void:
 	emperor_a.play("diminish")
 	slave_a.play("enlarge")
-	$Character.text = "Slave"
+	$Character.text = " You"
 	$Dialogue.text = ""
-	MSG = "Land? For me?"
+	MSG = " Land? For me?"
 	speak()
 	timer_8.start()
 
 func _on_timer_8_timeout() -> void:
 	emperor_a.play("enlarge")
 	slave_a.play("diminish")
-	$Character.text = "God"
+	$Character.text = " God"
 	$Dialogue.text = ""
-	MSG = "Indeed! There, you shall build a home, cultivate the earth, and live free from 
-	chains and masters."
+	MSG = " Indeed! There, you shall build a home, cultivate the earth, and live free from 
+	 chains and masters."
 	speak()
 	timer_9.start()
 
@@ -183,9 +185,9 @@ func _on_timer_8_timeout() -> void:
 func _on_timer_9_timeout() -> void:
 	emperor_a.play("diminish")
 	slave_a.play("enlarge")
-	$Character.text = "Slave"
+	$Character.text = " You"
 	$Dialogue.text = ""
-	MSG = "I... I have no words, my lord."
+	MSG = " I... I have no words, my lord."
 	speak()
 	timer_10.start()
 
@@ -193,29 +195,29 @@ func _on_timer_9_timeout() -> void:
 func _on_timer_10_timeout() -> void:
 	emperor_a.play("enlarge")
 	slave_a.play("diminish")
-	$Character.text = "God"
+	$Character.text = " God"
 	$Dialogue.text = ""
-	MSG = "Then let your new life speak for you. Go forth, champion. Your days of 
-	suffering are over!"
+	MSG = " Then let your new life speak for you. Go forth, champion. Your days of 
+	 suffering are over!"
 	speak()
 	timer_11.start()
 
 func _on_timer_11_timeout() -> void:
 	emperor_a.play("diminish")
 	slave_a.play("enlarge")
-	$Character.text = "Slave"
+	$Character.text = " You"
 	$Dialogue.text = ""
-	MSG = "Thank you, my lord. I shall never forget this blessing."
+	MSG = " Thank you, my lord. I shall never forget this blessing."
 	speak()
 	timer_12.start()
 
 func _on_timer_12_timeout() -> void:
 	emperor_a.play("enlarge")
 	slave_a.play("diminish")
-	$Character.text = "God"
+	$Character.text = " God"
 	$Dialogue.text = ""
-	MSG = "Remember, mortal. You were once a slave, but now you are the master of your
-	own destiny!"
+	MSG = " Remember, mortal. You were once a slave, but now you are the master of your
+	 own destiny!"
 	speak()
 	timer_14.start()
 
