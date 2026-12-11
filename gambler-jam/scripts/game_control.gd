@@ -112,6 +112,7 @@ func _on_train_2_pressed() -> void:
 func _on_train_3_pressed() -> void:
 	choose_training(2)
 func load_potions():
+	potion_choices=[]
 	while len(potion_choices)<3:
 		var a=Data.DEBUFFS.keys()[randi()%len(Data.DEBUFFS)]
 		if Data.DEBUFFS[a] not in potion_choices and Data.DEBUFFS[a]["state"]!=true:
