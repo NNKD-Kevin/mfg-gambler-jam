@@ -11,7 +11,7 @@ extends Control
 @onready var control: ColorRect = $Control
 @onready var bgm: AudioStreamPlayer2D = $BGM
 
-
+var x = 0
 func _ready() -> void:
 	option.visible = false
 	background.visible = true
@@ -19,7 +19,10 @@ func _ready() -> void:
 	title.visible = true
 	v_box_container.visible = true
 	control.visible = false
-	bgm.play()
+	if x == 0:
+		bgm.play()
+		x +=1
+	
 
 
 func _on_play_pressed() -> void:
