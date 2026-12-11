@@ -18,6 +18,7 @@ var current_speed: float = 0.0
 var veering: float = 0.0
 var damage: float = 10.0
 
+var durability=5
 func load_(o: Entity, d: Vector2, s: float, v: float, dmg: float, p: int):
 	_owner = o
 	current_direction = d.normalized()
@@ -76,13 +77,12 @@ func end() -> void:
 	if drop_res_path != "":
 		var drop_res := load(drop_res_path) as Item_resource
 		if drop_res != null:
-			var ground_item: Ground_item = Ground_item.create(drop_res)
+			print(durability)
+			var ground_item: Ground_item = Ground_item.create(drop_res,durability)
 			ground_item.global_position = global_position
 			
 			var throw_dir: Vector2 = -current_direction
 			var throw_speed: float = randf_range(80.0, 120.0)
 			ground_item.set_velocity(throw_dir * throw_speed)
-			
 			get_tree().current_scene.add_child.call_deferred(ground_item)
-	
 	queue_free()

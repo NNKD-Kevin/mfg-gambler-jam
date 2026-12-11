@@ -26,9 +26,9 @@ func on_physics_process(_delta: float) -> void:
 	else:
 		animated_sprite.flip_h = false
 	
-	enemy.weapon.pull_back(_delta)
+	if enemy.weapon: enemy.weapon.pull_back(_delta)
 	if enemy.global_position.distance_to(enemy.target.global_position) <= enemy.attack_range:
-		enemy.weapon.release_pull_back()
+		if enemy.weapon: enemy.weapon.release_pull_back()
 	
 	#get context behavior
 	var w1: Array[float] = Behaviors.strafe(player.position, enemy, side_bias)

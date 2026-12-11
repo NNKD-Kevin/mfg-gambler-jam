@@ -65,6 +65,7 @@ func equip_weapon(resource: Item_resource) -> void:
 	weapon_scene._owner = self
 	weapon = weapon_scene
 	weapon_holder.add_child(weapon)
+	weapon.durability=resource.durability
 
 func _process(delta: float) -> void:
 	_on_process(delta)

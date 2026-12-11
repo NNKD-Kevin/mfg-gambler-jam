@@ -1,6 +1,6 @@
 extends Weapon
 
-@export_file("*.tscn") var projectile_path: String
+@export_file("*.resource") var projectile_path: String
 
 var pull_back_strength: float = 0.2
 var charging_strength: float = 0.0
@@ -31,18 +31,24 @@ func _process(delta: float) -> void:
 			release_pull_back()
 
 func launch_spear():
+	if not is_owned_by_ai: 
+		durability-=1
+		print(durability)
+	if durability==0 and not is_owned_by_ai:
+		_owner.equip_weapon(null)
+		queue_free()
+		return
 	var projectile_scene = load(projectile_path) as PackedScene
 	var proj = projectile_scene.instantiate()
 	get_tree().current_scene.add_child(proj)
 	proj.global_position = hitbox.global_position
-	
+	proj.durability=durability
 	var mous_pos: Vector2 = _owner.get_global_mouse_position()
 	var damage = attributes.get_("projectile_damage") * charging_strength
 	var aim_direction: Vector2 = (mous_pos - proj.global_position).normalized()
 	proj.load_(_owner, aim_direction, 600.0 * charging_strength, randf_range(-0.2, 0.2), damage, round(charging_strength * 2))
 
 	is_charging = false
-	
 	_owner.equip_weapon(null)
 
 func charge_projectile(delta: float):
@@ -51,6 +57,8 @@ func charge_projectile(delta: float):
 			anim_player.play("pulling_back")
 		
 	charging_strength = min(charging_strength + delta * (1/0.8+owner_attributes.get_("throw_damage")), 1.0)
+	
+
 func release_pull_back():
 	is_pulling_back = false
 			
