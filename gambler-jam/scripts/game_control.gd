@@ -105,7 +105,7 @@ func choose_training(number):
 	phase='potions'
 	load_potions()
 	print(potion_choices)
-	
+
 func _on_train_1_pressed() -> void:
 	choose_training(0)
 func _on_train_2_pressed() -> void:
