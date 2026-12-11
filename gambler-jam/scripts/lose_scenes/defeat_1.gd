@@ -97,3 +97,4 @@ func _on_replay_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 	Global.lose=false
 	Global.enemy_list=[]
+	Global.wave=1
