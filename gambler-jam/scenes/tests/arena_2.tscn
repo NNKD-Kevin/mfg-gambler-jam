@@ -1239,8 +1239,11 @@ offset_top = 100.0
 offset_right = 99.0
 offset_bottom = 148.0
 theme_override_fonts/font = ExtResource("5_2yl3n")
-theme_override_font_sizes/font_size = 12
-text = "Hydrate"
+theme_override_font_sizes/font_size = 10
+text = "Hydrate
+Can only take if
+health is more
+than 15%"
 
 [node name="Value4" type="Label" parent="CanvasLayer/Potions/Water" unique_id=1302927769]
 layout_mode = 0

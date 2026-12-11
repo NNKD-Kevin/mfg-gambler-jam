@@ -148,7 +148,8 @@ func _on_potion_3_pressed() -> void:
 
 
 func _on_water_pressed() -> void:
-	phase='fighting'
-	spawning=true
-	if Global.wave<5: Global.wave+=1
-	enemy_list=Global.enemy_list[Global.wave]
+	if Global.player_health>=15:
+		phase='fighting'
+		spawning=true
+		if Global.wave<5: Global.wave+=1
+		enemy_list=Global.enemy_list[Global.wave]
