@@ -1,7 +1,9 @@
 extends Entity
 class_name Player
+@onready var camera_2d: Camera2D = $Camera2D
 
 @onready var pickup_region: Area2D = $PickupRegion
+@onready var dash_timer: Timer = $"Dash Timer"
 
 var current_pickup: Ground_item = null
 var own_speed=100.0
@@ -11,6 +13,8 @@ var own_throw_damage=0.0
 var own_shoot_damage=5.0
 var own_critical_chance=100.0
 var own_critical_damage_percent=0.5
+
+
 
 func set_stats() -> void:
 	pass
@@ -28,7 +32,8 @@ func load_stats() -> void:
 
 func _on_physics_process(_delta: float) -> void:
 	super(_delta)
-	
+	camera_2d.zoom=Vector2(1.5,1.5) if Data.DEBUFFS['self_centered'] else Vector2(1.0,1.0)
+	dash_timer.wait_time=1.0 if not Data.DEBUFFS['crippled'] else 0.5
 	handle_pick_and_drop()
 	
 	if can_flip_sprite:

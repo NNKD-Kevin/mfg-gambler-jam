@@ -20,8 +20,6 @@ func on_enter() -> void:
 	
 	if input_dir != Vector2.ZERO:
 		dash_direction = input_dir
-	elif player.velocity != Vector2.ZERO:
-		dash_direction = player.velocity.normalized()
 	else:
 		dash_direction = (player.get_global_mouse_position() - player.global_position).normalized()
 	

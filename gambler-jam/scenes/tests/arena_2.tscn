@@ -1074,7 +1074,6 @@ autostart = true
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=491449944]
 
 [node name="Potions" type="Panel" parent="CanvasLayer" unique_id=362712331]
-visible = false
 offset_left = 85.0
 offset_top = 56.0
 offset_right = 560.0
@@ -1118,6 +1117,7 @@ offset_right = 456.0
 offset_bottom = 152.0
 
 [node name="Training" type="Panel" parent="CanvasLayer" unique_id=818763020]
+visible = false
 offset_left = 85.0
 offset_top = 56.0
 offset_right = 560.0

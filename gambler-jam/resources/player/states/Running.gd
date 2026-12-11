@@ -9,8 +9,7 @@ const friction: float = 3000.0
 
 func on_physics_process(_delta: float) -> void:
 	animated_sprite.play("running")
-	
-	var direction: Vector2 = GameInputUtils.movement_inputs()
+	var direction:Vector2 = GameInputUtils.movement_inputs()
 	var v = player.velocity
 	
 	if direction != Vector2.ZERO:

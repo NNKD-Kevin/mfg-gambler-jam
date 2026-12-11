@@ -131,6 +131,8 @@ state_machine = NodePath("State Machine")
 s_weapon = ExtResource("2_iu2d7")
 weapon_holder = NodePath("WeaponHolder")
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=796521613]
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1749493623]
 position = Vector2(0, -1.785)
 scale = Vector2(0.6, 0.6)
@@ -181,5 +183,3 @@ dash_timer = NodePath("../../Dash Timer")
 script = ExtResource("13_ac267")
 animated_sprite = NodePath("../../AnimatedSprite2D")
 cooldown_timer = NodePath("../../Dash Timer")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=796521613]
