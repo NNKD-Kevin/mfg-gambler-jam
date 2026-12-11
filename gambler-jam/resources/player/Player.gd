@@ -13,7 +13,7 @@ var own_throw_damage=0.0
 var own_shoot_damage=5.0
 var own_critical_chance=100.0
 var own_critical_damage_percent=0.5
-
+var durability=5
 
 
 func set_stats() -> void:
@@ -61,7 +61,9 @@ func handle_pick_and_drop() -> void:
 			current_pickup.main_canidate = true
 		
 	if Input.is_action_just_pressed("drop_weapon") and current_weapon_resource:
-		var ground_item: Ground_item = Ground_item.create(current_weapon_resource)
+		durability=weapon_holder.durability
+		print(durability)
+		var ground_item: Ground_item = Ground_item.create(current_weapon_resource,durability)
 		
 		get_tree().current_scene.add_child(ground_item)
 		ground_item.global_position = global_position

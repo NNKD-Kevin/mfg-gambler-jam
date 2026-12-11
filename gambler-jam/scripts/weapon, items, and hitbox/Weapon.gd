@@ -17,6 +17,7 @@ var owner_attributes: AttributeSet
 var hurtbox_hit: Array[Node2D] = []
 var attributes: AttributeSet = AttributeSet.new()
 var is_owned_by_ai = false
+var durability=5
 
 func _ready() -> void:
 	
@@ -49,6 +50,11 @@ func attack():
 	hurtbox_hit.clear()
 	
 	anim_player.play(anim_names[0])
+	if not is_owned_by_ai: durability-=1
+	if durability==0 and not is_owned_by_ai:
+		_owner.equip_weapon(null)
+		queue_free()
+		return
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if not (area is Hurtbox):
@@ -106,3 +112,5 @@ func on_anim_finished(anim_name: StringName):
 			attack()
 		else:
 			anim_player.play(&"RESET")
+
+	

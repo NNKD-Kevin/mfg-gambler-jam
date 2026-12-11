@@ -7,6 +7,7 @@ class_name Item_resource
 @export var packed_scene: PackedScene
 @export var display_textures: SpriteFrames
 
+var durability=5
 #var type='sword'
 #@onready var skin: AnimatedSprite2D = $skin
 #

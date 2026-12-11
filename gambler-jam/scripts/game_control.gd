@@ -45,6 +45,7 @@ var phases=['fighting','potions','training']
 var phase="fighting"
 var training_choices=[]
 var potion_choices=[]
+var durability=5
 func _ready() -> void:
 	Global.losing.connect(func():lose_scene())
 	potions.visible=false
@@ -66,7 +67,7 @@ func _process(delta: float) -> void:
 			training.visible=true
 		
 func spawn_weapon():
-	var ground_item:Ground_item = Ground_item.create(weapon_resources[randi_range(0,len(weapon_resources)-1)])
+	var ground_item:Ground_item = Ground_item.create(weapon_resources[randi_range(0,len(weapon_resources)-1)],durability)
 	ground_item.global_position=Vector2(randi_range(-350,225),randi_range(-175,330))
 	add_child(ground_item)
 
