@@ -1390,6 +1390,16 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_1vivr")
 value = 100.0
 show_percentage = false
 
+[node name="HealthValue" type="Label" parent="CanvasLayer/Stats" unique_id=580798193]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 7.0
+offset_right = 114.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0.33488026, 0.1579243, 0, 1)
+theme_override_fonts/font = ExtResource("4_a3h56")
+text = "100"
+
 [node name="Player" parent="." unique_id=1636907745 instance=ExtResource("2_ucrt7")]
 position = Vector2(-392, 113)
 s_weapon = null

@@ -29,6 +29,8 @@ extends Node2D
 @onready var water: Button = $CanvasLayer/Potions/Water
 @onready var health_bar: ProgressBar = $CanvasLayer/Stats/HealthBar
 @onready var description: Node2D = $CanvasLayer/description
+@onready var health_value: Label = $CanvasLayer/Stats/HealthValue
+
 var weapon=preload("res://scenes/items/Ground_item.tscn")
 var sword_res=preload("res://resources/weapons/iron_sword/Iron_sword.tres")
 var spear_res=preload("res://resources/weapons/spear/Spear.tres")
@@ -60,6 +62,7 @@ func _ready() -> void:
 		spawn_weapon()
 
 func _process(delta: float) -> void:
+	health_value.text=str(int(Global.player_health))
 	health_bar.value=Global.player_health
 	match phase:
 		"fighting":
@@ -135,6 +138,15 @@ func load_potions():
 	descriptions[3].text='Hydrate'+'\n'+'Can only take if'+'\n'+'health is morethan 15%'
 func choose_potion(index):
 	potion_choices[index]["state"]=true
+	if potion_choices[index]['name']=='Gambling':
+		var available=[]
+		for key in Data.DEBUFFS:
+			if Data.DEBUFFS[key]["state"]!=true:
+				available.append(key)
+		if available.size()>0:
+			var b=available[randi()%available.size()]
+			Data.DEBUFFS[b]["state"]=true
+			print("Gambling gave you: ", Data.DEBUFFS[b]["name"])
 	Global.add_health.emit(potion_choices[index]["value"])
 	phase='fighting'
 	spawning=true
@@ -147,8 +159,8 @@ func load_trains():
 		if Data.BUFFS[a] not in training_choices and Data.BUFFS[a]["state"]!=true:
 			training_choices.append(Data.BUFFS[a])
 	for i in range(3):
-		train_labels[i].text=training_choices[i]['name']+' '+'I'.repeat((training_choices[i]['level']+1))
-		descriptions[i].text=training_choices[i]['description']+' '+str(training_choices[i]['level']+1)
+		train_labels[i].text=training_choices[i]['name']+' '+'I'.repeat((training_choices[i]['level']+1)) if training_choices[i]['type']=='stat' else training_choices[i]['name'] 
+		descriptions[i].text=training_choices[i]['description']
 		descriptions[i].global_position.x=train_labels[i].global_position.x
 func choose_train(index):
 	var type=training_choices[index]["type"]
