@@ -439,13 +439,6 @@ sources/0 = SubResource("TileSetAtlasSource_7678q")
 [node name="Ending Scene" type="Node2D" unique_id=1740568239]
 script = ExtResource("1_u14vp")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=21101471]
-visible = false
-offset_left = -103.0
-offset_top = -37.0
-offset_right = 754.0
-offset_bottom = 438.0
-
 [node name="Emperor" type="Sprite2D" parent="." unique_id=1396349313]
 z_index = 2
 position = Vector2(93, 124)
@@ -568,7 +561,6 @@ wait_time = 7.0
 one_shot = true
 
 [node name="Curtain" type="ColorRect" parent="." unique_id=284775762]
-visible = false
 z_index = 2
 offset_left = -38.0
 offset_top = -18.0
@@ -579,11 +571,10 @@ offset_bottom = 392.0
 libraries/ = SubResource("AnimationLibrary_tnx00")
 
 [node name="Angels" type="Label" parent="." unique_id=950873412]
-visible = false
 z_index = 3
-offset_left = 37.0
+offset_left = 104.0
 offset_top = 167.0
-offset_right = 607.0
+offset_right = 557.0
 offset_bottom = 200.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("4_7678q")
@@ -594,11 +585,10 @@ text = "Angels from the sky flooded the arena"
 libraries/ = SubResource("AnimationLibrary_mgabq")
 
 [node name="Heaven" type="Label" parent="." unique_id=130401912]
-visible = false
 z_index = 3
-offset_left = 121.0
+offset_left = 151.0
 offset_top = 171.0
-offset_right = 542.0
+offset_right = 504.0
 offset_bottom = 204.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("4_7678q")
@@ -651,7 +641,6 @@ text = "Replay
 "
 
 [node name="Reflection" type="Label" parent="." unique_id=1589315391]
-visible = false
 z_index = 4
 offset_left = 83.0
 offset_top = 144.0
@@ -669,7 +658,6 @@ vertical_alignment = 1
 libraries/ = SubResource("AnimationLibrary_ld8d1")
 
 [node name="Chain" type="Label" parent="." unique_id=511503832]
-visible = false
 z_index = 4
 offset_left = -159.0
 offset_top = 152.0
