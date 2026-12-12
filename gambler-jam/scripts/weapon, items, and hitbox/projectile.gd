@@ -17,9 +17,10 @@ var current_direction: Vector2 = Vector2.ZERO
 var current_speed: float = 0.0
 var veering: float = 0.0
 var damage: float = 10.0
+var is_crit=false
 
 var durability=20
-func load_(o: Entity, d: Vector2, s: float, v: float, dmg: float, p: int):
+func load_(o: Entity, d: Vector2, s: float, v: float, dmg: float, p: int,crit: bool):
 	_owner = o
 	current_direction = d.normalized()
 	current_speed = s
@@ -28,6 +29,7 @@ func load_(o: Entity, d: Vector2, s: float, v: float, dmg: float, p: int):
 	piercing = p
 	rotation = current_direction.angle()
 	is_fired = true
+	is_crit=crit
 
 func _ready() -> void:
 	hitbox.area_entered.connect(_on_hit)
@@ -63,7 +65,7 @@ func _on_hit(area: Area2D) -> void:
 		return
 	
 	hurtbox_hit.append(area)
-	area.receive_hit(damage, current_direction, kbforce, stun_duration, false, _owner)
+	area.receive_hit(damage, current_direction, kbforce, stun_duration, is_crit, _owner)
 	
 	piercing -= 1
 	if piercing <= 0:
