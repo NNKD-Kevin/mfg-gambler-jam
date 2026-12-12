@@ -99,3 +99,4 @@ func _on_replay_pressed() -> void:
 	Global.enemy_list=[]
 	Global.wave=1
 	Global.weapon_num=0
+	Global.max_cycle=0

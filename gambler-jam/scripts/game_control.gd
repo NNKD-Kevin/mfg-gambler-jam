@@ -60,6 +60,7 @@ var phase="fighting"
 var training_choices=[]
 var potion_choices=[]
 var durability=20
+var list_new_enemy=[]
 func _ready() -> void:
 	Global.sword_sound.connect(func():sword_clash.play())
 	Global.mace_sound.connect(func():mace_clash.play())
@@ -105,6 +106,7 @@ func spawn_enemies(type:String):
 	enemy.global_position=spawnpoints[randi_range(0,len(spawnpoints)-1)]
 	if player: enemy.target=player
 	add_child(enemy)
+	list_new_enemy.append(enemy)
 	Global.enemy_count+=1
 
 
@@ -118,6 +120,9 @@ func _on_spawning_smoothener_timeout() -> void:
 		if num==len(enemy_list):
 			spawning=false
 			num=0
+			var a=list_new_enemy.pick_random()
+			a.cycle=Global.cycle_max
+			list_new_enemy=[]
 		queue_redraw()
 	if Global.enemy_count<=0 and not spawning and phase=='fighting':
 		Global.enemy_count=0
@@ -224,3 +229,7 @@ func _on_weapon_timer_timeout() -> void:
 	print(Global.weapon_num)
 	if Global.weapon_num<5:
 		spawn_weapon()
+
+
+func _on_cycle_timer_timeout() -> void:
+	pass # Replace with function body.

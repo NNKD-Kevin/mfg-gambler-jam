@@ -35,7 +35,7 @@ func charge_projectile(delta: float):
 	
 func launch_sword():
 	if not is_owned_by_ai: 
-		durability-=1
+		durability-=5
 		print(durability)
 	if durability==0 and not is_owned_by_ai:
 		_owner.equip_weapon(null)
