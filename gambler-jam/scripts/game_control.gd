@@ -131,6 +131,7 @@ func load_potions():
 		potion_labels[i].text=potion_choices[i]['name']
 		potion_values[i].text="+"+str(potion_choices[i]['value']) +'HP'
 		descriptions[i].text=potion_choices[i]['description']
+		descriptions[i].global_position.x=potion_labels[i].global_position.x
 	descriptions[3].text='Hydrate'+'\n'+'Can only take if'+'\n'+'health is morethan 15%'
 func choose_potion(index):
 	potion_choices[index]["state"]=true
@@ -148,6 +149,7 @@ func load_trains():
 	for i in range(3):
 		train_labels[i].text=training_choices[i]['name']
 		descriptions[i].text=training_choices[i]['description']+' '+str(training_choices[i]['level']+1)
+		descriptions[i].global_position.x=train_labels[i].global_position.x
 func choose_train(index):
 	var type=training_choices[index]["type"]
 	if type=='effect':
