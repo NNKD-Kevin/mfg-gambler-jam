@@ -80,7 +80,8 @@ func _on_process(_delta: float) -> void:
 	speed = attributes.get_("speed")
 	if is_instance_valid(weapon):
 		speed += weapon.attributes.get_("speed")
-
+		
+		
 func _on_physics_process(_delta: float) -> void:
 	# Always decay knockback every frame so residual force never lingers or stacks
 	knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, KNOCKBACK_FRICTION * _delta)

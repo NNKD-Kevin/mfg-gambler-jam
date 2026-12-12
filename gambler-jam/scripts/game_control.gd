@@ -113,10 +113,7 @@ func _on_spawning_smoothener_timeout() -> void:
 		
 		
 		
-func choose_training(number):
-	phase='potions'
-	load_potions()
-	print(potion_choices)
+
 
 func _on_train_1_pressed() -> void:
 	choose_train(0)
@@ -148,12 +145,24 @@ func load_trains():
 		var a=Data.BUFFS.keys()[randi()%len(Data.BUFFS)]
 		if Data.BUFFS[a] not in training_choices and Data.BUFFS[a]["state"]!=true:
 			training_choices.append(Data.BUFFS[a])
-			print('yup')
 	for i in range(3):
 		train_labels[i].text=training_choices[i]['name']
-		descriptions[i].text=training_choices[i]['description']
+		descriptions[i].text=training_choices[i]['description']+' '+str(training_choices[i]['level']+1)
 func choose_train(index):
-	training_choices[index]["state"]=true
+	var type=training_choices[index]["type"]
+	if type=='effect':
+		training_choices[index]["state"]=true
+	elif type=='stat':
+		var level=training_choices[index]['level']
+		level+=1
+		training_choices[index]['level']=level
+		if level==3:
+			training_choices[index]["state"]=true
+		var stat=training_choices[index]['stat']
+		var a=player.attributes.get_(stat)
+		a+=training_choices[index]["value"][level-1]
+		player.attributes.set_(stat, a)
+		
 	phase='potions'
 	load_potions()
 	
