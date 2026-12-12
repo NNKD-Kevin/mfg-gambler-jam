@@ -12,8 +12,12 @@
 [ext_resource type="Texture2D" uid="uid://dxgpmoipklry6" path="res://assets/AncientRome/Architecture/ColloseumNew_.png" id="7_j7ex8"]
 [ext_resource type="Texture2D" uid="uid://78mt3u0mv8gy" path="res://assets/Keys/W.png" id="7_rcqid"]
 [ext_resource type="Texture2D" uid="uid://ialoejpaia26" path="res://assets/Keys/A.png" id="8_1ajci"]
+[ext_resource type="Script" uid="uid://bjp7wmftegue1" path="res://scripts/m_volume.gd" id="8_8egab"]
 [ext_resource type="Texture2D" uid="uid://cbwbr82hqpshx" path="res://assets/AncientRome/People/Emperor.png" id="8_a8gd2"]
+[ext_resource type="Script" uid="uid://cp2je0utfa6rm" path="res://scripts/full_screen.gd" id="8_svtp6"]
+[ext_resource type="Script" uid="uid://cr8k11bwcsk1w" path="res://scripts/v_sync.gd" id="9_1dfpl"]
 [ext_resource type="Texture2D" uid="uid://cwrxv8cvklykg" path="res://assets/Keys/S.png" id="9_7b55j"]
+[ext_resource type="Script" uid="uid://caqbo74ihhwq3" path="res://scripts/sfx_volume.gd" id="9_gw5y6"]
 [ext_resource type="Texture2D" uid="uid://dd7xpr0vxalyu" path="res://assets/Keys/D.png" id="10_5pajh"]
 [ext_resource type="Texture2D" uid="uid://6xtpcjj1iees" path="res://assets/Keys/SPACEALTERNATIVE.png" id="11_j7ex8"]
 [ext_resource type="Texture2D" uid="uid://te8mw254wrrw" path="res://assets/AncientRome/Military/CenturionHelmetBronze.png" id="13_7b55j"]
@@ -421,7 +425,6 @@ scale = Vector2(1.5625, 1.5625)
 texture = ExtResource("7_a8gd2")
 
 [node name="Settings" type="ColorRect" parent="." unique_id=502167326]
-visible = false
 layout_mode = 0
 offset_left = 40.0
 offset_top = 21.0
@@ -454,6 +457,7 @@ theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_bqqt6")
 theme_override_font_sizes/font_size = 16
 text = "Full Screen"
+script = ExtResource("8_svtp6")
 
 [node name="VSync" type="CheckBox" parent="Settings" unique_id=1874322485]
 layout_mode = 0
@@ -468,8 +472,10 @@ theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_bqqt6")
 theme_override_font_sizes/font_size = 16
+button_pressed = true
 text = "Vsync
 "
+script = ExtResource("9_1dfpl")
 
 [node name="Music Volume" type="Label" parent="Settings" unique_id=622373337]
 layout_mode = 0
@@ -487,6 +493,10 @@ offset_left = 32.0
 offset_top = 141.0
 offset_right = 525.0
 offset_bottom = 157.0
+max_value = 1.0
+step = 0.01
+value = 1.0
+script = ExtResource("8_8egab")
 
 [node name="Music Volume2" type="Label" parent="Settings" unique_id=231694886]
 layout_mode = 0
@@ -504,6 +514,10 @@ offset_left = 33.0
 offset_top = 181.0
 offset_right = 526.0
 offset_bottom = 197.0
+max_value = 1.0
+step = 0.01
+value = 1.0
+script = ExtResource("9_gw5y6")
 
 [node name="Back" type="Button" parent="Settings" unique_id=744176253]
 layout_mode = 0
@@ -680,10 +694,15 @@ metadata/_edit_use_anchors_ = true
 
 [node name="BGM" type="AudioStreamPlayer2D" parent="." unique_id=2070570665]
 stream = ExtResource("19_hstxw")
+bus = &"Music"
 
 [connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="VBoxContainer/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="toggled" from="Settings/Full Screen" to="Settings/Full Screen" method="_on_toggled"]
+[connection signal="toggled" from="Settings/VSync" to="Settings/VSync" method="_on_toggled"]
+[connection signal="value_changed" from="Settings/M_Volume" to="Settings/M_Volume" method="_on_value_changed"]
+[connection signal="value_changed" from="Settings/SFX_Volume" to="Settings/SFX_Volume" method="_on_value_changed"]
 [connection signal="pressed" from="Settings/Back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="Settings/Controls" to="." method="_on_controls_pressed"]
 [connection signal="pressed" from="Control/Back" to="." method="_on_back_pressed"]

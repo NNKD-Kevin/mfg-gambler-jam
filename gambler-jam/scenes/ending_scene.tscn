@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://bu6v3mk3olgq4"]
 
 [ext_resource type="Texture2D" uid="uid://cbwbr82hqpshx" path="res://assets/AncientRome/People/Emperor.png" id="1_0vjt2"]
-[ext_resource type="Script" uid="uid://b7olv2g4vnu6n" path="res://scenes/ending_scene.gd" id="1_u14vp"]
+[ext_resource type="Script" uid="uid://b7olv2g4vnu6n" path="res://scripts/ending_scene.gd" id="1_u14vp"]
 [ext_resource type="Texture2D" uid="uid://c21o568rysexa" path="res://resources/player/art/player_idle.png" id="3_5cw1r"]
 [ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://assets/fonts/Pix32.ttf" id="4_agp5w"]
 [ext_resource type="Texture2D" uid="uid://663veg7d6l2v" path="res://assets/Freedom png.jpg" id="5_qar6k"]
 [ext_resource type="FontFile" uid="uid://dv1b3wslrbo68" path="res://assets/fonts/Pixelout Personal Use Only.ttf" id="6_5cw1r"]
-[ext_resource type="AudioStream" uid="uid://blus2sh71qg1g" path="res://assets/tatamusic-epic-epic-music-644601.mp3" id="7_5cw1r"]
+[ext_resource type="AudioStream" uid="uid://blus2sh71qg1g" path="res://assets/sounds/tatamusic-epic-epic-music-644601.mp3" id="7_5cw1r"]
 [ext_resource type="Texture2D" uid="uid://dubbltqjis3jl" path="res://assets/Cloud Tileset.png" id="8_tnx00"]
 
 [sub_resource type="Animation" id="Animation_agp5w"]
@@ -687,6 +687,7 @@ libraries/ = SubResource("AnimationLibrary_1xr5s")
 
 [node name="Phonk" type="AudioStreamPlayer2D" parent="." unique_id=1481224379]
 stream = ExtResource("7_5cw1r")
+bus = &"Music"
 
 [node name="TileMap" type="TileMap" parent="." unique_id=845710291]
 z_index = -1
