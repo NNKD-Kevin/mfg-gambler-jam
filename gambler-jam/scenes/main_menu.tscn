@@ -288,15 +288,15 @@ color = Color(1, 1, 1, 0.52156866)
 [node name="Title" type="Label" parent="." unique_id=1865795164]
 layout_mode = 0
 offset_left = 35.0
-offset_top = 20.0
+offset_top = 25.0
 offset_right = 605.0
-offset_bottom = 223.0
-theme_override_colors/font_color = Color(0.9490196, 0.8117647, 0.3882353, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+offset_bottom = 228.0
+theme_override_colors/font_color = Color(0.9529412, 0.7294118, 0.33333334, 1)
+theme_override_colors/font_outline_color = Color(0.5176471, 0.3372549, 0.039215688, 1)
 theme_override_constants/outline_size = 20
 theme_override_fonts/font = ExtResource("2_ekxnf")
 theme_override_font_sizes/font_size = 100
-text = "Goon Game
+text = "colosso
 "
 horizontal_alignment = 1
 
