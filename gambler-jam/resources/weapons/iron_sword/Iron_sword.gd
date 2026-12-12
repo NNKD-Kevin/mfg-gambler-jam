@@ -1,6 +1,7 @@
 extends Weapon
 
 @export_file("*.tscn") var projectile_path: String
+@onready var sword: AudioStreamPlayer2D = $Sword
 
 var is_charging = false
 var pull_back_strength = 0.0
@@ -61,7 +62,7 @@ func launch_sword():
 func attack():
 	is_attack_queued = false
 	is_attacking = true
-	
+	sword.play()
 	hurtbox_hit.clear()
 	
 	if _owner.get_global_mouse_position().x < _owner.global_position.x:

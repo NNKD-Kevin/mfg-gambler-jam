@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bn4nmllv4866q" path="res://resources/weapons/iron_sword/Iron_sword.gd" id="1_27sab"]
 [ext_resource type="Texture2D" uid="uid://nx3k4boogy3h" path="res://resources/weapons/iron_sword/sword.png" id="2_27sab"]
+[ext_resource type="AudioStream" uid="uid://bya01kpp0wutd" path="res://assets/sounds/SFX/whoosh.mp3" id="3_8hre7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(33.08846, 7)
@@ -160,3 +161,8 @@ shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=111242659]
 libraries/ = SubResource("AnimationLibrary_ihtsp")
+
+[node name="Sword" type="AudioStreamPlayer2D" parent="." unique_id=1045548398]
+stream = ExtResource("3_8hre7")
+volume_db = 2.0
+bus = &"SFX"

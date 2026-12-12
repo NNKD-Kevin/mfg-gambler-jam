@@ -1,6 +1,7 @@
 extends Entity
 class_name Player
 @onready var camera_2d: Camera2D = $Camera2D
+@onready var pickup: AudioStreamPlayer2D = $Pickup
 
 @onready var pickup_region: Area2D = $PickupRegion
 @onready var dash_timer: Timer = $"Dash Timer"
@@ -77,3 +78,4 @@ func handle_pick_and_drop() -> void:
 		if current_pickup.is_weapon and not current_weapon_resource:
 			equip_weapon(current_pickup.resource)
 			current_pickup.picked_up()
+			pickup.play()
