@@ -174,7 +174,7 @@ func choose_train(index):
 			training_choices[index]["state"]=true
 		var stat=training_choices[index]['stat']
 		var a=player.attributes.get_(stat)
-		a+=training_choices[index]["value"][level-1]
+		a*=(1+training_choices[index]["value"][level-1]/100)
 		player.attributes.set_(stat, a)
 		
 	phase='potions'

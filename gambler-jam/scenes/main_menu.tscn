@@ -4,16 +4,16 @@
 [ext_resource type="FontFile" uid="uid://dv1b3wslrbo68" path="res://assets/fonts/Pixelout Personal Use Only.ttf" id="2_ekxnf"]
 [ext_resource type="Texture2D" uid="uid://ccpbfoeor27pb" path="res://assets/arena.png" id="2_hstxw"]
 [ext_resource type="Texture2D" uid="uid://bxr720gx3clc6" path="res://assets/Keys/E.png" id="5_lgwnu"]
-[ext_resource type="Texture2D" uid="uid://dmx3po2ok08dq" path="res://assets/AncientRome/Misc/Gear.png" id="5_rcqid"]
-[ext_resource type="Texture2D" uid="uid://tcsxjfnujj36" path="res://assets/AncientRome/Misc/LaurelsGold_.png" id="6_1ajci"]
+[ext_resource type="Texture2D" uid="uid://pw610peb2hma" path="res://assets/UI elements/gear.png" id="6_3wgol"]
 [ext_resource type="Texture2D" uid="uid://cs5jdpjgnlynk" path="res://assets/Keys/Q.png" id="6_flqon"]
-[ext_resource type="Texture2D" uid="uid://bxucu78kyi5ni" path="res://assets/AncientRome/Misc/AmphoraBroken2.png" id="7_a8gd2"]
+[ext_resource type="Texture2D" uid="uid://2aegoyseasjt" path="res://assets/UI elements/laurel.png" id="7_1acrt"]
 [ext_resource type="Texture2D" uid="uid://dxgpmoipklry6" path="res://assets/AncientRome/Architecture/ColloseumNew_.png" id="7_j7ex8"]
 [ext_resource type="Texture2D" uid="uid://78mt3u0mv8gy" path="res://assets/Keys/W.png" id="7_rcqid"]
 [ext_resource type="Texture2D" uid="uid://ialoejpaia26" path="res://assets/Keys/A.png" id="8_1ajci"]
 [ext_resource type="Script" uid="uid://bjp7wmftegue1" path="res://scripts/m_volume.gd" id="8_8egab"]
 [ext_resource type="Texture2D" uid="uid://cbwbr82hqpshx" path="res://assets/AncientRome/People/Emperor.png" id="8_a8gd2"]
 [ext_resource type="Script" uid="uid://cp2je0utfa6rm" path="res://scripts/full_screen.gd" id="8_svtp6"]
+[ext_resource type="Texture2D" uid="uid://bxqinys76lp6r" path="res://assets/UI elements/amphora.png" id="8_vr8o3"]
 [ext_resource type="Script" uid="uid://cr8k11bwcsk1w" path="res://scripts/v_sync.gd" id="9_1dfpl"]
 [ext_resource type="Texture2D" uid="uid://cwrxv8cvklykg" path="res://assets/Keys/S.png" id="9_7b55j"]
 [ext_resource type="Script" uid="uid://caqbo74ihhwq3" path="res://scripts/sfx_volume.gd" id="9_gw5y6"]
@@ -24,96 +24,41 @@
 [ext_resource type="Texture2D" uid="uid://dawm6pcn6lwo2" path="res://assets/AncientRome/Flags & Banners/BannerChiro_.png" id="14_5pajh"]
 [ext_resource type="AudioStream" uid="uid://hq07vciiu0mv" path="res://assets/sounds/lofium-rome-lofium-292985.mp3" id="19_hstxw"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ejki1"]
-bg_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
-corner_radius_top_left = 30
-corner_radius_top_right = 30
-corner_radius_bottom_right = 30
-corner_radius_bottom_left = 30
-shadow_color = Color(0.38675657, 0.3867566, 0.38675672, 1)
-shadow_size = 5
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1dfpl"]
+bg_color = Color(0.9098039, 0.7294118, 0.6627451, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.7058824, 0.41568628, 0.28627452, 1)
 shadow_offset = Vector2(-5, 5)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqqt6"]
-bg_color = Color(0.38894328, 0.31679434, 0.07508429, 1)
-corner_radius_top_left = 30
-corner_radius_top_right = 30
-corner_radius_bottom_right = 30
-corner_radius_bottom_left = 30
-shadow_color = Color(0.38675657, 0.3867566, 0.38675672, 1)
-shadow_size = 5
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qywvv"]
+bg_color = Color(0.5514545, 0.32514077, 0.24065319, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.51914364, 0.29025298, 0.18732223, 1)
 shadow_offset = Vector2(-5, 5)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wu84c"]
-bg_color = Color(0.6134004, 0.50469613, 0.14030331, 1)
-corner_radius_top_left = 30
-corner_radius_top_right = 30
-corner_radius_bottom_right = 30
-corner_radius_bottom_left = 30
-shadow_color = Color(0.38675657, 0.3867566, 0.38675672, 1)
-shadow_size = 5
-shadow_offset = Vector2(-5, 5)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ln24"]
-bg_color = Color(0.38894328, 0.31679434, 0.07508429, 1)
-corner_radius_top_left = 30
-corner_radius_top_right = 30
-corner_radius_bottom_right = 30
-corner_radius_bottom_left = 30
-shadow_color = Color(0.38675657, 0.3867566, 0.38675672, 1)
-shadow_size = 5
-shadow_offset = Vector2(-5, 5)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rtw2f"]
-bg_color = Color(0.6134004, 0.50469613, 0.14030331, 1)
-corner_radius_top_left = 30
-corner_radius_top_right = 30
-corner_radius_bottom_right = 30
-corner_radius_bottom_left = 30
-shadow_color = Color(0.38675657, 0.3867566, 0.38675672, 1)
-shadow_size = 5
-shadow_offset = Vector2(-5, 5)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oa1go"]
-bg_color = Color(0.38894328, 0.31679434, 0.07508429, 1)
-corner_radius_top_left = 30
-corner_radius_top_right = 30
-corner_radius_bottom_right = 30
-corner_radius_bottom_left = 30
-shadow_color = Color(0.38675657, 0.3867566, 0.38675672, 1)
-shadow_size = 5
-shadow_offset = Vector2(-5, 5)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbmy8"]
-bg_color = Color(0.6134004, 0.50469613, 0.14030331, 1)
-corner_radius_top_left = 30
-corner_radius_top_right = 30
-corner_radius_bottom_right = 30
-corner_radius_bottom_left = 30
-shadow_color = Color(0.38675657, 0.3867566, 0.38675672, 1)
-shadow_size = 5
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3wgol"]
+bg_color = Color(0.8021128, 0.52896166, 0.4277169, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.7058824, 0.41568628, 0.28627452, 1)
 shadow_offset = Vector2(-5, 5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iqkd1"]
-bg_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+bg_color = Color(0.47843137, 0.23529412, 0.13333334, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jk1qb"]
-bg_color = Color(0.3167847, 0.31678474, 0.3167847, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+bg_color = Color(0.5995403, 0.30433545, 0.18097898, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5dd4i"]
-bg_color = Color(0.19076231, 0.19076234, 0.19076231, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+bg_color = Color(0.7367166, 0.39300343, 0.24873707, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a8gd2"]
 atlas = ExtResource("5_lgwnu")
@@ -342,10 +287,10 @@ color = Color(1, 1, 1, 0.52156866)
 
 [node name="Title" type="Label" parent="." unique_id=1865795164]
 layout_mode = 0
-offset_left = 41.0
-offset_top = 15.0
-offset_right = 611.0
-offset_bottom = 218.0
+offset_left = 35.0
+offset_top = 20.0
+offset_right = 605.0
+offset_bottom = 223.0
 theme_override_colors/font_color = Color(0.9490196, 0.8117647, 0.3882353, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 20
@@ -353,83 +298,90 @@ theme_override_fonts/font = ExtResource("2_ekxnf")
 theme_override_font_sizes/font_size = 100
 text = "Goon Game
 "
+horizontal_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=505617178]
 layout_mode = 0
-offset_left = 100.0
-offset_top = 135.0
-offset_right = 569.0
-offset_bottom = 349.0
+offset_left = 85.0
+offset_top = 125.0
+offset_right = 555.0
+offset_bottom = 345.0
 theme_override_constants/separation = 10
 
 [node name="Play" type="Button" parent="VBoxContainer" unique_id=1469086625]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.48235294, 0.23529412, 0.13333334, 1)
 theme_override_fonts/font = ExtResource("10_qywvv")
 theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_ejki1")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_bqqt6")
-theme_override_styles/hover = SubResource("StyleBoxFlat_wu84c")
+theme_override_styles/normal = SubResource("StyleBoxFlat_1dfpl")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qywvv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3wgol")
 text = "Start Game"
+
+[node name="LaurelsGold" type="Sprite2D" parent="VBoxContainer/Play" unique_id=905046658]
+position = Vector2(120, 33)
+scale = Vector2(1.297, 1.297)
+texture = ExtResource("7_1acrt")
+
+[node name="LaurelsGold2" type="Sprite2D" parent="VBoxContainer/Play" unique_id=342052372]
+position = Vector2(350, 33)
+scale = Vector2(1.2968749, 1.2968749)
+texture = ExtResource("7_1acrt")
+flip_h = true
 
 [node name="Settings" type="Button" parent="VBoxContainer" unique_id=195797267]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.48235294, 0.23529412, 0.13333334, 1)
 theme_override_fonts/font = ExtResource("10_qywvv")
 theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_ejki1")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_8ln24")
-theme_override_styles/hover = SubResource("StyleBoxFlat_rtw2f")
+theme_override_styles/normal = SubResource("StyleBoxFlat_1dfpl")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qywvv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3wgol")
 text = "Settings
 "
+
+[node name="Gear" type="Sprite2D" parent="VBoxContainer/Settings" unique_id=549396543]
+position = Vector2(340, 33)
+scale = Vector2(1.406, 1.406)
+texture = ExtResource("6_3wgol")
+
+[node name="Gear2" type="Sprite2D" parent="VBoxContainer/Settings" unique_id=1425265557]
+position = Vector2(130, 33)
+scale = Vector2(1.406, 1.406)
+texture = ExtResource("6_3wgol")
 
 [node name="Quit" type="Button" parent="VBoxContainer" unique_id=538774555]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.48235294, 0.23529412, 0.13333334, 1)
 theme_override_fonts/font = ExtResource("10_qywvv")
 theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_ejki1")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_oa1go")
-theme_override_styles/hover = SubResource("StyleBoxFlat_tbmy8")
+theme_override_styles/normal = SubResource("StyleBoxFlat_1dfpl")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qywvv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3wgol")
 text = "Quit
 "
 
-[node name="Gear" type="Sprite2D" parent="VBoxContainer" unique_id=549396543]
-position = Vector2(337.99997, 106.999985)
-scale = Vector2(1.5625, 1.5625)
-texture = ExtResource("5_rcqid")
+[node name="AmphoraBroken2" type="Sprite2D" parent="VBoxContainer/Quit" unique_id=71987326]
+position = Vector2(300, 33)
+scale = Vector2(1.458, 1.458)
+texture = ExtResource("8_vr8o3")
+flip_h = true
 
-[node name="Gear2" type="Sprite2D" parent="VBoxContainer" unique_id=1425265557]
-position = Vector2(121, 106.999985)
-scale = Vector2(1.5625, 1.5625)
-texture = ExtResource("5_rcqid")
-
-[node name="LaurelsGold" type="Sprite2D" parent="VBoxContainer" unique_id=905046658]
-position = Vector2(109.000015, 37.000015)
-scale = Vector2(1.46875, 1.46875)
-texture = ExtResource("6_1ajci")
-
-[node name="LaurelsGold2" type="Sprite2D" parent="VBoxContainer" unique_id=342052372]
-position = Vector2(354, 37.000015)
-scale = Vector2(1.46875, 1.46875)
-texture = ExtResource("6_1ajci")
-
-[node name="AmphoraBroken2" type="Sprite2D" parent="VBoxContainer" unique_id=71987326]
-position = Vector2(299, 182)
-scale = Vector2(1.5625, 1.5625)
-texture = ExtResource("7_a8gd2")
-
-[node name="AmphoraBroken3" type="Sprite2D" parent="VBoxContainer" unique_id=1388791787]
-position = Vector2(170, 182)
-scale = Vector2(1.5625, 1.5625)
-texture = ExtResource("7_a8gd2")
+[node name="AmphoraBroken3" type="Sprite2D" parent="VBoxContainer/Quit" unique_id=1388791787]
+position = Vector2(170, 33)
+scale = Vector2(1.458, 1.458)
+texture = ExtResource("8_vr8o3")
 
 [node name="Settings" type="ColorRect" parent="." unique_id=502167326]
+visible = false
 layout_mode = 0
-offset_left = 40.0
-offset_top = 21.0
-offset_right = 593.0
-offset_bottom = 339.0
+offset_left = 42.5
+offset_top = 20.0
+offset_right = 597.5
+offset_bottom = 340.0
 color = Color(1, 1, 1, 0.7921569)
 
 [node name="SettingTitle" type="Label" parent="Settings" unique_id=1898772249]
@@ -555,11 +507,12 @@ scale = Vector2(1.6875, 1.6875)
 texture = ExtResource("8_a8gd2")
 
 [node name="Control" type="ColorRect" parent="." unique_id=1035097690]
+visible = false
 layout_mode = 0
-offset_left = 40.0
-offset_top = 21.0
-offset_right = 593.0
-offset_bottom = 339.0
+offset_left = 42.5
+offset_top = 20.0
+offset_right = 597.5
+offset_bottom = 340.0
 color = Color(1, 1, 1, 0.7921569)
 
 [node name="SettingTitle" type="Label" parent="Control" unique_id=658166316]

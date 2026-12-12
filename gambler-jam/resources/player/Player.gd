@@ -9,10 +9,10 @@ class_name Player
 var current_pickup: Ground_item = null
 var own_speed=100.0
 var own_max_health=100.0
-var own_damage=5.0
-var own_throw_damage=0.0
+var own_damage=10
+var own_throw_damage=20
 var own_shoot_damage=5.0
-var own_critical_chance=100.0
+var own_critical_chance= 5.0
 var own_critical_damage_percent=0.5
 var durability=20
 
