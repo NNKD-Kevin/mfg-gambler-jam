@@ -1,5 +1,5 @@
 extends EnemyAI
-
+var current_weapon='spear'
 func load_stats() -> void:
 	super()
 	attributes.set_("max_health", 35) 

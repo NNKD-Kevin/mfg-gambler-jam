@@ -15,7 +15,7 @@ var own_shoot_damage=5.0
 var own_critical_chance= 5.0
 var own_critical_damage_percent=0.5
 var durability=20
-
+var current_weapon=null
 
 func set_stats() -> void:
 	pass
@@ -77,5 +77,6 @@ func handle_pick_and_drop() -> void:
 	if current_pickup and Input.is_action_just_pressed("pick_up_item") and not weapon:
 		if current_pickup.is_weapon and not current_weapon_resource:
 			equip_weapon(current_pickup.resource)
+			current_weapon=current_pickup.weapon_type
 			current_pickup.picked_up()
 			pickup.play()

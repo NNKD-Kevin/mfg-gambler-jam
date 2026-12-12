@@ -30,6 +30,12 @@ extends Node2D
 @onready var health_bar: ProgressBar = $CanvasLayer/Stats/HealthBar
 @onready var description: Node2D = $CanvasLayer/description
 @onready var health_value: Label = $CanvasLayer/Stats/HealthValue
+@onready var war_drum: AudioStreamPlayer2D = $Music/WarDrum
+@onready var crowd_cheering: AudioStreamPlayer2D = $Music/CrowdCheering
+@onready var potion_popping: AudioStreamPlayer2D = $Music/Potion_Popping
+@onready var sword_clash: AudioStreamPlayer2D = $Music/SwordClash
+@onready var mace_clash: AudioStreamPlayer2D = $Music/MaceClash
+@onready var spear_clash: AudioStreamPlayer2D = $Music/SpearClash
 
 var weapon=preload("res://scenes/items/Ground_item.tscn")
 var sword_res=preload("res://resources/weapons/iron_sword/Iron_sword.tres")
@@ -55,9 +61,13 @@ var training_choices=[]
 var potion_choices=[]
 var durability=20
 func _ready() -> void:
+	Global.sword_sound.connect(func():sword_clash.play())
+	Global.mace_sound.connect(func():mace_clash.play())
 	Global.losing.connect(func():lose_scene())
+	Global.spear_sound.connect(func():spear_clash.play())
 	potions.visible=false
 	training.visible=false
+	war_drum.play()
 	for i in range(5):
 		spawn_weapon()
 
@@ -82,6 +92,7 @@ func _process(delta: float) -> void:
 func spawn_weapon():
 	var ground_item:Ground_item = Ground_item.create(weapon_resources[randi_range(0,len(weapon_resources)-1)],durability)
 	ground_item.global_position=Vector2(randi_range(-350,225),randi_range(-175,330))
+	ground_item.weapon_type=ground_item.resource.name
 	add_child(ground_item)
 	Global.weapon_num+=1
 
@@ -111,6 +122,7 @@ func _on_spawning_smoothener_timeout() -> void:
 	if Global.enemy_count<=0 and not spawning and phase=='fighting':
 		Global.enemy_count=0
 		phase='training'
+		crowd_cheering.play()
 		load_trains()
 
 		
@@ -149,6 +161,7 @@ func choose_potion(index):
 			print("Gambling gave you: ", Data.DEBUFFS[b]["name"])
 	Global.add_health.emit(potion_choices[index]["value"])
 	phase='fighting'
+	war_drum.play()
 	spawning=true
 	if Global.wave<5: Global.wave+=1
 	enemy_list=Global.enemy_list[Global.wave]
@@ -176,7 +189,7 @@ func choose_train(index):
 		var a=player.attributes.get_(stat)
 		a*=(1+training_choices[index]["value"][level-1]/100)
 		player.attributes.set_(stat, a)
-		
+	potion_popping.play()
 	phase='potions'
 	load_potions()
 	

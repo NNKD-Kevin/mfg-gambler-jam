@@ -5,10 +5,11 @@ const SCENE: PackedScene = preload("res://scenes/items/Ground_item.tscn")
 @export var animated_sprite: AnimatedSprite2D
 
 var main_canidate = false
+
 var is_weapon: bool
 var velocity: Vector2 = Vector2.ZERO
 @export var resource: Item_resource
-
+var weapon_type=null
 const FRICTION: float = 400.0
 
 var durability=20

@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("1_q02dg")
-name = "Bow"
+name = "bow"
 packed_scene = ExtResource("2_wfxfw")
 display_textures = ExtResource("1_2negy")
 metadata/_custom_type_script = "uid://yos3wor3et28"

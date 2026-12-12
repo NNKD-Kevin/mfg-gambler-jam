@@ -6,6 +6,7 @@
 
 [resource]
 script = ExtResource("3_c2ed2")
+name = "sword"
 packed_scene = ExtResource("2_d0vq8")
 display_textures = ExtResource("1_c2ed2")
 metadata/_custom_type_script = "uid://yos3wor3et28"

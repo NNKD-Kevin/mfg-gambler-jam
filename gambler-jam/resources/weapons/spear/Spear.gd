@@ -77,6 +77,8 @@ func release_pull_back():
 		anim.track_set_key_value(track_idx, 0, key_pos)
 				
 	attack()
+	if not is_owned_by_ai:
+		Global.spear_sound.emit()
 
 func cancel_pull():
 	is_pulling_back = false

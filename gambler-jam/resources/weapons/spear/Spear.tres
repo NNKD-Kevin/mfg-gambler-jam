@@ -17,6 +17,7 @@ animations = [{
 
 [resource]
 script = ExtResource("3_j3etg")
+name = "spear"
 packed_scene = ExtResource("2_68pvx")
 display_textures = SubResource("SpriteFrames_68pvx")
 metadata/_custom_type_script = "uid://yos3wor3et28"
