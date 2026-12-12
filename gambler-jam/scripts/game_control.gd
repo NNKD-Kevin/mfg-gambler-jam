@@ -5,6 +5,10 @@ extends Node2D
 @onready var train_2: Button = $CanvasLayer/Training/Train2
 @onready var train_3: Button = $CanvasLayer/Training/Train3
 @onready var train_buttons=[train_1,train_2,train_3]
+@onready var label_01: Label = $CanvasLayer/Training/Train1/Label
+@onready var label_02: Label = $CanvasLayer/Training/Train2/Label
+@onready var label_03: Label = $CanvasLayer/Training/Train3/Label
+@onready var train_labels=[label_01,label_02,label_03]
 @onready var potion_1: Button = $CanvasLayer/Potions/Potion1
 @onready var potion_2: Button = $CanvasLayer/Potions/Potion2
 @onready var potion_3: Button = $CanvasLayer/Potions/Potion3
@@ -14,15 +18,17 @@ extends Node2D
 @onready var label_3: Label = $CanvasLayer/Potions/Potion3/Label3
 @onready var potion_labels=[label_1,label_2,label_3]
 @onready var value_1: Label = $CanvasLayer/Potions/Potion1/Value1
-@onready var description_1: Label = $CanvasLayer/Potions/Potion1/Description1
+@onready var description_1: Label = $CanvasLayer/description/Description1
 @onready var value_2: Label = $CanvasLayer/Potions/Potion2/Value2
-@onready var description_2: Label = $CanvasLayer/Potions/Potion2/Description2
-@onready var description_3: Label = $CanvasLayer/Potions/Potion3/Description3
+@onready var description_2: Label = $CanvasLayer/description/Description2
+@onready var description_3: Label = $CanvasLayer/description/Description3
+@onready var description_4: Label = $CanvasLayer/description/Description4
 @onready var value_3: Label = $CanvasLayer/Potions/Potion3/Value3
-@onready var potion_descriptions=[description_1,description_2,description_3]
+@onready var descriptions=[description_1,description_2,description_3,description_4]
 @onready var potion_values=[value_1,value_2,value_3]
 @onready var water: Button = $CanvasLayer/Potions/Water
 @onready var health_bar: ProgressBar = $CanvasLayer/Stats/HealthBar
+@onready var description: Node2D = $CanvasLayer/description
 var weapon=preload("res://scenes/items/Ground_item.tscn")
 var sword_res=preload("res://resources/weapons/iron_sword/Iron_sword.tres")
 var spear_res=preload("res://resources/weapons/spear/Spear.tres")
@@ -59,12 +65,17 @@ func _process(delta: float) -> void:
 		"fighting":
 			potions.visible=false
 			training.visible=false
+			description.visible=false
 		"potions":
+			description.visible=true
 			potions.visible=true
 			training.visible=false
+			descriptions[3].visible=true
 		"training":
+			description.visible=true
 			potions.visible=false
 			training.visible=true
+			descriptions[3].visible=false
 func spawn_weapon():
 	var ground_item:Ground_item = Ground_item.create(weapon_resources[randi_range(0,len(weapon_resources)-1)],durability)
 	ground_item.global_position=Vector2(randi_range(-350,225),randi_range(-175,330))
@@ -97,6 +108,7 @@ func _on_spawning_smoothener_timeout() -> void:
 	if Global.enemy_count<=0 and not spawning and phase=='fighting':
 		Global.enemy_count=0
 		phase='training'
+		load_trains()
 
 		
 		
@@ -107,11 +119,11 @@ func choose_training(number):
 	print(potion_choices)
 
 func _on_train_1_pressed() -> void:
-	choose_training(0)
+	choose_train(0)
 func _on_train_2_pressed() -> void:
-	choose_training(1)
+	choose_train(1)
 func _on_train_3_pressed() -> void:
-	choose_training(2)
+	choose_train(2)
 func load_potions():
 	potion_choices=[]
 	while len(potion_choices)<3:
@@ -121,7 +133,8 @@ func load_potions():
 	for i in range(3):
 		potion_labels[i].text=potion_choices[i]['name']
 		potion_values[i].text="+"+str(potion_choices[i]['value']) +'HP'
-		potion_descriptions[i].text=potion_choices[i]['description']
+		descriptions[i].text=potion_choices[i]['description']
+	descriptions[3].text='Hydrate'+'\n'+'Can only take if'+'\n'+'health is morethan 15%'
 func choose_potion(index):
 	potion_choices[index]["state"]=true
 	Global.add_health.emit(potion_choices[index]["value"])
@@ -129,6 +142,21 @@ func choose_potion(index):
 	spawning=true
 	if Global.wave<5: Global.wave+=1
 	enemy_list=Global.enemy_list[Global.wave]
+func load_trains():
+	training_choices=[]
+	while len(training_choices)<3:
+		var a=Data.BUFFS.keys()[randi()%len(Data.BUFFS)]
+		if Data.BUFFS[a] not in training_choices and Data.BUFFS[a]["state"]!=true:
+			training_choices.append(Data.BUFFS[a])
+			print('yup')
+	for i in range(3):
+		train_labels[i].text=training_choices[i]['name']
+		descriptions[i].text=training_choices[i]['description']
+func choose_train(index):
+	training_choices[index]["state"]=true
+	phase='potions'
+	load_potions()
+	
 
 func lose_scene():
 	var i=defeat_scene.instantiate()
