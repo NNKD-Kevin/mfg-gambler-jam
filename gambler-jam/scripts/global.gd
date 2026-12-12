@@ -11,7 +11,7 @@ signal losing
 signal add_health(value)
 
 var enemy_list={
-	1:['normal','normal','normal'],
+	1:['normal'],
 	2:['normal','normal','normal','normal','normal'],
 	3:['archer','archer','normal'],
 	4:['archer','archer','normal','normal','normal'],

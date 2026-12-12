@@ -6,14 +6,16 @@ var DEBUFFS={
 	'joint_dislocation':{"state":false,"value":33,"name":"Joint Dislocation",'description':"You run using IJKL\n instead of WASD"},
 	'crippled':{"state":false,"value":50,"name":"Crippled","description":"You cannot run anymore.\n Your roll cooldown\n is halved"},
 	'short_sight':{"state":false,"value":30,"name":"Short Sight","description":"Your vision shrinks"},
-	'restless':{"state":false,"value":40,"name":"Restless","description":"You cannot stop walking"}
+	'restless':{"state":false,"value":40,"name":"Restless","description":"You cannot stop walking"},
+	'gambling':{"state":false,"value":60,"name":"Gambling","description":"Receive a random debuff"}
 }
 
 var BUFFS={
-	"speed":{'type':'stat','stat':'speed','level':0,"state":false,"value":[1000,2000,3000],"name":"Speed",'description':'up to level'},
+	"speed":{'type':'stat','stat':'speed','level':0,"state":false,"value":[50,33.34,25],"name":"Speed",'description':'up to level'},
 	"critical_damage":{'type':'stat','stat':'critical_damage_%','level':0,"state":false,"value":[50,33.34,25],"name":"Critical damage",'description':'up to level'},
-	"damage":{'type':'stat','stat':'damage','level':0,"state":false,"value":[50,33.34,25],"name":"Normal damage",'description':'up to level'},
-	"critical_chance":{'type':'stat','stat':'critical_chance','level':0,"state":false,"value":[100,50,33.34],"name":"Critical chance",'description':'up to level'},
+	"damage":{'type':'stat','stat':'damage','level':0,"state":false,"value":[50,33.34,25],"name":"Melee damage",'description':'up to level'},
+	"critical_chance":{'type':'stat','stat':'critical_chance','level':0,"state":false,"value":[50,33.34,25],"name":"Critical chance",'description':'up to level'},
 	"throw_damage":{'type':'stat','stat':'throw_damage','level':0,"state":false,"value":[50,33.34,25],"name":"Throw damage",'description':'up to level'},
 	"shoot_damage":{'type':'stat','stat':'shoot_damage','level':0,"state":false,"value":[50,33.34,25],"name":"shoot damage",'description':'up to level'},
+	"agility":{'type':'effect','state':false,'name':'Agility','description':'Dashes go further'}
 }
