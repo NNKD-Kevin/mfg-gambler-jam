@@ -1275,6 +1275,7 @@ region_enabled = true
 region_rect = Rect2(96, 0, 32, 32)
 
 [node name="Training" type="Panel" parent="CanvasLayer" unique_id=818763020]
+visible = false
 offset_left = 85.0
 offset_top = 56.0
 offset_right = 560.0
