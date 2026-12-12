@@ -17,6 +17,7 @@ func _process(delta: float) -> void:
 			shoot()
 
 func shoot():
+	Global.spear_sound.emit()
 	var projectile_scene = load(projectile_path) as PackedScene
 	var proj = projectile_scene.instantiate()
 	get_tree().current_scene.add_child(proj)
@@ -64,9 +65,9 @@ func force_recoil(dir: Vector2):
 
 func charge_projectile(delta: float):
 	if !is_charging:
+			Global.bow_pull.emit()
 			is_charging = true
 			anim_player.play("pulling_back")
-	
 	if not is_owned_by_ai:
 		charging_strength = min(charging_strength + delta * (0.8/0.9), 1.0)
 	else:

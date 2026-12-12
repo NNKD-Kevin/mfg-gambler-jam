@@ -37,7 +37,6 @@ func on_physics_process(_delta: float) -> void:
 		player.velocity = player.velocity.move_toward(dash_direction * dash_speed, _delta * dash_acceleration)
 	else:
 		player.velocity = player.velocity.move_toward(input_dir * exit_speed, _delta * dash_friction)
-	
 	player.move_and_slide()
 
 func check_transit_condition() -> void:

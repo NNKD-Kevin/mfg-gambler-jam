@@ -14,6 +14,8 @@
 [ext_resource type="AudioStream" uid="uid://blrnaou12wj70" path="res://assets/sounds/BGM.mp3" id="12_lrc7h"]
 [ext_resource type="AudioStream" uid="uid://d1okf34ue2k60" path="res://assets/sounds/SFX/mace.wav" id="13_l0skk"]
 [ext_resource type="AudioStream" uid="uid://hi8osdobx6nr" path="res://assets/sounds/SFX/spear.wav" id="14_cp0wj"]
+[ext_resource type="AudioStream" uid="uid://da8na6qro2kbg" path="res://assets/sounds/SFX/bow_pull.wav" id="15_opam6"]
+[ext_resource type="AudioStream" uid="uid://bya01kpp0wutd" path="res://assets/sounds/SFX/whoosh.mp3" id="16_u31ct"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rv1k2"]
 texture = ExtResource("1_bbtl2")
@@ -1438,11 +1440,19 @@ bus = &"SFX"
 
 [node name="MaceClash" type="AudioStreamPlayer2D" parent="Music" unique_id=872748560]
 stream = ExtResource("13_l0skk")
+volume_db = -5.0
 bus = &"SFX"
 
 [node name="SpearClash" type="AudioStreamPlayer2D" parent="Music" unique_id=1701041327]
 stream = ExtResource("14_cp0wj")
 volume_db = 6.0
+
+[node name="BowPull" type="AudioStreamPlayer2D" parent="Music" unique_id=1045817558]
+stream = ExtResource("15_opam6")
+volume_db = -5.0
+
+[node name="Dash" type="AudioStreamPlayer2D" parent="Music" unique_id=357227453]
+stream = ExtResource("16_u31ct")
 
 [connection signal="timeout" from="Spawning_Smoothener" to="." method="_on_spawning_smoothener_timeout"]
 [connection signal="pressed" from="CanvasLayer/Potions/Potion1" to="." method="_on_potion_1_pressed"]

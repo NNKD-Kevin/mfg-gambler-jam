@@ -36,6 +36,8 @@ extends Node2D
 @onready var sword_clash: AudioStreamPlayer2D = $Music/SwordClash
 @onready var mace_clash: AudioStreamPlayer2D = $Music/MaceClash
 @onready var spear_clash: AudioStreamPlayer2D = $Music/SpearClash
+@onready var bow_pull: AudioStreamPlayer2D = $Music/BowPull
+@onready var dash: AudioStreamPlayer2D = $Music/Dash
 
 var weapon=preload("res://scenes/items/Ground_item.tscn")
 var sword_res=preload("res://resources/weapons/iron_sword/Iron_sword.tres")
@@ -66,6 +68,8 @@ func _ready() -> void:
 	Global.mace_sound.connect(func():mace_clash.play())
 	Global.losing.connect(func():lose_scene())
 	Global.spear_sound.connect(func():spear_clash.play())
+	Global.bow_pull.connect(func():bow_pull.play())
+	Global.dash_sound.connect(func():dash.play())
 	potions.visible=false
 	training.visible=false
 	war_drum.play()

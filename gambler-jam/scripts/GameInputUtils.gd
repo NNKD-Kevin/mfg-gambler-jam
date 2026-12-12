@@ -20,6 +20,9 @@ static func movement_inputs() -> Vector2:
 	return Vector2.ZERO
 static func is_inputing_movement() -> bool:
 	return movement_inputs() != Vector2.ZERO
-	
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("dash"):
+		Global.dash_sound.emit()
 static func dash_check() -> bool:
 	return Input.is_action_just_pressed("dash")
+	
