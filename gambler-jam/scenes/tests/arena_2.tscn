@@ -1081,49 +1081,53 @@ autostart = true
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=491449944]
 
 [node name="Potions" type="Panel" parent="CanvasLayer" unique_id=362712331]
-offset_left = 85.0
-offset_top = 56.0
-offset_right = 560.0
-offset_bottom = 274.0
+offset_left = 82.5
+offset_top = 60.0
+offset_right = 557.5
+offset_bottom = 300.0
 
 [node name="Label" type="Label" parent="CanvasLayer/Potions" unique_id=580744334]
 layout_mode = 0
-offset_left = 169.0
-offset_top = -1.0
-offset_right = 640.0
-offset_bottom = 47.0
+offset_top = 5.0
+offset_right = 475.0
+offset_bottom = 30.0
 theme_override_fonts/font = ExtResource("5_2yl3n")
-text = "Choose your potion"
+text = "Choose Your Potion"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
 
 [node name="Potion1" type="Button" parent="CanvasLayer/Potions" unique_id=980585325]
 layout_mode = 0
-offset_left = 22.0
-offset_top = 51.0
-offset_right = 114.0
-offset_bottom = 150.0
+offset_left = 15.0
+offset_top = 65.0
+offset_right = 115.0
+offset_bottom = 165.0
 
 [node name="Label1" type="Label" parent="CanvasLayer/Potions/Potion1" unique_id=633762212]
 layout_mode = 0
-offset_left = -10.0
-offset_top = -18.0
-offset_right = 82.0
-offset_bottom = 30.0
+offset_top = -25.0
+offset_right = 100.0
+offset_bottom = -5.0
 theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 12
 text = "Moonwalk"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Value1" type="Label" parent="CanvasLayer/Potions/Potion1" unique_id=912270669]
 layout_mode = 0
-offset_left = 54.0
-offset_top = 7.0
-offset_right = 146.0
-offset_bottom = 55.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 95.0
+offset_bottom = 45.0
 theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 12
 text = "+30 HP"
+horizontal_alignment = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Potions/Potion1" unique_id=342668749]
-position = Vector2(47, 50)
+position = Vector2(50, 50)
 scale = Vector2(2, 2)
 texture = ExtResource("5_a3h56")
 region_enabled = true
@@ -1131,33 +1135,35 @@ region_rect = Rect2(0, 0, 32, 32)
 
 [node name="Potion2" type="Button" parent="CanvasLayer/Potions" unique_id=1937646351]
 layout_mode = 0
-offset_left = 136.0
-offset_top = 52.0
-offset_right = 228.0
-offset_bottom = 150.0
+offset_left = 130.0
+offset_top = 65.0
+offset_right = 230.0
+offset_bottom = 165.0
 
 [node name="Value2" type="Label" parent="CanvasLayer/Potions/Potion2" unique_id=659555881]
 layout_mode = 0
-offset_left = 61.0
-offset_top = 9.0
-offset_right = 153.0
-offset_bottom = 57.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 95.0
+offset_bottom = 45.0
 theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 12
 text = "+30 HP"
+horizontal_alignment = 2
 
 [node name="Label2" type="Label" parent="CanvasLayer/Potions/Potion2" unique_id=737829565]
 layout_mode = 0
-offset_left = -3.0
-offset_top = -17.0
-offset_right = 89.0
-offset_bottom = 31.0
+offset_top = -25.0
+offset_right = 100.0
+offset_bottom = -5.0
 theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 12
 text = "Moonwalk"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer/Potions/Potion2" unique_id=224371194]
-position = Vector2(46, 49)
+position = Vector2(50, 50)
 scale = Vector2(2, 2)
 texture = ExtResource("5_a3h56")
 region_enabled = true
@@ -1165,33 +1171,35 @@ region_rect = Rect2(32, 0, 32, 32)
 
 [node name="Potion3" type="Button" parent="CanvasLayer/Potions" unique_id=1771510089]
 layout_mode = 0
-offset_left = 252.0
-offset_top = 53.0
-offset_right = 344.0
-offset_bottom = 151.0
+offset_left = 245.0
+offset_top = 65.0
+offset_right = 345.0
+offset_bottom = 165.0
 
 [node name="Label3" type="Label" parent="CanvasLayer/Potions/Potion3" unique_id=1573811408]
 layout_mode = 0
-offset_left = -4.0
-offset_top = -19.0
-offset_right = 88.0
-offset_bottom = 29.0
+offset_top = -25.0
+offset_right = 100.0
+offset_bottom = -5.0
 theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 12
 text = "Moonwalk"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Value3" type="Label" parent="CanvasLayer/Potions/Potion3" unique_id=294148232]
 layout_mode = 0
-offset_left = 69.0
-offset_top = 10.0
-offset_right = 161.0
-offset_bottom = 58.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 95.0
+offset_bottom = 45.0
 theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 12
 text = "+30 HP"
+horizontal_alignment = 2
 
 [node name="Sprite2D3" type="Sprite2D" parent="CanvasLayer/Potions/Potion3" unique_id=708862728]
-position = Vector2(47, 48)
+position = Vector2(50, 50)
 scale = Vector2(2, 2)
 texture = ExtResource("5_a3h56")
 region_enabled = true
@@ -1199,175 +1207,173 @@ region_rect = Rect2(64, 0, 32, 32)
 
 [node name="Water" type="Button" parent="CanvasLayer/Potions" unique_id=1434990454]
 layout_mode = 0
-offset_left = 364.0
-offset_top = 54.0
-offset_right = 456.0
-offset_bottom = 152.0
+offset_left = 360.0
+offset_top = 65.0
+offset_right = 460.0
+offset_bottom = 165.0
 
 [node name="Label4" type="Label" parent="CanvasLayer/Potions/Water" unique_id=243921140]
 layout_mode = 0
-offset_left = 27.0
-offset_top = -19.0
-offset_right = 119.0
-offset_bottom = 29.0
+offset_top = -25.0
+offset_right = 100.0
+offset_bottom = -5.0
 theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 12
 text = "Water"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Value4" type="Label" parent="CanvasLayer/Potions/Water" unique_id=1302927769]
 layout_mode = 0
-offset_left = 69.0
-offset_top = 9.0
-offset_right = 161.0
-offset_bottom = 57.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 95.0
+offset_bottom = 45.0
 theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 12
 text = "+0 HP"
+horizontal_alignment = 2
 
 [node name="Sprite2D4" type="Sprite2D" parent="CanvasLayer/Potions/Water" unique_id=1740476658]
-position = Vector2(47, 47)
+position = Vector2(50, 50)
 scale = Vector2(2, 2)
 texture = ExtResource("5_a3h56")
 region_enabled = true
 region_rect = Rect2(96, 0, 32, 32)
 
 [node name="Training" type="Panel" parent="CanvasLayer" unique_id=818763020]
-offset_left = 85.0
-offset_top = 56.0
-offset_right = 448.0
-offset_bottom = 274.0
+offset_left = 140.0
+offset_top = 80.0
+offset_right = 500.0
+offset_bottom = 280.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_4unou")
 
 [node name="Label" type="Label" parent="CanvasLayer/Training" unique_id=947642920]
 layout_mode = 0
-offset_left = 19.0
-offset_top = 9.0
-offset_right = 490.0
-offset_bottom = 57.0
+offset_top = 5.0
+offset_right = 360.0
+offset_bottom = 30.0
 theme_override_fonts/font = ExtResource("5_2yl3n")
-text = "Choose your training"
+text = "Choose Your Training"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
 
 [node name="Train1" type="Button" parent="CanvasLayer/Training" unique_id=1454252653]
 layout_mode = 0
-offset_left = 24.0
-offset_top = 58.0
-offset_right = 116.0
-offset_bottom = 150.0
+offset_left = 15.0
+offset_top = 70.0
+offset_right = 115.0
+offset_bottom = 170.0
+icon = ExtResource("6_eym4k")
+icon_alignment = 1
+expand_icon = true
 
 [node name="Label" type="Label" parent="CanvasLayer/Training/Train1" unique_id=438898905]
 layout_mode = 0
-offset_left = 1.0
-offset_top = -18.0
-offset_right = 54.0
-offset_bottom = 5.0
+offset_top = -20.0
+offset_right = 100.0
 theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 12
 text = "Training 1"
-
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Training/Train1" unique_id=1279577079]
-position = Vector2(46, 46)
-scale = Vector2(3.5, 3.5)
-texture = ExtResource("6_eym4k")
+horizontal_alignment = 1
 
 [node name="Train2" type="Button" parent="CanvasLayer/Training" unique_id=1912240359]
 layout_mode = 0
-offset_left = 141.0
-offset_top = 59.0
-offset_right = 233.0
-offset_bottom = 151.0
+offset_left = 130.0
+offset_top = 70.0
+offset_right = 230.0
+offset_bottom = 170.0
+icon = ExtResource("6_eym4k")
+icon_alignment = 1
+expand_icon = true
 
 [node name="Label" type="Label" parent="CanvasLayer/Training/Train2" unique_id=970621079]
 layout_mode = 0
-offset_left = 1.0
-offset_top = -18.0
-offset_right = 54.0
-offset_bottom = 5.0
+offset_top = -20.0
+offset_right = 100.0
 theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 12
 text = "Training 2"
-
-[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer/Training/Train2" unique_id=1033026016]
-position = Vector2(45.999985, 46)
-scale = Vector2(3.5, 3.5)
-texture = ExtResource("6_eym4k")
+horizontal_alignment = 1
 
 [node name="Train3" type="Button" parent="CanvasLayer/Training" unique_id=153976775]
 layout_mode = 0
-offset_left = 254.0
-offset_top = 60.0
-offset_right = 346.00024
-offset_bottom = 149.0
+offset_left = 245.0
+offset_top = 70.0
+offset_right = 345.0
+offset_bottom = 170.0
+icon = ExtResource("6_eym4k")
+icon_alignment = 1
+expand_icon = true
 
 [node name="Label" type="Label" parent="CanvasLayer/Training/Train3" unique_id=844740989]
 layout_mode = 0
-offset_left = 1.0
-offset_top = -18.0
-offset_right = 54.0
-offset_bottom = 5.0
+offset_top = -20.0
+offset_right = 100.0
 theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 12
 text = "Training 3"
-
-[node name="Sprite2D3" type="Sprite2D" parent="CanvasLayer/Training/Train3" unique_id=839673131]
-position = Vector2(45.999985, 42)
-scale = Vector2(3.5, 3.5)
-texture = ExtResource("6_eym4k")
+horizontal_alignment = 1
 
 [node name="description" type="Node2D" parent="CanvasLayer" unique_id=848025219]
 
 [node name="Description1" type="Label" parent="CanvasLayer/description" unique_id=299011989]
-offset_left = 111.0
-offset_top = 211.0
-offset_right = 203.0
-offset_bottom = 259.0
+offset_left = 103.0
+offset_top = 230.5
+offset_right = 193.0
+offset_bottom = 285.5
 theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 10
 text = "Moonwalk"
+horizontal_alignment = 1
 
 [node name="Description2" type="Label" parent="CanvasLayer/description" unique_id=909386689]
-offset_left = 227.0
-offset_top = 211.0
-offset_right = 319.0
-offset_bottom = 259.0
+offset_left = 218.0
+offset_top = 230.5
+offset_right = 308.0
+offset_bottom = 285.5
 theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 10
 text = "Moonwalk"
+horizontal_alignment = 1
 
 [node name="Description3" type="Label" parent="CanvasLayer/description" unique_id=856178769]
-offset_left = 341.0
-offset_top = 210.0
-offset_right = 433.0
-offset_bottom = 258.0
+offset_left = 333.0
+offset_top = 230.5
+offset_right = 423.0
+offset_bottom = 285.5
 theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 10
 text = "Moonwalk"
+horizontal_alignment = 1
 
 [node name="Description4" type="Label" parent="CanvasLayer/description" unique_id=1253412971]
-offset_left = 456.0
-offset_top = 210.0
-offset_right = 548.0
-offset_bottom = 263.0
+offset_left = 448.0
+offset_top = 230.5
+offset_right = 538.0
+offset_bottom = 285.5
 theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 10
 text = "Hydrate
 Can only take if
 health is more
 than 15%"
-metadata/_edit_use_anchors_ = true
+horizontal_alignment = 1
 
 [node name="Stats" type="Panel" parent="CanvasLayer" unique_id=307336222]
 offset_left = 14.0
-offset_top = 299.0
+offset_top = 293.0
 offset_right = 68.0
-offset_bottom = 351.0
+offset_bottom = 345.0
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Stats" unique_id=1658211146]
-position = Vector2(29, 23)
+[node name="PlayerIcon" type="Sprite2D" parent="CanvasLayer/Stats" unique_id=1658211146]
+position = Vector2(29, 23.5)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("7_op1tb")
 
-[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer/Stats" unique_id=555147939]
-position = Vector2(106, 40)
+[node name="Bar" type="Sprite2D" parent="CanvasLayer/Stats" unique_id=555147939]
+position = Vector2(136, 40)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("8_lrc7h")
 
@@ -1375,12 +1381,13 @@ texture = ExtResource("8_lrc7h")
 layout_mode = 0
 offset_left = 76.0
 offset_top = 35.0
-offset_right = 136.0
-offset_bottom = 42.0
+offset_right = 198.5
+offset_bottom = 42.5
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 1
 theme_override_styles/fill = SubResource("StyleBoxFlat_1vivr")
 value = 100.0
+show_percentage = false
 
 [node name="Player" parent="." unique_id=1636907745 instance=ExtResource("2_ucrt7")]
 position = Vector2(-392, 113)
