@@ -1,5 +1,5 @@
 extends EnemyAI
-
+var current_weapon='bow'
 func load_stats():
 	super()
 	

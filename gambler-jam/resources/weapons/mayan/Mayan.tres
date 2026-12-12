@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("1_pdfay")
-name = "Mayen"
+name = "mace"
 description = "small kaboom"
 packed_scene = ExtResource("2_m762q")
 display_textures = ExtResource("1_3hpec")

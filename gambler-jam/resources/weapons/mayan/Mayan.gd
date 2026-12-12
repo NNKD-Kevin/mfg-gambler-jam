@@ -12,12 +12,13 @@ func _process(delta: float) -> void:
 		request_attack()
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
+	Global.mace_sound.emit()
 	if not (area is Hurtbox):
 		return
-
+	
 	if area in hurtbox_hit:
 		return
-	
+
 	if area == _owner.hurtbox:
 		return
 	
@@ -33,7 +34,6 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	var dmg = calculate_damage(is_crit) * falloff
 	
 	var stun_duration: float = attributes.get_("stun_duration")
-	
 	area.receive_hit(dmg, kb_dir(area), kb_force() * falloff, stun_duration, is_crit, _owner)
 
 func attack():

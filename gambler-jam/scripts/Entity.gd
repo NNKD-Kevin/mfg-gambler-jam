@@ -129,7 +129,8 @@ func handle_weapon(_delta: float) -> void:
 func _on_hurt(damage: float, kb_dir: Vector2, force: float, stun_duration: float, critical: bool, attacker: Node2D) -> void:
 	if attacker == self or is_arrays_intersect(attacker.get_groups(), ally_groups):
 		return
-	
+	if attacker.current_weapon=='sword':
+		Global.sword_sound.emit()
 	health -= damage 
 	last_attacker = attacker
 	
@@ -138,7 +139,6 @@ func _on_hurt(damage: float, kb_dir: Vector2, force: float, stun_duration: float
 	
 	if hit_tween:
 		hit_tween.kill()
-		
 	animated_sprite.modulate = Color(10.0, 2.0, 2.0, 1.0) if critical else Color(10.0, 10.0, 10.0, 1.0)
 	hit_tween = create_tween()
 	hit_tween.tween_property(animated_sprite, "modulate", Color.WHITE, 0.15)

@@ -1,7 +1,7 @@
 extends Node2D
 class_name Weapon
 
-var _owner: Entity
+var _owner: CharacterBody2D
 
 @export var anim_player: AnimationPlayer
 @export var hitbox: Area2D

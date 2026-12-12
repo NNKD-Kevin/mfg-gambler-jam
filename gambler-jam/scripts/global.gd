@@ -10,7 +10,9 @@ var cycle_max=0
 
 signal losing
 signal add_health(value)
-
+signal sword_sound
+signal mace_sound
+signal spear_sound
 var enemy_list={
 	1:['normal'],
 	2:['normal','normal','normal','normal','normal'],
