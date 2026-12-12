@@ -147,7 +147,7 @@ func load_trains():
 		if Data.BUFFS[a] not in training_choices and Data.BUFFS[a]["state"]!=true:
 			training_choices.append(Data.BUFFS[a])
 	for i in range(3):
-		train_labels[i].text=training_choices[i]['name']
+		train_labels[i].text=training_choices[i]['name']+' '+'I'.repeat((training_choices[i]['level']+1))
 		descriptions[i].text=training_choices[i]['description']+' '+str(training_choices[i]['level']+1)
 		descriptions[i].global_position.x=train_labels[i].global_position.x
 func choose_train(index):

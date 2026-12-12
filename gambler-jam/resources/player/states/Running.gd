@@ -26,7 +26,6 @@ func check_transit_condition() -> void:
 		transition.emit("Dashing")
 	elif player.velocity == Vector2.ZERO:
 		transition.emit("Idle")
-		
 
 
 func _on_dash_timer_timeout() -> void:
