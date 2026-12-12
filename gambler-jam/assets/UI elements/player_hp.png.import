@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c28h6lmos6xp3"
-path="res://.godot/imported/potions.png-27a26489d23687cf2d3cb58ac6bab87b.ctex"
+uid="uid://dkingdfl7inkl"
+path="res://.godot/imported/player_hp.png-d80067748e82eb86382100cf21338ae7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/potions.png"
-dest_files=["res://.godot/imported/potions.png-27a26489d23687cf2d3cb58ac6bab87b.ctex"]
+source_file="res://assets/UI elements/player_hp.png"
+dest_files=["res://.godot/imported/player_hp.png-d80067748e82eb86382100cf21338ae7.ctex"]
 
 [params]
 
