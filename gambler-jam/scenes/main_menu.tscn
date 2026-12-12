@@ -15,7 +15,7 @@
 [ext_resource type="Script" uid="uid://bjp7wmftegue1" path="res://scripts/m_volume.gd" id="8_8egab"]
 [ext_resource type="Texture2D" uid="uid://cbwbr82hqpshx" path="res://assets/AncientRome/People/Emperor.png" id="8_a8gd2"]
 [ext_resource type="Script" uid="uid://cp2je0utfa6rm" path="res://scripts/full_screen.gd" id="8_svtp6"]
-[ext_resource type="Script" uid="uid://cr8k11bwcsk1w" path="res://scenes/v_sync.gd" id="9_1dfpl"]
+[ext_resource type="Script" uid="uid://cr8k11bwcsk1w" path="res://scripts/v_sync.gd" id="9_1dfpl"]
 [ext_resource type="Texture2D" uid="uid://cwrxv8cvklykg" path="res://assets/Keys/S.png" id="9_7b55j"]
 [ext_resource type="Script" uid="uid://caqbo74ihhwq3" path="res://scripts/sfx_volume.gd" id="9_gw5y6"]
 [ext_resource type="Texture2D" uid="uid://dd7xpr0vxalyu" path="res://assets/Keys/D.png" id="10_5pajh"]

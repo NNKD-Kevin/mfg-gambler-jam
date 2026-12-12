@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bu6v3mk3olgq4"]
 
 [ext_resource type="Texture2D" uid="uid://cbwbr82hqpshx" path="res://assets/AncientRome/People/Emperor.png" id="1_0vjt2"]
-[ext_resource type="Script" uid="uid://b7olv2g4vnu6n" path="res://scenes/ending_scene.gd" id="1_u14vp"]
+[ext_resource type="Script" uid="uid://b7olv2g4vnu6n" path="res://scripts/ending_scene.gd" id="1_u14vp"]
 [ext_resource type="Texture2D" uid="uid://c21o568rysexa" path="res://resources/player/art/player_idle.png" id="3_5cw1r"]
 [ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://assets/fonts/Pix32.ttf" id="4_agp5w"]
 [ext_resource type="Texture2D" uid="uid://663veg7d6l2v" path="res://assets/Freedom png.jpg" id="5_qar6k"]
