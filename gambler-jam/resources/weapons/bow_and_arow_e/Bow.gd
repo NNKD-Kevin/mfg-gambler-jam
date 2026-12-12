@@ -24,17 +24,21 @@ func shoot():
 	
 	var aim_direction: Vector2 = Vector2.ZERO
 	var damage = (attributes.get_("projectile_damage")+owner_attributes.get_("shoot_damage")) * charging_strength
-	
+	var critical=false
 	if not is_owned_by_ai:
 		var mous_pos: Vector2 = _owner.get_global_mouse_position()
 		aim_direction = (mous_pos - proj.global_position).normalized()
+		critical = check_critical()
+		if critical:
+			damage *= 1 + owner_attributes.get_("critical_damage_%")
+
 	else:
 		aim_direction = Vector2.RIGHT.rotated(global_rotation)
 
 	if not is_owned_by_ai:
-		proj.load_(_owner, aim_direction, 800.0 * charging_strength, randf_range(-0.2, 0.2), damage, 1.0)
+		proj.load_(_owner, aim_direction, 800.0 * charging_strength, randf_range(-0.2, 0.2), damage, 1.0,critical)
 	else:
-		proj.load_(_owner, aim_direction, 800.0 * charging_strength, randf_range(-0.5, 0.5), damage, 1.0)
+		proj.load_(_owner, aim_direction, 800.0 * charging_strength, randf_range(-0.5, 0.5), damage, 1.0,critical)
 	force_recoil(-aim_direction)
 	
 	is_charging = false
@@ -67,3 +71,4 @@ func charge_projectile(delta: float):
 		charging_strength = min(charging_strength + delta * (0.8/0.9), 1.0)
 	else:
 		charging_strength = min(charging_strength + delta * (0.4/0.9), 1.0)
+	
