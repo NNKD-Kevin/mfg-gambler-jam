@@ -52,25 +52,13 @@ border_color = Color(0.7058824, 0.41568628, 0.28627452, 1)
 shadow_offset = Vector2(-5, 5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iqkd1"]
-bg_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+bg_color = Color(0.47843137, 0.23529412, 0.13333334, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jk1qb"]
-bg_color = Color(0.3167847, 0.31678474, 0.3167847, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+bg_color = Color(0.5995403, 0.30433545, 0.18097898, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5dd4i"]
-bg_color = Color(0.19076231, 0.19076234, 0.19076231, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+bg_color = Color(0.7367166, 0.39300343, 0.24873707, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a8gd2"]
 atlas = ExtResource("5_lgwnu")
@@ -389,10 +377,10 @@ texture = ExtResource("8_vr8o3")
 [node name="Settings" type="ColorRect" parent="." unique_id=502167326]
 visible = false
 layout_mode = 0
-offset_left = 40.0
-offset_top = 21.0
-offset_right = 593.0
-offset_bottom = 339.0
+offset_left = 42.5
+offset_top = 20.0
+offset_right = 597.5
+offset_bottom = 340.0
 color = Color(1, 1, 1, 0.7921569)
 
 [node name="SettingTitle" type="Label" parent="Settings" unique_id=1898772249]
@@ -520,10 +508,10 @@ texture = ExtResource("8_a8gd2")
 [node name="Control" type="ColorRect" parent="." unique_id=1035097690]
 visible = false
 layout_mode = 0
-offset_left = 40.0
-offset_top = 21.0
-offset_right = 593.0
-offset_bottom = 339.0
+offset_left = 42.5
+offset_top = 20.0
+offset_right = 597.5
+offset_bottom = 340.0
 color = Color(1, 1, 1, 0.7921569)
 
 [node name="SettingTitle" type="Label" parent="Control" unique_id=658166316]
