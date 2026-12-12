@@ -1,0 +1,756 @@
+[gd_scene format=3 uid="uid://hud3fvbjgq3j"]
+
+[ext_resource type="Script" uid="uid://cyhcal2654br2" path="res://scenes/starting_scene.gd" id="1_jjbkj"]
+[ext_resource type="Texture2D" uid="uid://ccpbfoeor27pb" path="res://assets/arena.png" id="2_78rce"]
+[ext_resource type="Texture2D" uid="uid://c21o568rysexa" path="res://resources/player/art/player_idle.png" id="3_dxoqs"]
+[ext_resource type="Texture2D" uid="uid://bpp20pnvv7jqx" path="res://resources/enemies/swordsman/art/swordsman_running.png" id="4_gnn8k"]
+[ext_resource type="FontFile" uid="uid://bpisb66wtrckv" path="res://assets/fonts/Jersey15-Regular.ttf" id="5_ileah"]
+
+[sub_resource type="Animation" id="Animation_ileah"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_8rk36"]
+resource_name = "flash"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_oemso"]
+_data = {
+&"RESET": SubResource("Animation_ileah"),
+&"flash": SubResource("Animation_8rk36")
+}
+
+[sub_resource type="Animation" id="Animation_78rce"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dxoqs"]
+resource_name = "darken"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gnn8k"]
+_data = {
+&"RESET": SubResource("Animation_78rce"),
+&"darken": SubResource("Animation_dxoqs")
+}
+
+[sub_resource type="Animation" id="Animation_oemso"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-64, -127)]
+}
+
+[sub_resource type="Animation" id="Animation_y3y55"]
+resource_name = "open"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-64, -127), Vector2(-64, -175), Vector2(-64, -127), Vector2(-64, -330)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_12scp"]
+_data = {
+&"RESET": SubResource("Animation_oemso"),
+&"open": SubResource("Animation_y3y55")
+}
+
+[sub_resource type="Animation" id="Animation_ac4wd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect3:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-64, 183)]
+}
+
+[sub_resource type="Animation" id="Animation_lajwj"]
+resource_name = "open"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect3:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-64, 183), Vector2(-64, 231), Vector2(-64, 183), Vector2(-64, 386)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_txwfh"]
+_data = {
+&"RESET": SubResource("Animation_ac4wd"),
+&"open": SubResource("Animation_lajwj")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eeo6d"]
+bg_color = Color(0.6, 0.6, 0.6, 0.78431374)
+
+[sub_resource type="Animation" id="Animation_jjbkj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_styles/normal:bg_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.6, 0.6, 0.6, 0.78431374)]
+}
+
+[sub_resource type="Animation" id="Animation_gnn8k"]
+resource_name = "fade"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_styles/normal:bg_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.6, 0.6, 0.6, 0.78431374), Color(0.6, 0.6, 0.6, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ileah"]
+_data = {
+&"RESET": SubResource("Animation_jjbkj"),
+&"fade": SubResource("Animation_gnn8k")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ejki1"]
+bg_color = Color(0.6, 0.6, 0.6, 0.78431374)
+
+[sub_resource type="Animation" id="Animation_eq0bj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_styles/normal:bg_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.6, 0.6, 0.6, 0.78431374)]
+}
+
+[sub_resource type="Animation" id="Animation_p1fr0"]
+resource_name = "fadeaway"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_styles/normal:bg_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.6, 0.6, 0.6, 0.78431374), Color(0.6, 0.6, 0.6, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y3y55"]
+_data = {
+&"RESET": SubResource("Animation_eq0bj"),
+&"fadeaway": SubResource("Animation_p1fr0")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gnn8k"]
+atlas = ExtResource("3_dxoqs")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ileah"]
+atlas = ExtResource("3_dxoqs")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rk36"]
+atlas = ExtResource("3_dxoqs")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oemso"]
+atlas = ExtResource("3_dxoqs")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ejki1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gnn8k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ileah")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8rk36")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oemso")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eq0bj"]
+atlas = ExtResource("4_gnn8k")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1fr0"]
+atlas = ExtResource("4_gnn8k")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y3y55"]
+atlas = ExtResource("4_gnn8k")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12scp"]
+atlas = ExtResource("4_gnn8k")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ac4wd"]
+atlas = ExtResource("4_gnn8k")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iqkd1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eq0bj")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1fr0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y3y55")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12scp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ac4wd")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_txwfh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(340, 193)]
+}
+
+[sub_resource type="Animation" id="Animation_dw1fe"]
+resource_name = "run"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(340, 193), Vector2(701, 193)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xwuru"]
+_data = {
+&"RESET": SubResource("Animation_txwfh"),
+&"run": SubResource("Animation_dw1fe")
+}
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eeo6d"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sbur7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jphpq"]
+
+[sub_resource type="Animation" id="Animation_12scp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(31, 100)]
+}
+
+[sub_resource type="Animation" id="Animation_xwuru"]
+resource_name = "flash"
+length = 9.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(31, 100), Vector2(51, 100)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qq7x8"]
+_data = {
+&"RESET": SubResource("Animation_12scp"),
+&"flash": SubResource("Animation_xwuru")
+}
+
+[sub_resource type="Animation" id="Animation_0xqdj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(265, 169)]
+}
+
+[sub_resource type="Animation" id="Animation_us3gg"]
+resource_name = "flash"
+length = 9.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(5, 8, 9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(5, 9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(265, 169), Vector2(285, 169)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y3gso"]
+_data = {
+&"RESET": SubResource("Animation_0xqdj"),
+&"flash": SubResource("Animation_us3gg")
+}
+
+[node name="StartingScene" type="Node2D" unique_id=402423346]
+script = ExtResource("1_jjbkj")
+
+[node name="Moment" type="Label" parent="." unique_id=70691103]
+visible = false
+z_index = 2
+offset_left = 270.0
+offset_top = 170.0
+offset_right = 397.0
+offset_bottom = 193.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Moments later..."
+
+[node name="Moment_a" type="AnimationPlayer" parent="Moment" unique_id=575535500]
+libraries/ = SubResource("AnimationLibrary_oemso")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=332748390]
+z_index = 1
+offset_left = -28.0
+offset_top = -27.0
+offset_right = 666.0
+offset_bottom = 384.0
+color = Color(0, 0, 0, 0)
+
+[node name="darken" type="AnimationPlayer" parent="ColorRect" unique_id=1795025285]
+libraries/ = SubResource("AnimationLibrary_gnn8k")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1187189715]
+z_index = 1
+offset_left = -64.0
+offset_top = -127.0
+offset_right = 697.0
+offset_bottom = 183.0
+color = Color(0, 0, 0, 0.9372549)
+
+[node name="Open_1" type="AnimationPlayer" parent="ColorRect2" unique_id=749431236]
+libraries/ = SubResource("AnimationLibrary_12scp")
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=1540404582]
+z_index = 1
+offset_left = -64.0
+offset_top = 183.0
+offset_right = 697.0
+offset_bottom = 493.0
+color = Color(0, 0, 0, 0.9372549)
+
+[node name="Open_2" type="AnimationPlayer" parent="ColorRect3" unique_id=1149336365]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_txwfh")
+
+[node name="Dialogue" type="Label" parent="." unique_id=1127651841]
+z_index = 1
+offset_left = 14.0
+offset_top = 266.0
+offset_right = 623.0
+offset_bottom = 346.0
+theme_override_fonts/font = ExtResource("5_ileah")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_eeo6d")
+
+[node name="Dialogue_a" type="AnimationPlayer" parent="Dialogue" unique_id=1789929845]
+libraries/ = SubResource("AnimationLibrary_ileah")
+
+[node name="Character" type="Label" parent="." unique_id=325359626]
+z_index = 1
+offset_left = 14.0
+offset_top = 233.0
+offset_right = 623.0
+offset_bottom = 256.0
+theme_override_fonts/font = ExtResource("5_ileah")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ejki1")
+
+[node name="Character_a" type="AnimationPlayer" parent="Character" unique_id=1277959977]
+libraries/ = SubResource("AnimationLibrary_y3y55")
+
+[node name="Timers" type="Node" parent="." unique_id=658260217]
+
+[node name="Timer" type="Timer" parent="Timers" unique_id=2052166546]
+wait_time = 10.0
+one_shot = true
+
+[node name="Timer2" type="Timer" parent="Timers" unique_id=274822260]
+wait_time = 4.0
+one_shot = true
+
+[node name="Timer3" type="Timer" parent="Timers" unique_id=795086838]
+wait_time = 4.0
+one_shot = true
+
+[node name="Timer4" type="Timer" parent="Timers" unique_id=1929303784]
+wait_time = 5.0
+one_shot = true
+
+[node name="Timer5" type="Timer" parent="Timers" unique_id=494273716]
+wait_time = 2.0
+one_shot = true
+
+[node name="Timer6" type="Timer" parent="Timers" unique_id=2008732235]
+wait_time = 5.0
+one_shot = true
+
+[node name="Timer7" type="Timer" parent="Timers" unique_id=1101758596]
+wait_time = 4.0
+one_shot = true
+
+[node name="Timer8" type="Timer" parent="Timers" unique_id=339721679]
+wait_time = 8.0
+one_shot = true
+
+[node name="Timer9" type="Timer" parent="Timers" unique_id=1799834356]
+wait_time = 3.0
+one_shot = true
+
+[node name="Timer10" type="Timer" parent="Timers" unique_id=1263126568]
+wait_time = 5.0
+one_shot = true
+
+[node name="Timer11" type="Timer" parent="Timers" unique_id=1541462731]
+wait_time = 3.0
+one_shot = true
+
+[node name="Timer12" type="Timer" parent="Timers" unique_id=69661830]
+wait_time = 3.0
+one_shot = true
+
+[node name="Timer13" type="Timer" parent="Timers" unique_id=1289792476]
+wait_time = 7.0
+one_shot = true
+
+[node name="Timer14" type="Timer" parent="Timers" unique_id=174273178]
+wait_time = 5.0
+one_shot = true
+
+[node name="Timer15" type="Timer" parent="Timers" unique_id=1323007460]
+wait_time = 4.0
+one_shot = true
+
+[node name="Timer16" type="Timer" parent="Timers" unique_id=647263083]
+wait_time = 14.0
+one_shot = true
+
+[node name="Timer17" type="Timer" parent="Timers" unique_id=941390067]
+wait_time = 3.0
+one_shot = true
+
+[node name="Timer18" type="Timer" parent="Timers" unique_id=715945677]
+wait_time = 11.0
+one_shot = true
+
+[node name="Timer19" type="Timer" parent="Timers" unique_id=455025828]
+wait_time = 6.0
+one_shot = true
+
+[node name="Timer20" type="Timer" parent="Timers" unique_id=1097228814]
+wait_time = 13.0
+one_shot = true
+
+[node name="Timer21" type="Timer" parent="Timers" unique_id=1786797402]
+wait_time = 5.0
+one_shot = true
+
+[node name="Timer22" type="Timer" parent="Timers" unique_id=1996459717]
+wait_time = 7.0
+one_shot = true
+
+[node name="Timer23" type="Timer" parent="Timers" unique_id=878401605]
+one_shot = true
+
+[node name="Timer24" type="Timer" parent="Timers" unique_id=363923943]
+wait_time = 4.0
+one_shot = true
+
+[node name="Timer25" type="Timer" parent="Timers" unique_id=2045455571]
+wait_time = 5.0
+one_shot = true
+
+[node name="Timer26" type="Timer" parent="Timers" unique_id=2057602039]
+wait_time = 5.0
+one_shot = true
+
+[node name="Timer27" type="Timer" parent="Timers" unique_id=1008453667]
+
+[node name="Timer28" type="Timer" parent="Timers" unique_id=738016259]
+
+[node name="Arena" type="Sprite2D" parent="." unique_id=2115704791]
+position = Vector2(496, 117)
+scale = Vector2(3, 3)
+texture = ExtResource("2_78rce")
+
+[node name="Player" type="AnimatedSprite2D" parent="." unique_id=1284064669]
+position = Vector2(172, 194)
+sprite_frames = SubResource("SpriteFrames_ejki1")
+autoplay = "default"
+frame_progress = 0.72606343
+
+[node name="Soilder" type="AnimatedSprite2D" parent="." unique_id=722515796]
+position = Vector2(340, 193)
+sprite_frames = SubResource("SpriteFrames_iqkd1")
+animation = &"run"
+flip_h = true
+
+[node name="Soilder_a" type="AnimationPlayer" parent="Soilder" unique_id=25633081]
+libraries/ = SubResource("AnimationLibrary_xwuru")
+
+[node name="Skip" type="Button" parent="." unique_id=1044097373]
+z_index = 10
+offset_left = 469.0
+offset_top = 6.0
+offset_right = 631.0
+offset_bottom = 39.0
+theme_override_colors/font_pressed_color = Color(0.28729492, 0.28729492, 0.2872949, 1)
+theme_override_colors/font_hover_color = Color(0.45581716, 0.45581722, 0.45581824, 1)
+theme_override_fonts/font = ExtResource("5_ileah")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_eeo6d")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_sbur7")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_jphpq")
+text = "Skip Intro >>>"
+
+[node name="Start" type="Label" parent="." unique_id=594640991]
+z_index = 1
+offset_left = 31.0
+offset_top = 100.0
+offset_right = 259.00006
+offset_bottom = 123.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "On one not so beautiful day..."
+
+[node name="Start_a" type="AnimationPlayer" parent="Start" unique_id=1899830218]
+libraries/ = SubResource("AnimationLibrary_qq7x8")
+
+[node name="Start_2" type="Label" parent="." unique_id=203434235]
+z_index = 1
+offset_left = 265.0
+offset_top = 169.0
+offset_right = 571.0001
+offset_bottom = 192.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Admist the darkness of the slave prison"
+
+[node name="Start_2_a" type="AnimationPlayer" parent="Start_2" unique_id=83756878]
+libraries/ = SubResource("AnimationLibrary_y3gso")
+
+[connection signal="timeout" from="Timers/Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timers/Timer2" to="." method="_on_timer_2_timeout"]
+[connection signal="timeout" from="Timers/Timer3" to="." method="_on_timer_3_timeout"]
+[connection signal="timeout" from="Timers/Timer4" to="." method="_on_timer_4_timeout"]
+[connection signal="timeout" from="Timers/Timer5" to="." method="_on_timer_5_timeout"]
+[connection signal="timeout" from="Timers/Timer6" to="." method="_on_timer_6_timeout"]
+[connection signal="timeout" from="Timers/Timer7" to="." method="_on_timer_7_timeout"]
+[connection signal="timeout" from="Timers/Timer8" to="." method="_on_timer_8_timeout"]
+[connection signal="timeout" from="Timers/Timer9" to="." method="_on_timer_9_timeout"]
+[connection signal="timeout" from="Timers/Timer10" to="." method="_on_timer_10_timeout"]
+[connection signal="timeout" from="Timers/Timer11" to="." method="_on_timer_11_timeout"]
+[connection signal="timeout" from="Timers/Timer12" to="." method="_on_timer_12_timeout"]
+[connection signal="timeout" from="Timers/Timer13" to="." method="_on_timer_13_timeout"]
+[connection signal="timeout" from="Timers/Timer14" to="." method="_on_timer_14_timeout"]
+[connection signal="timeout" from="Timers/Timer15" to="." method="_on_timer_15_timeout"]
+[connection signal="timeout" from="Timers/Timer16" to="." method="_on_timer_16_timeout"]
+[connection signal="timeout" from="Timers/Timer17" to="." method="_on_timer_17_timeout"]
+[connection signal="timeout" from="Timers/Timer18" to="." method="_on_timer_18_timeout"]
+[connection signal="timeout" from="Timers/Timer19" to="." method="_on_timer_19_timeout"]
+[connection signal="timeout" from="Timers/Timer20" to="." method="_on_timer_20_timeout"]
+[connection signal="timeout" from="Timers/Timer21" to="." method="_on_timer_21_timeout"]
+[connection signal="timeout" from="Timers/Timer22" to="." method="_on_timer_22_timeout"]
+[connection signal="timeout" from="Timers/Timer23" to="." method="_on_timer_23_timeout"]
+[connection signal="timeout" from="Timers/Timer24" to="." method="_on_timer_24_timeout"]
+[connection signal="timeout" from="Timers/Timer25" to="." method="_on_timer_25_timeout"]
+[connection signal="timeout" from="Timers/Timer26" to="." method="_on_timer_26_timeout"]
+[connection signal="pressed" from="Skip" to="." method="_on_skip_pressed"]

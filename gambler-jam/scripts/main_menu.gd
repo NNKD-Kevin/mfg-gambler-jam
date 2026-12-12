@@ -11,6 +11,8 @@ extends Control
 @onready var control: ColorRect = $Control
 @onready var bgm: AudioStreamPlayer2D = $BGM
 
+var scene = preload("res://scenes/starting_scene.tscn").instantiate()
+
 var x = 0
 func _ready() -> void:
 	option.visible = false
@@ -27,7 +29,7 @@ func _ready() -> void:
 
 func _on_play_pressed() -> void:
 	#bgm.stop()
-	get_tree().change_scene_to_file("res://scenes/tests/arena_2.tscn")
+	get_tree().root.add_child(scene)
 
 
 func _on_settings_pressed() -> void:
