@@ -48,8 +48,11 @@ func launch_sword():
 	proj.durability=durability
 	var mous_pos: Vector2 = _owner.get_global_mouse_position()
 	var damage = attributes.get_("projectile_damage") * pull_back_strength
+	var critical = check_critical()
+	if critical:
+		damage *= 1 + owner_attributes.get_("critical_damage_%")
 	var aim_direction: Vector2 = (mous_pos - proj.global_position).normalized()
-	proj.load_(_owner, aim_direction, 600.0 * pull_back_strength, randf_range(-1, 1), damage, 1.0)
+	proj.load_(_owner, aim_direction, 600.0 * pull_back_strength, randf_range(-1, 1), damage, 1.0,critical)
 	
 	is_charging = false
 	

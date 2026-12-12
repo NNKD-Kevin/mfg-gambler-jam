@@ -3,10 +3,11 @@
 [ext_resource type="Script" uid="uid://dwfj1yv0ev08a" path="res://scripts/lose_scenes/win_1.gd" id="1_iiocm"]
 [ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://assets/fonts/Pix32.ttf" id="2_4826q"]
 [ext_resource type="FontFile" uid="uid://dv1b3wslrbo68" path="res://assets/fonts/Pixelout Personal Use Only.ttf" id="3_5vxan"]
-[ext_resource type="AudioStream" uid="uid://x0fwijd53ajv" path="res://assets/wining sounds/mixkit-trumpet-fanfare-2293.mp3" id="4_5vxan"]
-[ext_resource type="AudioStream" uid="uid://brsqupvyv20su" path="res://assets/wining sounds/dragon-studio-ancient-war-drums-463214.mp3" id="5_4826q"]
-[ext_resource type="AudioStream" uid="uid://dk18iiyuju3h6" path="res://assets/wining sounds/mixkit-epic-orchestra-transition-2290.mp3" id="6_531e2"]
-[ext_resource type="AudioStream" uid="uid://8pbjd7wo60pb" path="res://assets/wining sounds/dragon-studio-crowd-cheer-and-applause-406644.mp3" id="7_4826q"]
+[ext_resource type="AudioStream" uid="uid://x0fwijd53ajv" path="res://assets/sounds/wining sounds/mixkit-trumpet-fanfare-2293.mp3" id="4_5vxan"]
+[ext_resource type="FontFile" uid="uid://bpisb66wtrckv" path="res://assets/fonts/Jersey15-Regular.ttf" id="4_531e2"]
+[ext_resource type="AudioStream" uid="uid://brsqupvyv20su" path="res://assets/sounds/wining sounds/dragon-studio-ancient-war-drums-463214.mp3" id="5_4826q"]
+[ext_resource type="AudioStream" uid="uid://dk18iiyuju3h6" path="res://assets/sounds/wining sounds/mixkit-epic-orchestra-transition-2290.mp3" id="6_531e2"]
+[ext_resource type="AudioStream" uid="uid://8pbjd7wo60pb" path="res://assets/sounds/wining sounds/dragon-studio-crowd-cheer-and-applause-406644.mp3" id="7_4826q"]
 
 [sub_resource type="Animation" id="Animation_o4tpo"]
 length = 0.001
@@ -369,12 +370,12 @@ wait_time = 3.5
 one_shot = true
 
 [node name="triumph" type="Label" parent="." unique_id=135793159]
-offset_left = 174.0
-offset_top = 134.0
-offset_right = 500.0
-offset_bottom = 165.0
+offset_left = 215.0
+offset_top = 132.0
+offset_right = 431.0
+offset_bottom = 163.0
 theme_override_colors/font_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
-theme_override_fonts/font = ExtResource("2_4826q")
+theme_override_fonts/font = ExtResource("4_531e2")
 theme_override_font_sizes/font_size = 30
 text = "Glory shines on you"
 

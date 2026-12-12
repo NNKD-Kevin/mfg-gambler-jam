@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cbwbr82hqpshx" path="res://assets/AncientRome/People/Emperor.png" id="1_0vjt2"]
 [ext_resource type="Script" uid="uid://b7olv2g4vnu6n" path="res://scripts/ending_scene.gd" id="1_u14vp"]
 [ext_resource type="Texture2D" uid="uid://c21o568rysexa" path="res://resources/player/art/player_idle.png" id="3_5cw1r"]
+[ext_resource type="FontFile" uid="uid://bpisb66wtrckv" path="res://assets/fonts/Jersey15-Regular.ttf" id="4_7678q"]
 [ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://assets/fonts/Pix32.ttf" id="4_agp5w"]
 [ext_resource type="Texture2D" uid="uid://663veg7d6l2v" path="res://assets/Freedom png.jpg" id="5_qar6k"]
 [ext_resource type="FontFile" uid="uid://dv1b3wslrbo68" path="res://assets/fonts/Pixelout Personal Use Only.ttf" id="6_5cw1r"]
@@ -472,7 +473,7 @@ offset_left = 8.0
 offset_top = 266.0
 offset_right = 629.0
 offset_bottom = 351.0
-theme_override_fonts/font = ExtResource("4_agp5w")
+theme_override_fonts/font = ExtResource("4_7678q")
 theme_override_styles/normal = SubResource("StyleBoxFlat_ejki1")
 
 [node name="Character" type="Label" parent="." unique_id=1925943374]
@@ -585,7 +586,7 @@ offset_top = 167.0
 offset_right = 607.0
 offset_bottom = 200.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("4_agp5w")
+theme_override_fonts/font = ExtResource("4_7678q")
 theme_override_font_sizes/font_size = 32
 text = "Angels from the sky flooded the arena"
 
@@ -600,7 +601,7 @@ offset_top = 171.0
 offset_right = 542.0
 offset_bottom = 204.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("4_agp5w")
+theme_override_fonts/font = ExtResource("4_7678q")
 theme_override_font_sizes/font_size = 32
 text = "You were escorted to heaven"
 
@@ -657,7 +658,7 @@ offset_top = 144.0
 offset_right = 565.0
 offset_bottom = 213.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("4_agp5w")
+theme_override_fonts/font = ExtResource("4_7678q")
 theme_override_font_sizes/font_size = 32
 text = "From the sands of the Colosseum
  to the lands beyond Rome"
@@ -675,7 +676,7 @@ offset_top = 152.0
 offset_right = 814.0
 offset_bottom = 221.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("4_agp5w")
+theme_override_fonts/font = ExtResource("4_7678q")
 theme_override_font_sizes/font_size = 32
 text = "From a life bound by chains to 
 a destiny written among the stars"
