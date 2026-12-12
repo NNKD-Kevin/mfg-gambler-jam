@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dh2spesu2ur6o"]
+
+[ext_resource type="Texture2D" uid="uid://663veg7d6l2v" path="res://assets/Freedom png.jpg" id="1_jbtpq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_spjts"]
+atlas = ExtResource("1_jbtpq")
+region = Rect2(0, 0, 600, 799)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1vivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_spjts")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Boss" type="CharacterBody2D" unique_id=1145573425]
+
+[node name="animatedsprite2d" type="AnimatedSprite2D" parent="." unique_id=142904482]
+sprite_frames = SubResource("SpriteFrames_1vivr")

@@ -21,7 +21,7 @@ var knockback_velocity: Vector2 = Vector2.ZERO
 var hit_tween: Tween
 var is_player=not is_in_group("ENEMY")
 const KNOCKBACK_FRICTION: float = 1200.0
-
+var cycle=0
 func _ready() -> void:
 	_on_ready()
 	is_player=not is_in_group("ENEMY")
@@ -36,6 +36,7 @@ func _on_ready() -> void:
 	process_physics_priority = 10
 	load_stats()
 	health = attributes.get_("max_health") if attributes.get_("max_health") != 0.0 else 100.0
+	#health+=cycle*5
 	speed = attributes.get_("speed") if attributes.get_("speed") != 0.0 else 100.0
 	equip_weapon(s_weapon)
 	hurtbox.hurt.connect(_on_hurt)
@@ -72,6 +73,7 @@ func _process(delta: float) -> void:
 	_on_process(delta)
 	if is_player:
 		Global.player_health=health
+	cycle+=delta
 func _physics_process(delta: float) -> void:
 	_on_physics_process(delta)
 
@@ -96,6 +98,9 @@ func _on_physics_process(_delta: float) -> void:
 		if health <= 0.0:
 			if is_in_group("ENEMY"):
 				Global.enemy_count-=1
+				if int(cycle)>Global.cycle_max:
+					Global.cycle_max=int(cycle)
+					print(Global.cycle_max)
 				queue_free()
 				return
 			else:

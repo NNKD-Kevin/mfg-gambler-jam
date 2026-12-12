@@ -196,6 +196,5 @@ cooldown_timer = NodePath("../../Dash Timer")
 position = Vector2(392, -113)
 stream = ExtResource("12_ac267")
 volume_db = 5.0
-bus = &"SFX"
 
 [connection signal="timeout" from="Dash Timer" to="State Machine/Running" method="_on_dash_timer_timeout"]
