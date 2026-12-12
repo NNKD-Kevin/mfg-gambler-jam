@@ -5,7 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://cu0b5v7brx8k5" path="res://resources/player/Player.tscn" id="2_ucrt7"]
 [ext_resource type="Texture2D" uid="uid://c0rsbx2nfcnqb" path="res://assets/d712635c-c5ef-4332-b1a4-f3af351792ce.jpg" id="3_vki4p"]
 [ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://assets/fonts/Pix32.ttf" id="5_2yl3n"]
-[ext_resource type="Texture2D" uid="uid://c21o568rysexa" path="res://resources/player/art/player_idle.png" id="5_4unou"]
+[ext_resource type="Texture2D" uid="uid://c28h6lmos6xp3" path="res://assets/UI elements/potions.png" id="5_a3h56"]
+[ext_resource type="Texture2D" uid="uid://c5euldvywr1da" path="res://assets/UI elements/weight.png" id="6_eym4k"]
+[ext_resource type="Texture2D" uid="uid://b268c3pbjcnrk" path="res://assets/UI elements/player_icon.png" id="7_op1tb"]
+[ext_resource type="Texture2D" uid="uid://dkingdfl7inkl" path="res://assets/UI elements/player_hp.png" id="8_lrc7h"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rv1k2"]
 texture = ExtResource("1_bbtl2")
@@ -1048,18 +1051,6 @@ border_width_right = 5
 border_width_bottom = 5
 border_color = Color(0.57505614, 0.31983522, 5.7756904e-07, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8vrlf"]
-bg_color = Color(1, 0.8509804, 0.6901961, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.5126681, 0.2110362, 0, 1)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1vivr"]
-atlas = ExtResource("5_4unou")
-region = Rect2(6.382716, 6.286419, 17.698765, 18.172842)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vivr"]
 bg_color = Color(0, 1, 0, 1)
 
@@ -1141,6 +1132,13 @@ theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 10
 text = "Moonwalk"
 
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Potions/Potion1" unique_id=342668749]
+position = Vector2(47, 50)
+scale = Vector2(2, 2)
+texture = ExtResource("5_a3h56")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
 [node name="Potion2" type="Button" parent="CanvasLayer/Potions" unique_id=1937646351]
 layout_mode = 0
 offset_left = 136.0
@@ -1178,6 +1176,13 @@ theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 10
 text = "Moonwalk"
 
+[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer/Potions/Potion2" unique_id=224371194]
+position = Vector2(46, 49)
+scale = Vector2(2, 2)
+texture = ExtResource("5_a3h56")
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 32)
+
 [node name="Potion3" type="Button" parent="CanvasLayer/Potions" unique_id=1771510089]
 layout_mode = 0
 offset_left = 252.0
@@ -1214,6 +1219,13 @@ offset_bottom = 58.0
 theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 12
 text = "+30 HP"
+
+[node name="Sprite2D3" type="Sprite2D" parent="CanvasLayer/Potions/Potion3" unique_id=708862728]
+position = Vector2(47, 48)
+scale = Vector2(2, 2)
+texture = ExtResource("5_a3h56")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
 
 [node name="Water" type="Button" parent="CanvasLayer/Potions" unique_id=1434990454]
 layout_mode = 0
@@ -1255,8 +1267,14 @@ theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 12
 text = "+0 HP"
 
+[node name="Sprite2D4" type="Sprite2D" parent="CanvasLayer/Potions/Water" unique_id=1740476658]
+position = Vector2(47, 47)
+scale = Vector2(2, 2)
+texture = ExtResource("5_a3h56")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
 [node name="Training" type="Panel" parent="CanvasLayer" unique_id=818763020]
-visible = false
 offset_left = 85.0
 offset_top = 56.0
 offset_right = 560.0
@@ -1289,6 +1307,11 @@ theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 12
 text = "Training 1"
 
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Training/Train1" unique_id=1279577079]
+position = Vector2(46, 46)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("6_eym4k")
+
 [node name="Train2" type="Button" parent="CanvasLayer/Training" unique_id=1912240359]
 layout_mode = 0
 offset_left = 190.0
@@ -1305,6 +1328,11 @@ offset_bottom = 5.0
 theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 12
 text = "Training 2"
+
+[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer/Training/Train2" unique_id=1033026016]
+position = Vector2(45.999985, 46)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("6_eym4k")
 
 [node name="Train3" type="Button" parent="CanvasLayer/Training" unique_id=153976775]
 layout_mode = 0
@@ -1323,25 +1351,35 @@ theme_override_fonts/font = ExtResource("5_2yl3n")
 theme_override_font_sizes/font_size = 12
 text = "Training 3"
 
+[node name="Sprite2D3" type="Sprite2D" parent="CanvasLayer/Training/Train3" unique_id=839673131]
+position = Vector2(45.999985, 42)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("6_eym4k")
+
 [node name="Stats" type="Panel" parent="CanvasLayer" unique_id=307336222]
-offset_left = 8.0
-offset_top = 290.0
-offset_right = 62.0
+offset_left = 14.0
+offset_top = 299.0
+offset_right = 68.0
 offset_bottom = 351.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_8vrlf")
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Stats" unique_id=1658211146]
-position = Vector2(25, 36)
-scale = Vector2(2.5588236, 2.5555556)
-texture = SubResource("AtlasTexture_1vivr")
+position = Vector2(29, 23)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("7_op1tb")
+
+[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer/Stats" unique_id=555147939]
+position = Vector2(106, 40)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("8_lrc7h")
 
 [node name="HealthBar" type="ProgressBar" parent="CanvasLayer/Stats" unique_id=370071439]
 layout_mode = 0
-offset_left = 58.0
-offset_top = 34.0
-offset_right = 154.0
-offset_bottom = 62.0
+offset_left = 76.0
+offset_top = 35.0
+offset_right = 136.0
+offset_bottom = 42.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 1
 theme_override_styles/fill = SubResource("StyleBoxFlat_1vivr")
 value = 100.0
 
