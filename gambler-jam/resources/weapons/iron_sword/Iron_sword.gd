@@ -30,7 +30,7 @@ func charge_projectile(delta: float):
 			is_charging = true
 			anim_player.play("pull_back")
 		
-	pull_back_strength = min(pull_back_strength + delta * (2+owner_attributes.get_("throw_damage")), 1.0)
+	pull_back_strength = min(pull_back_strength + delta * 2, 1.0)
 
 	
 func launch_sword():
@@ -48,7 +48,7 @@ func launch_sword():
 	proj.global_position = hitbox.global_position
 	proj.durability=durability
 	var mous_pos: Vector2 = _owner.get_global_mouse_position()
-	var damage = attributes.get_("projectile_damage") * pull_back_strength
+	var damage = (attributes.get_("projectile_damage")+owner_attributes.get_("throw_damage")) * pull_back_strength
 	var critical = check_critical()
 	if critical:
 		damage *= 1 + owner_attributes.get_("critical_damage_%")
