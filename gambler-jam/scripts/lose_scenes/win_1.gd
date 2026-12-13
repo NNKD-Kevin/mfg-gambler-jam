@@ -115,4 +115,5 @@ func _on_button_pressed() -> void:
 	Global.enemy_list=[]
 	Global.wave=1
 	Global.weapon_num=0
-	Global.max_cycle=0
+	Global.cycle_max=0
+	Global.affect_by_long_range=true

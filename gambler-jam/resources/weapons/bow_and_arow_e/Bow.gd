@@ -32,7 +32,8 @@ func shoot():
 		critical = check_critical()
 		if critical:
 			damage *= 1 + owner_attributes.get_("critical_damage_%")
-
+	if not Global.affect_by_long_range:
+		damage=0
 	else:
 		aim_direction = Vector2.RIGHT.rotated(global_rotation)
 

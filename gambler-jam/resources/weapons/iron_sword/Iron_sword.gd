@@ -52,6 +52,8 @@ func launch_sword():
 	var critical = check_critical()
 	if critical:
 		damage *= 1 + owner_attributes.get_("critical_damage_%")
+	if not Global.affect_by_long_range:
+		damage=0
 	var aim_direction: Vector2 = (mous_pos - proj.global_position).normalized()
 	proj.load_(_owner, aim_direction, 600.0 * pull_back_strength, randf_range(-1, 1), damage, 1.0,critical)
 	
