@@ -24,7 +24,7 @@ extends Node2D
 @onready var panel: Panel = $Panel
 @onready var chain: Label = $Chain
 @onready var color_rect_2: ColorRect = $ColorRect2
-@onready var tile_map: TileMap = $TileMap
+@onready var clouds: Sprite2D = $Clouds
 
 #timers
 @onready var timer_1: Timer = $Timers/Timer1
