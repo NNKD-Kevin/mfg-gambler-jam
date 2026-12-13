@@ -1,5 +1,7 @@
 extends Entity
 @onready var skill_cooldown_timer: Timer = $skill_cooldown
+@export var target: CharacterBody2D
+@export var lightning_scene: PackedScene
 
 var skill_cooldown=30
 var oppurtunity=0
@@ -13,6 +15,8 @@ var current_weapon=null
 var skill_choose=0
 var number_of_skill=3
 
+var timer = 3.0
+
 func load_stats() -> void:
 	super()
 	attributes.set_("speed", own_speed)
@@ -25,6 +29,14 @@ func load_stats() -> void:
 	oppurtunity+=randi_range(0,2)
 	skill_cooldown_timer.wait_time=skill_cooldown
 
+func summon_lightnining():
+	var target_pos = target.global_position
+	var lightning: Node2D = lightning_scene.instantiate()
+	lightning._owner = self
+	get_tree().current_scene.add_child(lightning)
+	lightning.global_position = target_pos
+	timer = 3.0
+
 func _on_physics_process(_delta: float) -> void:
 	if skill_choose!=0:
 		skill_choose=0
@@ -34,12 +46,10 @@ func _on_physics_process(_delta: float) -> void:
 		Global.affect_by_long_range=false
 	else:
 		Global.affect_by_long_range=true
-func equip_weapon(resource: Item_resource) -> void:
-	pass
-func apply_knockback(direction: Vector2, force: float) -> void:
-	pass
-func apply_stun(duration: float) -> void:
-	pass
+	
+	timer -= _delta
+	if timer <= 0.0:
+		summon_lightnining()
 
 func _on_skill_cooldown_timeout() -> void:
 	skill_choose=randi_range(1,number_of_skill+1)
