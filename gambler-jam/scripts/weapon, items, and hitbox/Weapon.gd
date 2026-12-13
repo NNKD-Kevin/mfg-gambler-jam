@@ -44,16 +44,14 @@ func request_attack():
 		is_attack_queued = true
 
 func attack():
-	if is_owned_by_ai:
-		is_attack_queued = false
-		is_attacking = true
-		
-		hurtbox_hit.clear()
-		
-		anim_player.play(anim_names[0])
-		if not is_owned_by_ai: 
-			durability-=1
-			Global.player_weapon_durability-=1
+	is_attack_queued = false
+	is_attacking = true
+	
+	hurtbox_hit.clear()
+	anim_player.play(anim_names[0])
+	if not is_owned_by_ai: 
+		durability-=1
+		Global.player_weapon_durability-=1
 		if durability==0 and not is_owned_by_ai:
 			_owner.equip_weapon(null)
 			Global.weapon_num-=1
