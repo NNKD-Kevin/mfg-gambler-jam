@@ -1136,6 +1136,7 @@ autostart = true
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=491449944]
 
 [node name="Potions" type="Panel" parent="CanvasLayer" unique_id=362712331]
+visible = false
 offset_left = 82.5
 offset_top = 60.0
 offset_right = 557.5
@@ -1294,7 +1295,6 @@ region_enabled = true
 region_rect = Rect2(96, 0, 32, 32)
 
 [node name="Training" type="Panel" parent="CanvasLayer" unique_id=818763020]
-visible = false
 offset_left = 141.0
 offset_top = 56.0
 offset_right = 501.0
@@ -1327,7 +1327,7 @@ layout_mode = 0
 offset_top = -20.0
 offset_right = 100.0
 theme_override_fonts/font = ExtResource("4_a3h56")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 15
 text = "Training 1"
 horizontal_alignment = 1
 
@@ -1346,7 +1346,7 @@ layout_mode = 0
 offset_top = -20.0
 offset_right = 100.0
 theme_override_fonts/font = ExtResource("4_a3h56")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 15
 text = "Training 2"
 horizontal_alignment = 1
 
@@ -1365,7 +1365,7 @@ layout_mode = 0
 offset_top = -20.0
 offset_right = 100.0
 theme_override_fonts/font = ExtResource("4_a3h56")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 15
 text = "Training 3"
 horizontal_alignment = 1
 
