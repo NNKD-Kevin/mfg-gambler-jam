@@ -47,6 +47,7 @@ extends Node2D
 @onready var boss_music: AudioStreamPlayer2D = $Music/BossMusic
 @onready var button_sound: AudioStreamPlayer2D = $SFX/ButtonSound
 @onready var color_filter: ColorRect = $CanvasLayer2/ColorFilter
+@onready var stamina_bar: ProgressBar = $CanvasLayer/Stats/StaminaBar
 
 var weapon=preload("res://scenes/items/Ground_item.tscn")
 var sword_res=preload("res://resources/weapons/iron_sword/Iron_sword.tres")
@@ -93,6 +94,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	color_filter.visible=Data.DEBUFFS['colorblind']['state']
 	health_value.text=str(int(Global.player_health))
+	stamina_bar.value=Global.stamina
 	health_bar.value=Global.player_health
 	match phase:
 		"fighting":

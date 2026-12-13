@@ -1106,6 +1106,9 @@ border_color = Color(0.57505614, 0.31983522, 5.7756904e-07, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vivr"]
 bg_color = Color(0, 1, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0lgxn"]
+bg_color = Color(1, 0.5686275, 0, 1)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8vrlf"]
 shader = ExtResource("9_a27q1")
 shader_parameter/mode = 1
@@ -1460,6 +1463,19 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_1vivr")
 value = 100.0
 show_percentage = false
 
+[node name="StaminaBar" type="ProgressBar" parent="CanvasLayer/Stats" unique_id=631216055]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 42.0
+offset_right = 199.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 3
+theme_override_styles/fill = SubResource("StyleBoxFlat_0lgxn")
+max_value = 5.0
+value = 5.0
+show_percentage = false
+
 [node name="HealthValue" type="Label" parent="CanvasLayer/Stats" unique_id=580798193]
 layout_mode = 0
 offset_left = 74.0
@@ -1538,7 +1554,7 @@ bus = &"SFX"
 
 [node name="AxeClash" type="AudioStreamPlayer2D" parent="SFX" unique_id=1603250264]
 stream = ExtResource("19_0lgxn")
-volume_db = -5.0
+volume_db = -10.0
 
 [node name="Music" type="Node" parent="." unique_id=665889491]
 
