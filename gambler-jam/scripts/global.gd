@@ -31,4 +31,4 @@ var enemy_list={
 
 
 func _process(delta: float) -> void:
-	stamina=min(5,stamina+delta)
+	stamina=min(5,stamina+0.5*delta)
