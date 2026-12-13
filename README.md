@@ -5,11 +5,24 @@
 # **I. What is this project about**
 - This is an awesome project made by the 5 of us! Vinh, Lam, Duy, Thang and Tuon. This is a game made in order to submit for the mfg-gambler jam on itch.io and jam game on hack club! It is a 2D gladiator game about a prisoner who are forced to fight for his freedom!
 
+# **II. Controls
+
+<img width="920" height="530" alt="image" src="https://github.com/user-attachments/assets/5e2fbfc6-7a30-4a4d-b5c8-3783d9f5a45a" />
+
+- WASD to Move
+- E to Pick up items
+- Q to Drop items
+- Space to Dash
+- Left-Click to Attack
+- Right-Click to charge, throw
+- You aim by point the cursor around
+
+
 # **III.Features**
 - A 2D battleground game. Using weapons lying on the ground, your warrior have to fight of waves of the king's army in order to survive. Each weapons have different abilities and features
 - Weapons and its features:
   - Sword: The most basic weapons. When swung, deal a constant damage to whatever it touches. The weapon can be thrown which deals significantly more damage than the swing.
-  - Spear: The longer you hold the weapon, the more damage it deals. The weapon can also be thrown which deals even more damage
+  - Spear: The longer you hold the weapon (by holding Left-Click), the more damage it deals. The weapon can also be thrown which deals even more damage
   - Mace: The weapon is slow to cast, but when slammed onto the floor, it creates a small shockwave that damages people around it, cannot be thrown and have higher damage than the two other melee weapons
   - Bow: You shoot arrows from it! The longer you draw the bow, the more the damage it deals!
 - Each weapon have it's own durability, it will break at some point! The weapon will wear down faster if you throw them!
@@ -29,8 +42,13 @@
 
 <img width="637" height="352" alt="image" src="https://github.com/user-attachments/assets/3274de09-5300-4380-852b-fe76b3319be6" />
 
+- At some point during the game, your health will be drained, after each waves, the king will grant you a potion, with some side-effect which will make your game harder, in return, you will be healed.
+- You can choose not to take any debuff or potion by choosing to drink water, which will do absolutely nothing
 
+<img width="809" height="431" alt="image" src="https://github.com/user-attachments/assets/84f4f9a1-55ec-4d86-8ce6-81094d7d84cd" />
 
+- One each of the soilder wheel, there will be a wheel which spins periodically. When spun, the soilder will get more dangerous.
+- Once the wheel hits 11, the soldier will transform into Zeus and attack you fiercely.
 
 
 
