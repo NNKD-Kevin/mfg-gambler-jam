@@ -1138,7 +1138,7 @@ position = Vector2(0, 2000)
 scale = Vector2(1.2, 1.2)
 
 [node name="Spawning_Smoothener" type="Timer" parent="." unique_id=1485192977]
-wait_time = 0.5
+wait_time = 0.009999999999999998
 autostart = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=491449944]

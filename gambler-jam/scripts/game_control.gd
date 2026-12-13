@@ -139,7 +139,7 @@ func _on_spawning_smoothener_timeout() -> void:
 		if num==len(enemy_list):
 			spawning=false
 			num=0
-			var a=list_new_enemy.pick_random()
+			var a=list_new_enemy.filter(func(e): return is_instance_valid(e)).pick_random()
 			a.cycle=Global.cycle_max
 			list_new_enemy=[]
 		queue_redraw()
