@@ -28,7 +28,7 @@ func _ready() -> void:
 	if is_player:
 		Global.add_health.connect(_add_health)
 func _add_health(value:int):
-	health+=value
+	health=min(100,health+value)
 func plus_health(value:int):
 	health+=value
 func _on_ready() -> void:
@@ -107,6 +107,7 @@ func _on_physics_process(_delta: float) -> void:
 				queue_free()
 				return
 			else:
+				queue_free()
 				if not Global.lose:
 					Global.losing.emit()
 			

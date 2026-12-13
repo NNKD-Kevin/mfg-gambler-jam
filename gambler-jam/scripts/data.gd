@@ -10,7 +10,8 @@ var DEBUFFS={
 	'gambling':{"state":false,"value":60,"name":"Gambling","description":"Receive a random debuff"},
 	'slippery_hands':{"state":false,'value':25,'name':"Slippery Hands",'description':"Every 10 seconds,\n there is 25% chance\n for you to drop wepons"},
 	'bad_aim':{'state':false,'value':35,'name':'Bad Aim','description':'Your ranged attacks \n may be tilted'},
-	'nauseous':{'state':false,'value':40,'name':'Nauseous','description':'Cannot walk straight'}
+	'nauseous':{'state':false,'value':40,'name':'Nauseous','description':'Cannot walk straight'},
+	'colorblind':{'state':true,'value':15,'name':'Colorblind','description':'The world looks...\n less beautiful ?'}
 }
 
 var BUFFS={
