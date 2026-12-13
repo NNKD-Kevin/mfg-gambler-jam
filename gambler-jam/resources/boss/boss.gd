@@ -10,6 +10,8 @@ var own_critical_chance= 5.0
 var own_critical_damage_percent=0.5
 var durability=20
 var current_weapon=null
+var skill_choose=0
+var number_of_skill=3
 
 func load_stats() -> void:
 	super()
@@ -24,11 +26,20 @@ func load_stats() -> void:
 	skill_cooldown_timer.wait_time=skill_cooldown
 
 func _on_physics_process(_delta: float) -> void:
-	pass
-
+	if skill_choose!=0:
+		skill_choose=0
+		if skill_choose==1:
+			pass 
+	if health<=own_max_health*0.5:
+		Global.affect_by_long_range=false
+	else:
+		Global.affect_by_long_range=true
 func equip_weapon(resource: Item_resource) -> void:
 	pass
 func apply_knockback(direction: Vector2, force: float) -> void:
 	pass
 func apply_stun(duration: float) -> void:
 	pass
+
+func _on_skill_cooldown_timeout() -> void:
+	skill_choose=randi_range(1,number_of_skill+1)

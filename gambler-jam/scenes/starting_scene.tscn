@@ -635,6 +635,8 @@ frame_progress = 0.72606343
 [node name="Soilder" type="AnimatedSprite2D" parent="." unique_id=722515796]
 position = Vector2(340, 193)
 sprite_frames = SubResource("SpriteFrames_iqkd1")
+autoplay = "default"
+frame_progress = 0.6627146
 flip_h = true
 
 [node name="Soilder_a" type="AnimationPlayer" parent="Soilder" unique_id=25633081]

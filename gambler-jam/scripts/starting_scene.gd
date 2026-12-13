@@ -194,10 +194,10 @@ func _on_timer_14_timeout() -> void:
 	timer_15.start()
 
 func _on_timer_15_timeout() -> void:
-	$Dialogue.add_theme_font_size_override("font_size", 16)
+	$Dialogue.add_theme_font_size_override("font_size", 20)
 	$Dialogue.text = ""
-	MSG = " Entertainment, of course! Your task is simple: survive for as long as you can. After each wave, the
-	 King shall grant you a potion to aid your survival."
+	MSG = " Entertainment, of course! Your task is simple: survive for as long as you can.
+	 After each wave, the King shall grant you a potion to aid your survival."
 	$Character.text = " Guard"
 	speak()
 	timer_16.start()
@@ -211,10 +211,10 @@ func _on_timer_16_timeout() -> void:
 	timer_17.start()
 
 func _on_timer_17_timeout() -> void:
-	$Dialogue.add_theme_font_size_override("font_size", 16)
+	$Dialogue.add_theme_font_size_override("font_size", 20)
 	$Dialogue.text = ""
-	MSG = " Don't be fooled. Every potion heals you, but also have some terrible side-effects that you have to 
-	 endure"
+	MSG = " Don't be fooled. Every potion heals you, but also have some terrible 
+	 side-effects that you have to endure"
 	$Character.text = " Guard"
 	speak()
 	timer_18.start()
@@ -228,10 +228,10 @@ func _on_timer_18_timeout() -> void:
 	timer_19.start()
 
 func _on_timer_19_timeout() -> void:
-	$Dialogue.add_theme_font_size_override("font_size", 16)
+	$Dialogue.add_theme_font_size_override("font_size", 20)
 	$Dialogue.text = ""
-	MSG = " The King's way of measuring danger. The further they turn, the deadlier the fighter. Keep an eye on
-	 them, unless you fancy an early grave!"
+	MSG = " The King's way of measuring danger. The further they turn, the deadlier the
+	 fighter. Keep an eye on them, unless you fancy an early grave!"
 	$Character.text = " Guard"
 	speak()
 	timer_20.start()

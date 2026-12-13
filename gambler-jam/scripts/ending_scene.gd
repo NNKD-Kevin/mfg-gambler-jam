@@ -93,7 +93,7 @@ func _on_timer_13_timeout() -> void:
 	dialogue.visible = true
 	character.visible = true
 	emperor_a.play("enlarge")
-	$Character.text = " God"
+	$Character.text = " Athena"
 	
 	MSG = " Mortal... step forward. You stand before the heavens, having accomplished what no man has ever
 	 dared."
@@ -116,7 +116,7 @@ func _on_timer_1_timeout() -> void:
 func _on_timer_2_timeout() -> void:
 	emperor_a.play("enlarge")
 	slave_a.play("diminish")
-	$Character.text = " God"
+	$Character.text = " Athena"
 	$Dialogue.text = ""
 	MSG = " Merely? You challenged Zeus himself in the Colosseum and emerged victorious! Even the heavens
 	 trembled at your strength!"
@@ -135,7 +135,7 @@ func _on_timer_3_timeout() -> void:
 func _on_timer_4_timeout() -> void:
 	emperor_a.play("enlarge")
 	slave_a.play("diminish")
-	$Character.text = " God"
+	$Character.text = " Athena"
 	$Dialogue.text = ""
 	MSG = " Hahaha! Such courage deserves a reward beyond mortal dreams."
 	speak()
@@ -155,7 +155,7 @@ func _on_timer_5_timeout() -> void:
 func _on_timer_6_timeout() -> void:
 	emperor_a.play("enlarge")
 	slave_a.play("diminish")
-	$Character.text = " God"
+	$Character.text = " Athena"
 	$Dialogue.text = ""
 	MSG = " Gold, enough to last you a lifetime, and a vast piece of land beyond the borders of Rome."
 	speak()
@@ -173,7 +173,7 @@ func _on_timer_7_timeout() -> void:
 func _on_timer_8_timeout() -> void:
 	emperor_a.play("enlarge")
 	slave_a.play("diminish")
-	$Character.text = " God"
+	$Character.text = " Athena"
 	$Dialogue.text = ""
 	MSG = " Indeed! There, you shall build a home, cultivate the earth, and live free from chains and masters."
 	speak()
@@ -193,7 +193,7 @@ func _on_timer_9_timeout() -> void:
 func _on_timer_10_timeout() -> void:
 	emperor_a.play("enlarge")
 	slave_a.play("diminish")
-	$Character.text = " God"
+	$Character.text = " Athena"
 	$Dialogue.text = ""
 	MSG = " Then let your new life speak for you. Go forth, champion. Your days of suffering are over!"
 	speak()
@@ -211,7 +211,7 @@ func _on_timer_11_timeout() -> void:
 func _on_timer_12_timeout() -> void:
 	emperor_a.play("enlarge")
 	slave_a.play("diminish")
-	$Character.text = " God"
+	$Character.text = " Athena"
 	$Dialogue.text = ""
 	MSG = " Remember, mortal. You were once a slave, but now you are the master of your own destiny!"
 	speak()
