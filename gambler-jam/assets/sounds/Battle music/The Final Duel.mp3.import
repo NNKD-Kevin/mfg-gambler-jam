@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d4aog37r0oxut"
+path="res://.godot/imported/The Final Duel.mp3-15f50c2711f58a64da841c29eb908d89.mp3str"
+
+[deps]
+
+source_file="res://assets/sounds/Battle music/The Final Duel.mp3"
+dest_files=["res://.godot/imported/The Final Duel.mp3-15f50c2711f58a64da841c29eb908d89.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

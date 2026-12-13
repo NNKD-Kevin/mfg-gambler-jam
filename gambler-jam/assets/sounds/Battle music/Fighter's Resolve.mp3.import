@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b5cje1riw0poe"
+path="res://.godot/imported/Fighter's Resolve.mp3-72ddbcfae8fdff901d864729d0bc82ac.mp3str"
+
+[deps]
+
+source_file="res://assets/sounds/Battle music/Fighter's Resolve.mp3"
+dest_files=["res://.godot/imported/Fighter's Resolve.mp3-72ddbcfae8fdff901d864729d0bc82ac.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

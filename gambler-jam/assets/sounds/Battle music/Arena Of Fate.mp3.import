@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://jf2cbbt5dl5d"
+path="res://.godot/imported/Arena Of Fate.mp3-734926d7b78640d347dd0d5cae9cb8f7.mp3str"
+
+[deps]
+
+source_file="res://assets/sounds/Battle music/Arena Of Fate.mp3"
+dest_files=["res://.godot/imported/Arena Of Fate.mp3-734926d7b78640d347dd0d5cae9cb8f7.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

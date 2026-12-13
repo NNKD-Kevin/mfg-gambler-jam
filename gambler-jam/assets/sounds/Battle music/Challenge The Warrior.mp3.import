@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ds0vy5gc4grgl"
+path="res://.godot/imported/Challenge The Warrior.mp3-99154fcb26c6ba0cb9f66920d65b4610.mp3str"
+
+[deps]
+
+source_file="res://assets/sounds/Battle music/Challenge The Warrior.mp3"
+dest_files=["res://.godot/imported/Challenge The Warrior.mp3-99154fcb26c6ba0cb9f66920d65b4610.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4
