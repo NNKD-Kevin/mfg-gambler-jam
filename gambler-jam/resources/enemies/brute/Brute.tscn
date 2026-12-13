@@ -2,15 +2,12 @@
 
 [ext_resource type="Script" uid="uid://v0byk2hp6x0o" path="res://resources/enemies/brute/Brute.gd" id="1_hakyl"]
 [ext_resource type="Resource" uid="uid://bhx1vjospftwx" path="res://resources/weapons/mayan/Mayan.tres" id="2_tmyhh"]
-[ext_resource type="Texture2D" path="res://resources/enemies/brute/art/ogre_idle_anim_f0.png" id="3_2dvv6"]
 [ext_resource type="Texture2D" uid="uid://dr6t0ilprnnl7" path="res://assets/shadow.png" id="3_tmyhh"]
-[ext_resource type="Texture2D" path="res://resources/enemies/brute/art/ogre_idle_anim_f1.png" id="4_r640q"]
-[ext_resource type="Texture2D" path="res://resources/enemies/brute/art/ogre_idle_anim_f2.png" id="5_bhsxj"]
-[ext_resource type="Texture2D" path="res://resources/enemies/brute/art/ogre_idle_anim_f3.png" id="6_px5lf"]
+[ext_resource type="Texture2D" uid="uid://cptmolbp4yd6" path="res://assets/UI elements/laurel-crown.png" id="8_1w1fq"]
 [ext_resource type="Texture2D" uid="uid://bm5nfrmbqpbfv" path="res://resources/enemies/brute/art/brute_running.png" id="8_feik1"]
+[ext_resource type="FontFile" uid="uid://ddjb85c8bxosv" path="res://assets/fonts/mac's Extended Minecraft.ttf" id="9_pd2op"]
 [ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="11_05cmv"]
 [ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="12_h2lsi"]
-[ext_resource type="Texture2D" uid="uid://dmx3po2ok08dq" path="res://assets/AncientRome/Misc/Gear.png" id="12_xe4nt"]
 [ext_resource type="Script" uid="uid://56tqykcd0dp3" path="res://resources/enemies/brute/states/Chasing.gd" id="13_3c5ds"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xe4nt"]
@@ -33,16 +30,16 @@ region = Rect2(96, 0, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_2dvv6")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_r640q")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_bhsxj")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_px5lf")
+"texture": null
 }],
 "loop": 1,
 "name": &"idle",
@@ -74,9 +71,6 @@ size = Vector2(15, 22)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_13qdw"]
 radius = 20.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_r640q"]
-atlas = ExtResource("12_xe4nt")
 
 [node name="Brute" type="CharacterBody2D" unique_id=749678852 node_paths=PackedStringArray("hurtbox", "animated_sprite", "state_machine", "weapon_holder") groups=["ENEMY"]]
 script = ExtResource("1_hakyl")
@@ -129,14 +123,15 @@ personal_space = NodePath("../../personal_space")
 
 [node name="cycle" type="Sprite2D" parent="." unique_id=1964577396]
 position = Vector2(0, -20)
-scale = Vector2(0.25, 0.25)
-texture = SubResource("AtlasTexture_r640q")
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("8_1w1fq")
 
 [node name="Label" type="Label" parent="." unique_id=2112112928]
 offset_left = -6.0
-offset_top = -32.0
+offset_top = -33.0
 offset_right = 7.0
-offset_bottom = -23.0
-theme_override_font_sizes/font_size = 6
+offset_bottom = -24.0
+theme_override_fonts/font = ExtResource("9_pd2op")
+theme_override_font_sizes/font_size = 8
 text = "0"
 horizontal_alignment = 1
