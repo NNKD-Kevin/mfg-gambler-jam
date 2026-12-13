@@ -21,7 +21,7 @@ func _process(delta: float) -> void:
 		if Input.is_action_pressed("right_c"):
 			charge_projectile(delta)
 		elif is_charging:
-			launch_sword()
+			launch_axe()
 		elif Input.is_action_just_pressed("left_c"):
 			request_attack()
 
@@ -34,11 +34,14 @@ func charge_projectile(delta: float):
 	if !is_charging:
 			is_charging = true
 			anim_player.play("pull_back")
-		
-	pull_back_strength = min(pull_back_strength + delta * 2, 1.0)
+	
+	if not is_owned_by_ai:
+		pull_back_strength = min(pull_back_strength + delta * 2, 1.0)
+	else:
+		pull_back_strength = min(pull_back_strength + delta * 0.4, 1.0)
 
 	
-func launch_sword():
+func launch_axe():
 	if not is_owned_by_ai: 
 		durability-=5
 		print(durability)
