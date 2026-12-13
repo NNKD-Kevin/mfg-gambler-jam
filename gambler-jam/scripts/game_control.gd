@@ -30,14 +30,17 @@ extends Node2D
 @onready var health_bar: ProgressBar = $CanvasLayer/Stats/HealthBar
 @onready var description: Node2D = $CanvasLayer/description
 @onready var health_value: Label = $CanvasLayer/Stats/HealthValue
-@onready var war_drum: AudioStreamPlayer2D = $Music/WarDrum
-@onready var crowd_cheering: AudioStreamPlayer2D = $Music/CrowdCheering
-@onready var potion_popping: AudioStreamPlayer2D = $Music/Potion_Popping
-@onready var sword_clash: AudioStreamPlayer2D = $Music/SwordClash
-@onready var mace_clash: AudioStreamPlayer2D = $Music/MaceClash
-@onready var spear_clash: AudioStreamPlayer2D = $Music/SpearClash
-@onready var bow_pull: AudioStreamPlayer2D = $Music/BowPull
-@onready var dash: AudioStreamPlayer2D = $Music/Dash
+@onready var war_drum: AudioStreamPlayer2D = $SFX/WarDrum
+@onready var crowd_cheering: AudioStreamPlayer2D = $SFX/CrowdCheering
+@onready var potion_popping: AudioStreamPlayer2D = $SFX/Potion_Popping
+@onready var sword_clash: AudioStreamPlayer2D = $SFX/SwordClash
+@onready var mace_clash: AudioStreamPlayer2D = $SFX/MaceClash
+@onready var spear_clash: AudioStreamPlayer2D = $SFX/SpearClash
+@onready var bow_pull: AudioStreamPlayer2D = $SFX/BowPull
+@onready var dash: AudioStreamPlayer2D = $SFX/Dash
+@onready var bgm_1: AudioStreamPlayer2D = $Music/BGM1
+@onready var boss_music: AudioStreamPlayer2D = $Music/BossMusic
+@onready var button_sound: AudioStreamPlayer2D = $SFX/ButtonSound
 
 var weapon=preload("res://scenes/items/Ground_item.tscn")
 var sword_res=preload("res://resources/weapons/iron_sword/Iron_sword.tres")
@@ -64,6 +67,7 @@ var potion_choices=[]
 var durability=20
 var list_new_enemy=[]
 func _ready() -> void:
+	bgm_1.play()
 	Global.sword_sound.connect(func():sword_clash.play())
 	Global.mace_sound.connect(func():mace_clash.play())
 	Global.losing.connect(func():lose_scene())
@@ -158,6 +162,7 @@ func load_potions():
 		descriptions[i].global_position.x=potion_labels[i].global_position.x
 	descriptions[3].text='Hydrate'+'\n'+'Can only take if'+'\n'+'health is morethan 15%'
 func choose_potion(index):
+	button_sound.play()
 	potion_choices[index]["state"]=true
 	if potion_choices[index]['name']=='Gambling':
 		var available=[]
@@ -185,6 +190,7 @@ func load_trains():
 		descriptions[i].text=training_choices[i]['description']
 		descriptions[i].global_position.x=train_labels[i].global_position.x
 func choose_train(index):
+	button_sound.play()
 	var type=training_choices[index]["type"]
 	if type=='effect':
 		training_choices[index]["state"]=true
