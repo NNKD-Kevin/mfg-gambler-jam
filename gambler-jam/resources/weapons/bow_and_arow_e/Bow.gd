@@ -17,45 +17,48 @@ func _process(delta: float) -> void:
 			shoot()
 
 func shoot():
-	Global.spear_sound.emit()
-	var projectile_scene = load(projectile_path) as PackedScene
-	var proj = projectile_scene.instantiate()
-	get_tree().current_scene.add_child(proj)
-	proj.global_position = hitbox.global_position
-	
-	var aim_direction: Vector2 = Vector2.ZERO
-	var damage = (attributes.get_("projectile_damage")+owner_attributes.get_("shoot_damage")) * charging_strength
-	var critical=false
-	if not is_owned_by_ai:
-		var mous_pos: Vector2 = _owner.get_global_mouse_position()
-		aim_direction = (mous_pos - proj.global_position).normalized()
-		if Data.DEBUFFS['bad_aim']['state']:
-			aim_direction=aim_direction.rotated(0.3)
-		critical = check_critical()
-		if critical:
-			damage *= 1 + owner_attributes.get_("critical_damage_%")
-	if not Global.affect_by_long_range:
-		damage=0
-	else:
-		aim_direction = Vector2.RIGHT.rotated(global_rotation)
+	if Global.stamina>1 or is_owned_by_ai:
+		Global.spear_sound.emit()
+		var projectile_scene = load(projectile_path) as PackedScene
+		var proj = projectile_scene.instantiate()
+		get_tree().current_scene.add_child(proj)
+		proj.global_position = hitbox.global_position
+		
+		var aim_direction: Vector2 = Vector2.ZERO
+		var damage = (attributes.get_("projectile_damage")+owner_attributes.get_("shoot_damage")) * charging_strength
+		var critical=false
+		if not is_owned_by_ai:
+			var mous_pos: Vector2 = _owner.get_global_mouse_position()
+			aim_direction = (mous_pos - proj.global_position).normalized()
+			if Data.DEBUFFS['bad_aim']['state']:
+				aim_direction=aim_direction.rotated(0.3)
+			critical = check_critical()
+			if critical:
+				damage *= 1 + owner_attributes.get_("critical_damage_%")
+		if not Global.affect_by_long_range:
+			damage=0
+		else:
+			aim_direction = Vector2.RIGHT.rotated(global_rotation)
 
-	if not is_owned_by_ai:
-		proj.load_(_owner, aim_direction, 800.0 * charging_strength, randf_range(-0.2, 0.2), damage, 1.0,critical,'arrow')
-	else:
-		proj.load_(_owner, aim_direction, 800.0 * charging_strength, randf_range(-0.5, 0.5), damage, 1.0,critical,'arrow')
-	force_recoil(-aim_direction)
-	
-	is_charging = false
-	charging_strength = 0.0
-	anim_player.play(&"RESET")
-	if not is_owned_by_ai: 
-		durability-=1
-		Global.player_weapon_durability-=1
-	if durability==0 and not is_owned_by_ai:
-		_owner.equip_weapon(null)
-		Global.weapon_num-=1
-		queue_free()
-		return
+		if not is_owned_by_ai:
+			proj.load_(_owner, aim_direction, 800.0 * charging_strength, randf_range(-0.2, 0.2), damage, 1.0,critical,'arrow')
+		else:
+			proj.load_(_owner, aim_direction, 800.0 * charging_strength, randf_range(-0.5, 0.5), damage, 1.0,critical,'arrow')
+		force_recoil(-aim_direction)
+		
+		is_charging = false
+		charging_strength = 0.0
+		anim_player.play(&"RESET")
+		if not is_owned_by_ai: 
+			durability-=1
+			Global.player_weapon_durability-=1
+		if durability==0 and not is_owned_by_ai:
+			_owner.equip_weapon(null)
+			Global.weapon_num-=1
+			queue_free()
+			return
+		
+		Global.stamina-=1
 
 func cancel_charge():
 	is_charging = false

@@ -14,6 +14,14 @@ var dash_direction: Vector2 = Vector2.ZERO
 var dash_timer: float
 
 func on_enter() -> void:
+	if Global.stamina < 1:
+		if GameInputUtils.is_inputing_movement():
+			transition.emit("Running")
+		else:
+			transition.emit("Idle")
+	else:
+		Global.stamina -= 1
+		print('duy gay'+str(Global.stamina))
 	animated_sprite.play("rolling")
 	
 	var input_dir = GameInputUtils.movement_inputs()

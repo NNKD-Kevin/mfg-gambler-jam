@@ -26,9 +26,10 @@ func _process(delta: float) -> void:
 			request_attack()
 
 func charge_projectile(delta: float):
-	if !is_charging:
+	if !is_charging and Global.stamina>1 or is_owned_by_ai:
 			is_charging = true
 			anim_player.play("pull_back")
+			Global.stamina-=1
 		
 	pull_back_strength = min(pull_back_strength + delta * 2, 1.0)
 
@@ -58,30 +59,33 @@ func launch_sword():
 	if Data.DEBUFFS['bad_aim']['state']:
 		aim_direction=aim_direction.rotated(0.3)
 	proj.load_(_owner, aim_direction, 600.0 * pull_back_strength, randf_range(-1, 1), damage, 1.0,critical,'sword')
-	
+	_owner.equip_weapon(null)
+		
 	is_charging = false
 	
-	_owner.equip_weapon(null)
+	
 
 func attack():
-	is_attack_queued = false
-	is_attacking = true
-	sword.play()
-	hurtbox_hit.clear()
-	
-	if _owner.get_global_mouse_position().x < _owner.global_position.x:
-		anim_player.play(anim_names[1])
-	else:
-		anim_player.play(anim_names[0])
-	if not is_owned_by_ai: 
-		durability-=1
-		Global.player_weapon_durability-=1
-	if durability==0 and not is_owned_by_ai:
-		_owner.equip_weapon(null)
-		_owner.current_weapon=null
-		Global.weapon_num-=1
-		queue_free()
-		return
+	if Global.stamina>1 or is_owned_by_ai:
+		is_attack_queued = false
+		is_attacking = true
+		sword.play()
+		hurtbox_hit.clear()
+		
+		if _owner.get_global_mouse_position().x < _owner.global_position.x:
+			anim_player.play(anim_names[1])
+		else:
+			anim_player.play(anim_names[0])
+		if not is_owned_by_ai: 
+			durability-=1
+			Global.player_weapon_durability-=1
+		if durability==0 and not is_owned_by_ai:
+			_owner.equip_weapon(null)
+			_owner.current_weapon=null
+			Global.weapon_num-=1
+			queue_free()
+			return
+		Global.stamina-=1
 	
 
 	

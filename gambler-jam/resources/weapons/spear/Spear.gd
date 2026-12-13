@@ -21,11 +21,11 @@ func _process(delta: float) -> void:
 	if is_attacking:
 		return
 	if not is_owned_by_ai:
-		if Input.is_action_pressed("right_c"):
+		if Input.is_action_pressed("right_c") and Global.stamina>1:
 			charge_projectile(delta)
-		elif is_charging:
+		elif is_charging and Global.stamina>1:
 			launch_spear()
-		elif Input.is_action_pressed("left_c"):
+		elif Input.is_action_pressed("left_c") and Global.stamina>1:
 			pull_back(delta)
 		elif is_pulling_back:
 			release_pull_back()
@@ -55,10 +55,10 @@ func launch_spear():
 	if Data.DEBUFFS['bad_aim']['state']:
 		aim_direction=aim_direction.rotated(0.3)
 	proj.load_(_owner, aim_direction, 600.0 * charging_strength, randf_range(-0.2, 0.2), damage, round(charging_strength * 2),critical,'spear')
-
-	is_charging = false
 	_owner.equip_weapon(null)
 	_owner.current_weapon=null
+	is_charging = false
+
 func charge_projectile(delta: float):
 	if !is_charging:
 			is_charging = true
