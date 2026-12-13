@@ -14,6 +14,9 @@
   - Bow: You shoot arrows from it! The longer you draw the bow, the more the damage it deals!
 - Each weapon have it's own durability, it will break at some point! The weapon will wear down faster if you throw them!
 - There is a small percentage that your blows will be critical
+
+<img width="167" height="119" alt="image" src="https://github.com/user-attachments/assets/64f61110-7f6d-490c-afce-d810b06235d2" />
+
 - Betweeen each waves, you will grow stronger with some training buffs!, The buffs are:
   - Speed: Increase the player's running speed!
   - Agility: Lengthen the player's dashes
@@ -22,6 +25,10 @@
   - Shoot Damage: Increase the damage of bow shots
   - Critical chance: Increase the percentage that your blows are critical
   - Critical damage: Increase the damage of your critical hits
+- You can only choose one over 3 random buff in this list. And each buff has 3 levels which stacks!
+
+<img width="637" height="352" alt="image" src="https://github.com/user-attachments/assets/3274de09-5300-4380-852b-fe76b3319be6" />
+
 
 
 
