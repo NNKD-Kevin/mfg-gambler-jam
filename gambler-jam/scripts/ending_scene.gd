@@ -1,18 +1,18 @@
 extends Node2D
 
 #Sprite
-@onready var athena: AnimatedSprite2D = $Athena
 @onready var slave: AnimatedSprite2D = $Slave
+@onready var athena: AnimatedSprite2D = $Athena
 
 
 #animations
-@onready var athena_a: AnimationPlayer = $Athena/Athena_a
 @onready var slave_a: AnimationPlayer = $Slave/Slave_a
 @onready var animation_player: AnimationPlayer = $Curtain/AnimationPlayer
 @onready var angels_a: AnimationPlayer = $Angels/Angels_a
 @onready var heaven_a: AnimationPlayer = $Heaven/Heaven_a
 @onready var reflection_a: AnimationPlayer = $Reflection/reflection_a
 @onready var show: AnimationPlayer = $Chain/show
+@onready var athena_a: AnimationPlayer = $Athena/Athena_a
 
 #Labels
 @onready var dialogue: Label = $Dialogue
@@ -59,6 +59,7 @@ func speak():
 		dialogue.text += MSG[i]
 		await get_tree().create_timer(TEXT_SPEED).timeout
 func _ready() -> void:
+	$Athena.scale = Vector2(2,2)
 	phonk.play()
 	panel.visible = false
 	reflection.visible = false
@@ -88,15 +89,13 @@ func _on_heaven_t_timeout() -> void:
 func _on_timer_13_timeout() -> void:
 	$Athena.scale = Vector2(2,2)
 	$Slave.scale = Vector2(5,5)
-	athena.visible = true
 	slave.visible = true
 	dialogue.visible = true
 	character.visible = true
 	athena_a.play("enlarge")
 	$Character.text = " Athena"
 	
-	MSG = " Mortal... step forward. You stand before the heavens, having accomplished what no man has ever
-	 dared."
+	MSG = " Mortal... step forward. You stand before the heavens, having accomplished what no man has ever dared."
 	dialogue.text=""
 	speak()
 	timer_1.start()
@@ -118,8 +117,7 @@ func _on_timer_2_timeout() -> void:
 	slave_a.play("diminish")
 	$Character.text = " Athena"
 	$Dialogue.text = ""
-	MSG = " Merely? You challenged Zeus himself in the Colosseum and emerged victorious! Even the heavens
-	 trembled at your strength!"
+	MSG = " Merely? You challenged Zeus himself in the Colosseum and emerged victorious! Even the heavens trembled at your strength!"
 	speak()
 	timer_3.start()
 
@@ -231,15 +229,13 @@ func _on_timer_15_timeout() -> void:
 
 func _on_reflection_t_timeout() -> void:
 	chain.visible = true
-	$Chain.text = "From a life bound by chains to 
-a destiny written among the stars"
+	$Chain.text = "From a life bound by chains to a destiny written among the stars"
 	show.play("show")
 	timer_16.start()
 	
 
 func _on_timer_16_timeout() -> void:
-	$Chain.text = "You have finally claimed the 
-	freedom you deserve."
+	$Chain.text = "You have finally claimed the freedom you deserve."
 	show.play("show")
 	timer_17.start()
 	
