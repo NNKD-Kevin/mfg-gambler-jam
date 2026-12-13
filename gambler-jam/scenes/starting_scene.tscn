@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://hud3fvbjgq3j"]
 
-[ext_resource type="Script" uid="uid://cyhcal2654br2" path="res://scenes/starting_scene.gd" id="1_jjbkj"]
+[ext_resource type="Script" uid="uid://cyhcal2654br2" path="res://scripts/starting_scene.gd" id="1_jjbkj"]
 [ext_resource type="Texture2D" uid="uid://ccpbfoeor27pb" path="res://assets/arena.png" id="2_78rce"]
 [ext_resource type="Texture2D" uid="uid://c21o568rysexa" path="res://resources/player/art/player_idle.png" id="3_dxoqs"]
 [ext_resource type="Texture2D" uid="uid://bpp20pnvv7jqx" path="res://resources/enemies/swordsman/art/swordsman_running.png" id="4_gnn8k"]
 [ext_resource type="FontFile" uid="uid://bpisb66wtrckv" path="res://assets/fonts/Jersey15-Regular.ttf" id="5_ileah"]
+[ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://assets/fonts/Pix32.ttf" id="6_8rk36"]
 
 [sub_resource type="Animation" id="Animation_ileah"]
 length = 0.001
@@ -428,6 +429,8 @@ offset_top = 170.0
 offset_right = 397.0
 offset_bottom = 193.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_8rk36")
+theme_override_font_sizes/font_size = 20
 text = "Moments later..."
 
 [node name="Moment_a" type="AnimationPlayer" parent="Moment" unique_id=575535500]
@@ -635,9 +638,11 @@ text = "Skip Intro >>>"
 z_index = 1
 offset_left = 31.0
 offset_top = 100.0
-offset_right = 259.00006
-offset_bottom = 123.0
+offset_right = 355.0
+offset_bottom = 128.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_ileah")
+theme_override_font_sizes/font_size = 24
 text = "On one not so beautiful day..."
 
 [node name="Start_a" type="AnimationPlayer" parent="Start" unique_id=1899830218]
@@ -647,9 +652,11 @@ libraries/ = SubResource("AnimationLibrary_qq7x8")
 z_index = 1
 offset_left = 265.0
 offset_top = 169.0
-offset_right = 571.0001
-offset_bottom = 192.0
+offset_right = 711.0
+offset_bottom = 197.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_ileah")
+theme_override_font_sizes/font_size = 24
 text = "Admist the darkness of the slave prison"
 
 [node name="Start_2_a" type="AnimationPlayer" parent="Start_2" unique_id=83756878]
