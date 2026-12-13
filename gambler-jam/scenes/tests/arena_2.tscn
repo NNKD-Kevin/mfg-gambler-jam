@@ -19,7 +19,6 @@
 [ext_resource type="AudioStream" uid="uid://dac0k5yaqx2xw" path="res://assets/sounds/SFX/item-pickup.mp3" id="16_8thmb"]
 [ext_resource type="AudioStream" uid="uid://bya01kpp0wutd" path="res://assets/sounds/SFX/whoosh.mp3" id="16_u31ct"]
 [ext_resource type="AudioStream" uid="uid://v7imdvjsva6t" path="res://assets/sounds/Battle music/Clash Of Titans.mp3" id="17_8thmb"]
-[ext_resource type="PackedScene" uid="uid://dh2spesu2ur6o" path="res://resources/boss/boss.tscn" id="17_eobir"]
 [ext_resource type="AudioStream" uid="uid://b62q75mb7ak7e" path="res://assets/sounds/SFX/axe_clash.wav" id="19_0lgxn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rv1k2"]
@@ -1534,10 +1533,6 @@ bus = &"SFX"
 [node name="AxeClash" type="AudioStreamPlayer2D" parent="SFX" unique_id=1603250264]
 stream = ExtResource("19_0lgxn")
 volume_db = -5.0
-
-[node name="Boss" parent="." unique_id=1145573425 node_paths=PackedStringArray("target") instance=ExtResource("17_eobir")]
-target = NodePath("../Player")
-ally_groups = Array[String](["ENEMY"])
 
 [node name="Music" type="Node" parent="." unique_id=665889491]
 

@@ -1,4 +1,5 @@
 extends EnemyAI
+var current_weapon='axe'
 @onready var label: Label = $Label
 @onready var gear: Sprite2D = $cycle
 

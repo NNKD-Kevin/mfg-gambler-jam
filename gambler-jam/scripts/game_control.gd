@@ -58,7 +58,8 @@ var weapon_resources=[sword_res,spear_res,mayan_res,bow_res,axe_res]
 var brute_path=preload("res://resources/enemies/brute/Brute.tscn")
 var swordman_path=preload("res://resources/enemies/swordsman/Swordsman.tscn")
 var spearman_path=preload("res://resources/enemies/spearman/Spearman.tscn")
-var melee_enemies=[brute_path,swordman_path,spearman_path]
+var axemen_path=preload("res://resources/enemies/axemen/axemen.tscn")
+var melee_enemies=[brute_path,swordman_path,spearman_path,axemen_path]
 var axeman_path=preload("res://resources/enemies/axemen/axemen.tscn")
 var ranged_enemies=[enemy_archer_path,axeman_path]
 var enemy_archer_path=preload("res://resources/enemies/archer/Archer.tscn")
@@ -141,8 +142,9 @@ func _on_spawning_smoothener_timeout() -> void:
 		if num==len(enemy_list):
 			spawning=false
 			num=0
-			var a=list_new_enemy.filter(func(e): return is_instance_valid(e)).pick_random()
-			a.cycle=Global.cycle_max
+			if Global.wave>5:
+				var a=list_new_enemy.filter(func(e): return is_instance_valid(e)).pick_random()
+				a.cycle=Global.cycle_max
 			list_new_enemy=[]
 		queue_redraw()
 	if Global.enemy_count<=0 and not spawning and phase=='fighting':
