@@ -52,7 +52,8 @@ var sword_res=preload("res://resources/weapons/iron_sword/Iron_sword.tres")
 var spear_res=preload("res://resources/weapons/spear/Spear.tres")
 var mayan_res=preload("res://resources/weapons/mayan/Mayan.tres")
 var bow_res=preload("res://resources/weapons/bow_and_arow_e/Bow.tres")
-var weapon_resources=[sword_res,spear_res,mayan_res,bow_res]
+var axe_res=preload("res://resources/weapons/axe/axe.tres")
+var weapon_resources=[sword_res,spear_res,mayan_res,bow_res,axe_res]
 var brute_path=preload("res://resources/enemies/brute/Brute.tscn")
 var swordman_path=preload("res://resources/enemies/swordsman/Swordsman.tscn")
 var spearman_path=preload("res://resources/enemies/spearman/Spearman.tscn")
@@ -108,6 +109,8 @@ func spawn_weapon():
 	var ground_item:Ground_item = Ground_item.create(weapon_resources[randi_range(0,len(weapon_resources)-1)],durability)
 	ground_item.global_position=Vector2(randi_range(-350,225),randi_range(-175,330))
 	ground_item.weapon_type=ground_item.resource.name
+	if ground_item.weapon_type=='axe':
+		ground_item.scale=Vector2(1.5,1.5)
 	add_child(ground_item)
 	Global.weapon_num+=1
 

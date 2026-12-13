@@ -71,7 +71,7 @@ func handle_pick_and_drop() -> void:
 		var throw_dir: Vector2 = global_position.direction_to(get_global_mouse_position())
 		var throw_speed: float = randf_range(160.0, 200.0)
 		ground_item.set_velocity(throw_dir * throw_speed)
-		
+		current_weapon=null
 		equip_weapon(null)
 	
 	if current_pickup and Input.is_action_just_pressed("pick_up_item") and not weapon:

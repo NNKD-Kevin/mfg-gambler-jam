@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dq5hdrht3civt"
-path="res://.godot/imported/axe.png-b3dc51e92f6a2c7984f6fe10f6ccaa2d.ctex"
+path="res://.godot/imported/axe.png-3b8b5bdb2571bd0e2bdc7658f79a79a0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/axe.png"
-dest_files=["res://.godot/imported/axe.png-b3dc51e92f6a2c7984f6fe10f6ccaa2d.ctex"]
+source_file="res://resources/weapons/axe/axe.png"
+dest_files=["res://.godot/imported/axe.png-3b8b5bdb2571bd0e2bdc7658f79a79a0.ctex"]
 
 [params]
 

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item_resource" format=3 uid="uid://cv8een4dt7xa0"]
+
+[ext_resource type="SpriteFrames" uid="uid://lmcp68skib3s" path="res://resources/weapons/axe/axe_sprite_frames.tres" id="1_le1kr"]
+[ext_resource type="Script" uid="uid://yos3wor3et28" path="res://scripts/weapon, items, and hitbox/Item_resource.gd" id="1_wwli7"]
+[ext_resource type="PackedScene" uid="uid://qlls8eh3beg6" path="res://resources/weapons/axe/Axe.tscn" id="2_f0x5u"]
+
+[resource]
+script = ExtResource("1_wwli7")
+name = "axe"
+packed_scene = ExtResource("2_f0x5u")
+display_textures = ExtResource("1_le1kr")
+metadata/_custom_type_script = "uid://yos3wor3et28"

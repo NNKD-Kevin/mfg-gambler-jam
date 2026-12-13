@@ -58,7 +58,7 @@ func launch_spear():
 
 	is_charging = false
 	_owner.equip_weapon(null)
-
+	_owner.current_weapon=null
 func charge_projectile(delta: float):
 	if !is_charging:
 			is_charging = true
