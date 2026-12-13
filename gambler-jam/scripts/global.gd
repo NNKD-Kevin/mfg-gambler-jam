@@ -7,6 +7,8 @@ var player_health=100
 var player_weapon_durability=0
 var weapon_num=0
 var cycle_max=0
+var armor_level=0
+var armor_left=0
 var affect_by_long_range=true
 
 signal losing

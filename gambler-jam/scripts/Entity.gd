@@ -134,7 +134,13 @@ func _on_hurt(damage: float, kb_dir: Vector2, force: float, stun_duration: float
 		return
 	if attacker.current_weapon=='sword':
 		Global.sword_sound.emit()
-	health -= damage 
+	if is_player and Global.armor_left>0:
+		Global.armor_left-=1
+		print('Blocked')
+		apply_knockback(kb_dir, force)
+		return
+	else:
+		health -= damage 
 	last_attacker = attacker
 	
 	apply_knockback(kb_dir, force)

@@ -6,17 +6,20 @@ var DEBUFFS={
 	'joint_dislocation':{"state":false,"value":33,"name":"Joint Dislocation",'description':"You run using IJKL instead of WASD"},
 	'crippled':{"state":false,"value":50,"name":"Crippled","description":"You cannot run anymore. Your roll cooldown is halved"},
 	'short_sight':{"state":false,"value":30,"name":"Short Sight","description":"Your vision shrinks"},
-	'restless':{"state":false,"value":40,"name":"Restless","description":"You cannot stop walking"},
+	'restless':{"state":false,"value":40,"name":"Restless","description":"Cannot stop walking"},
 	'gambling':{"state":false,"value":60,"name":"Gambling","description":"Receive a random debuff"},
-	'slippery_hands':{"state":false,'value':50,'name':"Slippery Hands",'description':"Every 10 seconds,\n there is 25% chance\n for you to drop wepons"}
+	'slippery_hands':{"state":false,'value':25,'name':"Slippery Hands",'description':"Every 10 seconds,\n there is 25% chance\n for you to drop wepons"},
+	'bad_aim':{'state':false,'value':35,'name':'Bad Aim','description':'Your ranged attacks \n may be tilted'},
+	'nauseous':{'state':false,'value':40,'name':'Nauseous','description':'Cannot walk straight'}
 }
 
 var BUFFS={
-	"speed":{'type':'stat','stat':'speed','level':0,"state":false,"value":[50,33.34,25],"name":"Speed",'description':'up to level'},
-	"critical_damage":{'type':'stat','stat':'critical_damage_%','level':0,"state":false,"value":[50,33.34,25],"name":"Critical damage",'description':'up to level'},
-	"damage":{'type':'stat','stat':'damage','level':0,"state":false,"value":[50,33.34,25],"name":"Melee damage",'description':'up to level'},
-	"critical_chance":{'type':'stat','stat':'critical_chance','level':0,"state":false,"value":[50,33.34,25],"name":"Critical chance",'description':'up to level'},
-	"throw_damage":{'type':'stat','stat':'throw_damage','level':0,"state":false,"value":[50,33.34,25],"name":"Throw damage",'description':'up to level'},
-	"shoot_damage":{'type':'stat','stat':'shoot_damage','level':0,"state":false,"value":[50,33.34,25],"name":"shoot damage",'description':'up to level'},
-	"agility":{'type':'effect','state':false,'name':'Gymnastic','description':'Dashes go further'}
+	"speed":{'type':'stat','stat':'speed','level':0,"state":false,"value":[40,30,25],"name":"Speed",'description':'up to level'},
+	"critical_damage":{'type':'stat','stat':'critical_damage_%','level':0,"state":false,"value":[40,30,25],"name":"Critical damage",'description':'up to level'},
+	"damage":{'type':'stat','stat':'damage','level':0,"state":false,"value":[40,30,25],"name":"Melee damage",'description':'up to level'},
+	"critical_chance":{'type':'stat','stat':'critical_chance','level':0,"state":false,"value":[40,30,25],"name":"Critical chance",'description':'up to level'},
+	"throw_damage":{'type':'stat','stat':'throw_damage','level':0,"state":false,"value":[40,30,25],"name":"Throw damage",'description':'up to level'},
+	"shoot_damage":{'type':'stat','stat':'shoot_damage','level':0,"state":false,"value":[40,30,25],"name":"Shoot damage",'description':'up to level'},
+	"agility":{'type':'effect','state':false,'name':'Gymnastic','description':'Dashes go further'},
+	"armor":{'type':'stat','state':false,'level':-1,'value':[1,2,3],'name':'Armor','description':'Block the first '+str(Global.armor_level+1)+'\n hits every round'}
 }
