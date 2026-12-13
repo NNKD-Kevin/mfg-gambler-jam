@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cy5gdvg7e2wf1"
+path="res://.godot/imported/Gear spin.mp3-70d37d08e9445c479c42f09b4c1c0c13.mp3str"
+
+[deps]
+
+source_file="res://assets/sounds/SFX/Gear spin.mp3"
+dest_files=["res://.godot/imported/Gear spin.mp3-70d37d08e9445c479c42f09b4c1c0c13.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
