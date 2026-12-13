@@ -18,6 +18,7 @@ signal mace_sound
 signal spear_sound
 signal bow_pull
 signal dash_sound
+signal axe_sound
 var enemy_list={
 	1:['normal'],
 	2:['normal','normal','normal','normal','normal'],

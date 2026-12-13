@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://wnfie8kbe5ml" path="res://resources/weapons/axe/axe.gd" id="1_of5kt"]
 [ext_resource type="Texture2D" uid="uid://dq5hdrht3civt" path="res://resources/weapons/axe/axe.png" id="2_of5kt"]
-[ext_resource type="AudioStream" uid="uid://bya01kpp0wutd" path="res://assets/sounds/SFX/whoosh.mp3" id="3_jp0bt"]
+[ext_resource type="AudioStream" uid="uid://c58x8noxi7ncv" path="res://assets/sounds/SFX/axe_swing.wav" id="3_of5kt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(17, 24)
@@ -162,6 +162,6 @@ shape = SubResource("RectangleShape2D_xrivr")
 libraries/ = SubResource("AnimationLibrary_ihtsp")
 
 [node name="Sword" type="AudioStreamPlayer2D" parent="." unique_id=1045548398]
-stream = ExtResource("3_jp0bt")
-volume_db = 2.0
+stream = ExtResource("3_of5kt")
+volume_db = 12.0
 bus = &"SFX"

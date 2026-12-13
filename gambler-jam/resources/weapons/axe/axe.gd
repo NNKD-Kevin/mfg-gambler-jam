@@ -59,7 +59,7 @@ func launch_sword():
 	if Data.DEBUFFS['bad_aim']['state']:
 		aim_direction=aim_direction.rotated(0.3)
 	proj.load_(_owner, aim_direction, 600.0 * pull_back_strength, 5, damage, 1.0,critical)
-	
+	sword.play()
 	is_charging = false
 	_owner.current_weapon=null
 	_owner.equip_weapon(null)

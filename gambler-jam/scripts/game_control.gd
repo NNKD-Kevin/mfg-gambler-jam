@@ -41,6 +41,7 @@ extends Node2D
 @onready var mace_clash: AudioStreamPlayer2D = $SFX/MaceClash
 @onready var spear_clash: AudioStreamPlayer2D = $SFX/SpearClash
 @onready var bow_pull: AudioStreamPlayer2D = $SFX/BowPull
+@onready var axe_clash: AudioStreamPlayer2D = $SFX/AxeClash
 @onready var dash: AudioStreamPlayer2D = $SFX/Dash
 @onready var bgm_1: AudioStreamPlayer2D = $Music/BGM1
 @onready var boss_music: AudioStreamPlayer2D = $Music/BossMusic
@@ -79,6 +80,7 @@ func _ready() -> void:
 	Global.losing.connect(func():lose_scene())
 	Global.spear_sound.connect(func():spear_clash.play())
 	Global.bow_pull.connect(func():bow_pull.play())
+	Global.axe_sound.connect(func():axe_clash.play())
 	Global.dash_sound.connect(func():dash.play())
 	potions.visible=false
 	training.visible=false
