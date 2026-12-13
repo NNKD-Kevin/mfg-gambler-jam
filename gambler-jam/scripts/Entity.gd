@@ -46,6 +46,9 @@ func load_stats() -> void:
 	attributes.clear_()
 
 func equip_weapon(resource: Item_resource) -> void:
+	if not weapon_holder or not is_instance_valid(weapon_holder):
+		return
+	
 	for child in weapon_holder.get_children():
 		weapon_holder.remove_child(child)
 		child.queue_free()

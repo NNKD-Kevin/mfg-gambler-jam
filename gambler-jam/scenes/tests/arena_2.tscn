@@ -1531,13 +1531,9 @@ bus = &"SFX"
 stream = ExtResource("16_8thmb")
 bus = &"SFX"
 
-[node name="AxeClash" type="AudioStreamPlayer2D" parent="SFX" unique_id=493846362]
-stream = ExtResource("19_0lgxn")
-volume_db = -5.0
-bus = &"SFX"
-
-[node name="Boss" parent="." unique_id=1145573425 instance=ExtResource("17_eobir")]
-position = Vector2(396, 22)
+[node name="Boss" parent="." unique_id=1145573425 node_paths=PackedStringArray("target") instance=ExtResource("17_eobir")]
+target = NodePath("../Player")
+ally_groups = Array[String](["ENEMY"])
 
 [node name="Music" type="Node" parent="." unique_id=665889491]
 

@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://sa1i12rtscr2"]
+[gd_scene format=3 uid="uid://ck8ix7pgigrav"]
 
-[ext_resource type="Script" uid="uid://bf3ynboa3w1wg" path="res://scripts/weapon, items, and hitbox/Projectile.gd" id="1_16p2a"]
+[ext_resource type="Script" uid="uid://bf3ynboa3w1wg" path="res://scripts/weapon, items, and hitbox/projectile.gd" id="1_16p2a"]
 [ext_resource type="Texture2D" uid="uid://nx3k4boogy3h" path="res://resources/weapons/iron_sword/sword.png" id="2_ighdh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ugefv"]
