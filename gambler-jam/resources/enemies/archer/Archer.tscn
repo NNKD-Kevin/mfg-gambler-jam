@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://rl3onwtrbuqa" path="res://resources/enemies/archer/Archer.gd" id="1_6ki07"]
 [ext_resource type="Resource" uid="uid://d3p0jry3kpwcq" path="res://resources/weapons/bow_and_arow_e/Bow.tres" id="2_ter0r"]
-[ext_resource type="Texture2D" uid="uid://dr6t0ilprnnl7" path="res://resources/player/art/shadow.png" id="3_1fbuj"]
+[ext_resource type="Texture2D" uid="uid://dr6t0ilprnnl7" path="res://assets/shadow.png" id="3_1fbuj"]
 [ext_resource type="Texture2D" uid="uid://xuw12d3k3rfj" path="res://resources/enemies/archer/art/archer_running.png" id="4_stbj4"]
 [ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="6_e3vrx"]
 [ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="7_iwaac"]

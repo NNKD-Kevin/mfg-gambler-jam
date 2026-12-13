@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8lx7nqcsx7dn"
-path="res://.godot/imported/knight_f_run_anim_f0.png-4a3a04765a0ba7531e2a7218fdc2b3cb.ctex"
+uid="uid://chb01f568blq6"
+path="res://.godot/imported/lightning.png-d50b621391269e0f7f8696e29ec3c06f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/enemies/spearman/art/knight_f_run_anim_f0.png"
-dest_files=["res://.godot/imported/knight_f_run_anim_f0.png-4a3a04765a0ba7531e2a7218fdc2b3cb.ctex"]
+source_file="res://resources/boss/art/lightning.png"
+dest_files=["res://.godot/imported/lightning.png-d50b621391269e0f7f8696e29ec3c06f.ctex"]
 
 [params]
 
