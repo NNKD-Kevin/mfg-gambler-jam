@@ -81,7 +81,7 @@ func end() -> void:
 		if drop_res != null:
 			var ground_item: Ground_item = Ground_item.create(drop_res,durability)
 			ground_item.global_position = global_position
-			
+			ground_item.weapon_type=ground_item.resource.name
 			var throw_dir: Vector2 = -current_direction
 			var throw_speed: float = randf_range(80.0, 120.0)
 			ground_item.set_velocity(throw_dir * throw_speed)
