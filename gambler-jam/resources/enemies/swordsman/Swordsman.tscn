@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://08veud5ky1t5" path="res://resources/enemies/swordsman/states/Chasing.gd" id="12_0r5uv"]
 [ext_resource type="Script" uid="uid://cj1mjb661t1n5" path="res://resources/enemies/swordsman/states/Strafing.gd" id="13_0r5uv"]
 [ext_resource type="Script" uid="uid://yaajbc8uewxr" path="res://resources/enemies/swordsman/states/Lunging.gd" id="14_0ncyj"]
+[ext_resource type="Texture2D" uid="uid://dmx3po2ok08dq" path="res://assets/AncientRome/Misc/Gear.png" id="15_0r5uv"]
 [ext_resource type="Script" uid="uid://v7hbnqo8dmev" path="res://resources/enemies/swordsman/states/Retreating.gd" id="15_ro6h5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0r5uv"]
@@ -76,6 +77,9 @@ size = Vector2(11, 17)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_e81tt"]
 radius = 18.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kd8hw"]
+atlas = ExtResource("15_0r5uv")
 
 [node name="Swordsman" type="CharacterBody2D" unique_id=794021318 node_paths=PackedStringArray("hurtbox", "animated_sprite", "state_machine", "weapon_holder") groups=["ENEMY"]]
 script = ExtResource("1_dq36y")
@@ -141,3 +145,17 @@ personal_space = NodePath("../../personal_space")
 script = ExtResource("15_ro6h5")
 animated_sprite = NodePath("../../AnimatedSprite2D")
 personal_space = NodePath("../../personal_space")
+
+[node name="cycle" type="Sprite2D" parent="." unique_id=659061611]
+position = Vector2(0, -20)
+scale = Vector2(0.25, 0.25)
+texture = SubResource("AtlasTexture_kd8hw")
+
+[node name="Label" type="Label" parent="." unique_id=1415538660]
+offset_left = -6.0
+offset_top = -32.0
+offset_right = 7.0
+offset_bottom = -23.0
+theme_override_font_sizes/font_size = 6
+text = "0"
+horizontal_alignment = 1
