@@ -278,9 +278,9 @@ texture = ExtResource("1_bbtl2")
 14:7/0 = 0
 14:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-1.4798775, 6.006563, -8, 6.5288715, -8, -3.7432194, -8, -8, 8, -8, 8, 3.917324)
 15:7/0 = 0
-15:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-2.524496, 3.917324, -8, 4.091427, -8, -3.7432194, -8, -8, 8, -8, 0.08705139, -6.0065613)
+15:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 4.4396324, -0.60936165, 4.78784, -8, 5.1360455)
 16:7/0 = 0
-16:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(2.524498, 4.2655296, -0.60936165, 4.4396324, -1.3057747, -6.0065613, -8, -8, 8, -8, 8, 5.8324585)
+16:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 4.4396324, -0.60936165, 4.78784, -8, 5.1360455)
 17:7/0 = 0
 17:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 3.917324, -8, -8, 8, -8, 8, 5.8324585)
 18:7/0 = 0
@@ -359,7 +359,7 @@ texture = ExtResource("1_bbtl2")
 8:9/0 = 0
 8:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 9:9/0 = 0
-9:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 0.26115608, -8, -8, 9.314526, -8.966316, 8, -5.1360455)
+9:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 5.31015, -0.26115417, 8, -8, 8)
 10:9/0 = 0
 10:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 0.26115608, -8, -8, 6.180666, -8)
 11:9/0 = 0
@@ -375,7 +375,7 @@ texture = ExtResource("1_bbtl2")
 21:9/0 = 0
 21:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(2.524498, -3.395012, -8, -8, 8, -8, 8, 1.4798775)
 22:9/0 = 0
-22:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(5.484253, 8, 2.0021877, -0.43525696, -1.6539803, -3.5691166, -5.1360455, -0.43525696, -5.484253, 8, -8, 8, -8, -8, 8, -8, 8, 8)
+22:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -0.26115417, 8, -8, 5.1360455)
 23:9/0 = 0
 23:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 24:9/0 = 0
@@ -398,8 +398,9 @@ texture = ExtResource("1_bbtl2")
 7:10/0 = 0
 7:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 8:10/0 = 0
-8:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, -8, -8, 9.314526, -8.966316, 4.2655296, 1.1316719, -2.3503933, 8)
+8:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 1.4798775, 4.4396324, 1.3057747, -2.0021877, 8, -8, 8)
 9:10/0 = 0
+9:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 4.9619427, -6.0065613, -8, 3.5691166)
 10:10/0 = 0
 11:10/0 = 0
 12:10/0 = 0
@@ -1053,6 +1054,45 @@ texture = ExtResource("1_bbtl2")
 physics_layer_0/collision_layer = 3
 sources/0 = SubResource("TileSetAtlasSource_rv1k2")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_8thmb"]
+atlas = ExtResource("5_a3h56")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7xsgb"]
+atlas = ExtResource("5_a3h56")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a27q1"]
+atlas = ExtResource("5_a3h56")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1vivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8thmb")
+}],
+"loop": 1,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7xsgb")
+}],
+"loop": 1,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a27q1")
+}],
+"loop": 1,
+"name": &"3",
+"speed": 5.0
+}]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4unou"]
 bg_color = Color(0.79027, 0.65540564, 0.38248023, 1)
 border_width_left = 5
@@ -1097,6 +1137,7 @@ autostart = true
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=491449944]
 
 [node name="Potions" type="Panel" parent="CanvasLayer" unique_id=362712331]
+visible = false
 offset_left = 82.5
 offset_top = 60.0
 offset_right = 557.5
@@ -1142,12 +1183,11 @@ theme_override_font_sizes/font_size = 8
 text = "+30 HP"
 horizontal_alignment = 2
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Potions/Potion1" unique_id=342668749]
+[node name="PotionSkin" type="AnimatedSprite2D" parent="CanvasLayer/Potions/Potion1" unique_id=754784889]
 position = Vector2(50, 50)
 scale = Vector2(2, 2)
-texture = ExtResource("5_a3h56")
-region_enabled = true
-region_rect = Rect2(0, 0, 32, 32)
+sprite_frames = SubResource("SpriteFrames_1vivr")
+animation = &"1"
 
 [node name="Potion2" type="Button" parent="CanvasLayer/Potions" unique_id=1937646351]
 layout_mode = 0
@@ -1177,12 +1217,11 @@ text = "Moonwalk"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer/Potions/Potion2" unique_id=224371194]
+[node name="PotionSkin2" type="AnimatedSprite2D" parent="CanvasLayer/Potions/Potion2" unique_id=1020633659]
 position = Vector2(50, 50)
 scale = Vector2(2, 2)
-texture = ExtResource("5_a3h56")
-region_enabled = true
-region_rect = Rect2(32, 0, 32, 32)
+sprite_frames = SubResource("SpriteFrames_1vivr")
+animation = &"1"
 
 [node name="Potion3" type="Button" parent="CanvasLayer/Potions" unique_id=1771510089]
 layout_mode = 0
@@ -1212,12 +1251,11 @@ theme_override_font_sizes/font_size = 8
 text = "+30 HP"
 horizontal_alignment = 2
 
-[node name="Sprite2D3" type="Sprite2D" parent="CanvasLayer/Potions/Potion3" unique_id=708862728]
+[node name="PotionSkin3" type="AnimatedSprite2D" parent="CanvasLayer/Potions/Potion3" unique_id=2027166577]
 position = Vector2(50, 50)
 scale = Vector2(2, 2)
-texture = ExtResource("5_a3h56")
-region_enabled = true
-region_rect = Rect2(64, 0, 32, 32)
+sprite_frames = SubResource("SpriteFrames_1vivr")
+animation = &"1"
 
 [node name="Water" type="Button" parent="CanvasLayer/Potions" unique_id=1434990454]
 layout_mode = 0
@@ -1446,6 +1484,7 @@ bus = &"SFX"
 [node name="Potion_Popping" type="AudioStreamPlayer2D" parent="SFX" unique_id=2126435742]
 stream = ExtResource("12_lrc7h")
 volume_db = -3.0
+bus = &"SFX"
 
 [node name="SwordClash" type="AudioStreamPlayer2D" parent="SFX" unique_id=1571647558]
 stream = SubResource("AudioStreamMP3_lrc7h")
@@ -1459,13 +1498,16 @@ bus = &"SFX"
 [node name="SpearClash" type="AudioStreamPlayer2D" parent="SFX" unique_id=1701041327]
 stream = ExtResource("14_cp0wj")
 volume_db = 6.0
+bus = &"SFX"
 
 [node name="BowPull" type="AudioStreamPlayer2D" parent="SFX" unique_id=1045817558]
 stream = ExtResource("15_opam6")
 volume_db = -5.0
+bus = &"SFX"
 
 [node name="Dash" type="AudioStreamPlayer2D" parent="SFX" unique_id=357227453]
 stream = ExtResource("16_u31ct")
+bus = &"SFX"
 
 [node name="ButtonSound" type="AudioStreamPlayer2D" parent="SFX" unique_id=896976083]
 stream = ExtResource("16_8thmb")
@@ -1484,6 +1526,7 @@ bus = &"Music"
 [node name="BossMusic" type="AudioStreamPlayer2D" parent="Music" unique_id=1084592532]
 stream = ExtResource("17_8thmb")
 volume_db = -5.0
+bus = &"Music"
 
 [connection signal="timeout" from="Spawning_Smoothener" to="." method="_on_spawning_smoothener_timeout"]
 [connection signal="pressed" from="CanvasLayer/Potions/Potion1" to="." method="_on_potion_1_pressed"]

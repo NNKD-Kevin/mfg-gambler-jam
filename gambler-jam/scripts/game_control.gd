@@ -26,6 +26,10 @@ extends Node2D
 @onready var value_3: Label = $CanvasLayer/Potions/Potion3/Value3
 @onready var descriptions=[description_1,description_2,description_3,description_4]
 @onready var potion_values=[value_1,value_2,value_3]
+@onready var potion_skin: AnimatedSprite2D = $CanvasLayer/Potions/Potion1/PotionSkin
+@onready var potion_skin_2: AnimatedSprite2D = $CanvasLayer/Potions/Potion2/PotionSkin2
+@onready var potion_skin_3: AnimatedSprite2D = $CanvasLayer/Potions/Potion3/PotionSkin3
+@onready var potion_skins=[potion_skin,potion_skin_2,potion_skin_3]
 @onready var water: Button = $CanvasLayer/Potions/Water
 @onready var health_bar: ProgressBar = $CanvasLayer/Stats/HealthBar
 @onready var description: Node2D = $CanvasLayer/description
@@ -150,6 +154,8 @@ func _on_train_2_pressed() -> void:
 func _on_train_3_pressed() -> void:
 	choose_train(2)
 func load_potions():
+	for potion in potion_skins:
+		potion.play(str(randi_range(1,3)))
 	potion_choices=[]
 	while len(potion_choices)<3:
 		var a=Data.DEBUFFS.keys()[randi()%len(Data.DEBUFFS)]

@@ -80,3 +80,24 @@ func handle_pick_and_drop() -> void:
 			current_weapon=current_pickup.weapon_type
 			current_pickup.picked_up()
 			pickup.play()
+
+
+
+
+
+func _on_dropping_timer_timeout() -> void:
+	if Data.DEBUFFS['slippery_hands']['state']:
+		var chance=randi_range(1,100)
+		if chance>75 and current_weapon!=null:
+			durability=Global.player_weapon_durability
+			var ground_item: Ground_item = Ground_item.create(current_weapon_resource,durability)
+			
+			get_tree().current_scene.add_child(ground_item)
+			ground_item.global_position = global_position
+			
+			var throw_dir: Vector2 = global_position.direction_to(get_global_mouse_position())
+			var throw_speed: float = randf_range(160.0, 200.0)
+			ground_item.set_velocity(throw_dir * throw_speed)
+			
+			equip_weapon(null)
+			
