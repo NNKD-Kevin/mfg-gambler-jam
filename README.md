@@ -57,7 +57,6 @@
 
 # **V.Credit**
 - Sounds Credit:
-  - Sounds credit:
   - https://mixkit.co/free-sound-effects/discover/trumpet/
   - https://mixkit.co/free-sound-effects/discover/epic/
   - https://pixabay.com/sound-effects/people-crowd-cheer-and-applause-406644/
@@ -83,11 +82,14 @@
   - https://beamedeighth.itch.io/simplekeys-animated-pixel-keyboard-keys
   - Our teammate who draw all of the asset using pixilart
 - Image:
- - Image: https://www.pinterest.com/pin/995154848917469021/
+  - https://www.pinterest.com/pin/995154848917469021/
 - Font:
   - https://fonts.google.com/selection
   - https://www.dafont.com/pixelout.font
   - https://www.dafont.com/mac-s-minecraft.font
+ 
+** Deepest gratitude for all our contributors**
+
 
 
 
