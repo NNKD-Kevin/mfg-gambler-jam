@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://qlls8eh3beg6"]
+
+[ext_resource type="Script" uid="uid://wnfie8kbe5ml" path="res://resources/weapons/axe/axe.gd" id="1_of5kt"]
+[ext_resource type="Texture2D" uid="uid://dq5hdrht3civt" path="res://resources/weapons/axe/axe.png" id="2_of5kt"]
+[ext_resource type="AudioStream" uid="uid://c58x8noxi7ncv" path="res://assets/sounds/SFX/axe_swing.wav" id="3_of5kt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(17, 24)
+
+[sub_resource type="Animation" id="Animation_27sab"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hitbox:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.001),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hitbox:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hitbox:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_8hre7"]
+resource_name = "attack"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hitbox:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9, 1),
+"transitions": PackedFloat32Array(0.5, 1, 1),
+"update": 0,
+"values": [-1.3089969389957472, 1.3089969389957472, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hitbox:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_ihtsp"]
+resource_name = "attack_2"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hitbox:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9, 1),
+"transitions": PackedFloat32Array(0.5, 1, 1),
+"update": 0,
+"values": [1.3089969389957472, -1.3089969389957472, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hitbox:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_qw3v8"]
+resource_name = "pull_back"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hitbox:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-2, 0), Vector2(-4, 0), Vector2(-6, 0), Vector2(-8, 0), Vector2(-10, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hitbox:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [3.1415927]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ihtsp"]
+_data = {
+&"RESET": SubResource("Animation_27sab"),
+&"attack": SubResource("Animation_8hre7"),
+&"attack_2": SubResource("Animation_ihtsp"),
+&"pull_back": SubResource("Animation_qw3v8")
+}
+
+[node name="Iron_Sword" type="Node2D" unique_id=1147053055 node_paths=PackedStringArray("anim_player", "hitbox")]
+script = ExtResource("1_of5kt")
+projectile_path = "uid://bns1dpui3eq6h"
+anim_player = NodePath("AnimationPlayer")
+hitbox = NodePath("Hitbox")
+anim_names = Array[String](["attack", "attack_2"])
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=245749936]
+scale = Vector2(1.5, 1.5)
+collision_mask = 2
+monitoring = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Hitbox" unique_id=317081363]
+position = Vector2(21, -1.4305115e-06)
+rotation = 0.7853982
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_of5kt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1573113965]
+position = Vector2(30.5, 0)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=111242659]
+libraries/ = SubResource("AnimationLibrary_ihtsp")
+
+[node name="Sword" type="AudioStreamPlayer2D" parent="." unique_id=1045548398]
+stream = ExtResource("3_of5kt")
+volume_db = 12.0
+bus = &"SFX"

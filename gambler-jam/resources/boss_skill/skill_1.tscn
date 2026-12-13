@@ -30,6 +30,7 @@ tracks/0/keys = {
 [sub_resource type="Animation" id="Animation_2j88d"]
 resource_name = "attack"
 length = 1.05
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -114,6 +115,12 @@ position = Vector2(50, 0)
 shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=432622084]
+libraries/ = SubResource("AnimationLibrary_tbnc1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimationPlayer" unique_id=1079269757]
+libraries/ = SubResource("AnimationLibrary_tbnc1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimationPlayer/AnimationPlayer" unique_id=146091960]
 libraries/ = SubResource("AnimationLibrary_tbnc1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=357439206]

@@ -41,6 +41,7 @@ extends Node2D
 @onready var mace_clash: AudioStreamPlayer2D = $SFX/MaceClash
 @onready var spear_clash: AudioStreamPlayer2D = $SFX/SpearClash
 @onready var bow_pull: AudioStreamPlayer2D = $SFX/BowPull
+@onready var axe_clash: AudioStreamPlayer2D = $SFX/AxeClash
 @onready var dash: AudioStreamPlayer2D = $SFX/Dash
 @onready var bgm_1: AudioStreamPlayer2D = $Music/BGM1
 @onready var boss_music: AudioStreamPlayer2D = $Music/BossMusic
@@ -52,7 +53,8 @@ var sword_res=preload("res://resources/weapons/iron_sword/Iron_sword.tres")
 var spear_res=preload("res://resources/weapons/spear/Spear.tres")
 var mayan_res=preload("res://resources/weapons/mayan/Mayan.tres")
 var bow_res=preload("res://resources/weapons/bow_and_arow_e/Bow.tres")
-var weapon_resources=[sword_res,spear_res,mayan_res,bow_res]
+var axe_res=preload("res://resources/weapons/axe/axe.tres")
+var weapon_resources=[sword_res,spear_res,mayan_res,bow_res,axe_res]
 var brute_path=preload("res://resources/enemies/brute/Brute.tscn")
 var swordman_path=preload("res://resources/enemies/swordsman/Swordsman.tscn")
 var spearman_path=preload("res://resources/enemies/spearman/Spearman.tscn")
@@ -78,6 +80,7 @@ func _ready() -> void:
 	Global.losing.connect(func():lose_scene())
 	Global.spear_sound.connect(func():spear_clash.play())
 	Global.bow_pull.connect(func():bow_pull.play())
+	Global.axe_sound.connect(func():axe_clash.play())
 	Global.dash_sound.connect(func():dash.play())
 	potions.visible=false
 	training.visible=false
@@ -108,6 +111,8 @@ func spawn_weapon():
 	var ground_item:Ground_item = Ground_item.create(weapon_resources[randi_range(0,len(weapon_resources)-1)],durability)
 	ground_item.global_position=Vector2(randi_range(-350,225),randi_range(-175,330))
 	ground_item.weapon_type=ground_item.resource.name
+	if ground_item.weapon_type=='axe':
+		ground_item.scale=Vector2(1.5,1.5)
 	add_child(ground_item)
 	Global.weapon_num+=1
 
@@ -182,7 +187,11 @@ func choose_potion(index):
 			Data.DEBUFFS[b]["state"]=true
 			print("Gambling gave you: ", Data.DEBUFFS[b]["name"])
 	Global.add_health.emit(potion_choices[index]["value"])
-	start_new_round()
+	phase='fighting'
+	war_drum.play()
+	spawning=true
+	if Global.wave<5: Global.wave+=1
+	enemy_list=Global.enemy_list[Global.wave]
 func load_trains():
 	training_choices=[]
 	while len(training_choices)<3:
@@ -201,30 +210,21 @@ func choose_train(index):
 	elif type=='stat':
 		if training_choices[index]['name']=='Armor':
 			Global.armor_level+=1
-			potion_popping.play()
-			phase='potions'
-			load_potions()
-			return
 		var level=training_choices[index]['level']
 		level+=1
 		training_choices[index]['level']=level
 		if level==3:
 			training_choices[index]["state"]=true
-		var stat=training_choices[index]['stat']
-		var a=player.attributes.get_(stat)
-		a*=(1+training_choices[index]["value"][level-1]/100.0)
-		player.attributes.set_(stat, a)
+		if training_choices[index]['name']!='Armor':
+			var stat=training_choices[index]['stat']
+			var a=player.attributes.get_(stat)
+			a*=(1+training_choices[index]["value"][level-1]/100)
+			player.attributes.set_(stat, a)
 	potion_popping.play()
 	phase='potions'
 	load_potions()
 	
-func start_new_round():
-	phase='fighting'
-	Global.armor_left=Global.armor_level
-	war_drum.play()
-	spawning=true
-	if Global.wave<5: Global.wave+=1
-	enemy_list=Global.enemy_list[Global.wave]
+
 func lose_scene():
 	var i=defeat_scene.instantiate()
 	add_child(i)
@@ -245,7 +245,11 @@ func _on_potion_3_pressed() -> void:
 
 func _on_water_pressed() -> void:
 	if Global.player_health>=15:
-		start_new_round()
+		phase='fighting'
+		spawning=true
+		if Global.wave<5: Global.wave+=1
+		enemy_list=Global.enemy_list[Global.wave]
+
 
 func _on_weapon_timer_timeout() -> void:
 	print(Global.weapon_num)

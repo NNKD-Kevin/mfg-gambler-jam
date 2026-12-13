@@ -7,6 +7,17 @@
 [ext_resource type="FontFile" uid="uid://bpisb66wtrckv" path="res://assets/fonts/Jersey15-Regular.ttf" id="5_ileah"]
 [ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://assets/fonts/Pix32.ttf" id="6_8rk36"]
 [ext_resource type="Texture2D" uid="uid://dwv6n56vp36tw" path="res://resources/enemies/swordsman/art/swordsman_idle.png" id="6_oemso"]
+[ext_resource type="FontFile" uid="uid://dv1b3wslrbo68" path="res://assets/fonts/Pixelout Personal Use Only.ttf" id="8_us3gg"]
+[ext_resource type="Texture2D" uid="uid://42bug4xpvt7s" path="res://assets/UI elements/controller.png" id="9_0xqdj"]
+[ext_resource type="Texture2D" uid="uid://def2xyu5gj4uj" path="res://assets/UI elements/lmb.png" id="11_5pfr2"]
+[ext_resource type="Texture2D" uid="uid://b3iqegrchuvdu" path="res://assets/UI elements/rmb.png" id="12_ym4re"]
+[ext_resource type="Texture2D" uid="uid://bxr720gx3clc6" path="res://assets/Keys/E.png" id="13_h6sk6"]
+[ext_resource type="Texture2D" uid="uid://cs5jdpjgnlynk" path="res://assets/Keys/Q.png" id="14_se6q5"]
+[ext_resource type="Texture2D" uid="uid://78mt3u0mv8gy" path="res://assets/Keys/W.png" id="15_idx3e"]
+[ext_resource type="Texture2D" uid="uid://ialoejpaia26" path="res://assets/Keys/A.png" id="16_i8qb8"]
+[ext_resource type="Texture2D" uid="uid://cwrxv8cvklykg" path="res://assets/Keys/S.png" id="17_6okdg"]
+[ext_resource type="Texture2D" uid="uid://dd7xpr0vxalyu" path="res://assets/Keys/D.png" id="18_ox11k"]
+[ext_resource type="Texture2D" uid="uid://6xtpcjj1iees" path="res://assets/Keys/SPACEALTERNATIVE.png" id="19_7c232"]
 
 [sub_resource type="Animation" id="Animation_ileah"]
 length = 0.001
@@ -440,6 +451,218 @@ _data = {
 &"flash": SubResource("Animation_us3gg")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_78nhv"]
+bg_color = Color(0.47843137, 0.23529412, 0.13333334, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lu5up"]
+bg_color = Color(0.5995403, 0.30433545, 0.18097898, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ufp3h"]
+bg_color = Color(0.7367166, 0.39300343, 0.24873707, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8gd2"]
+atlas = ExtResource("13_h6sk6")
+region = Rect2(0, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hstxw"]
+atlas = ExtResource("13_h6sk6")
+region = Rect2(19, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8egab"]
+atlas = ExtResource("13_h6sk6")
+region = Rect2(38, 0, 19, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dmtoa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8gd2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hstxw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8egab")
+}],
+"loop": 1,
+"name": &"Press",
+"speed": 3.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gw5y6"]
+atlas = ExtResource("14_se6q5")
+region = Rect2(0, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_svtp6"]
+atlas = ExtResource("14_se6q5")
+region = Rect2(19, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1dfpl"]
+atlas = ExtResource("14_se6q5")
+region = Rect2(38, 0, 19, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4vgl8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gw5y6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_svtp6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1dfpl")
+}],
+"loop": 1,
+"name": &"press",
+"speed": 3.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qywvv"]
+atlas = ExtResource("15_idx3e")
+region = Rect2(0, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wgol"]
+atlas = ExtResource("15_idx3e")
+region = Rect2(19, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1acrt"]
+atlas = ExtResource("15_idx3e")
+region = Rect2(38, 0, 19, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1txas"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qywvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3wgol")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1acrt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vr8o3"]
+atlas = ExtResource("16_i8qb8")
+region = Rect2(0, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1a85y"]
+atlas = ExtResource("16_i8qb8")
+region = Rect2(19, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hl5e0"]
+atlas = ExtResource("16_i8qb8")
+region = Rect2(38, 0, 19, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ta6h0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vr8o3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1a85y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hl5e0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_engjn"]
+atlas = ExtResource("17_6okdg")
+region = Rect2(0, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6h3lr"]
+atlas = ExtResource("17_6okdg")
+region = Rect2(19, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dj67d"]
+atlas = ExtResource("17_6okdg")
+region = Rect2(38, 0, 19, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_31wns"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_engjn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6h3lr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dj67d")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vcge"]
+atlas = ExtResource("18_ox11k")
+region = Rect2(0, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ip0br"]
+atlas = ExtResource("18_ox11k")
+region = Rect2(19, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xyero"]
+atlas = ExtResource("18_ox11k")
+region = Rect2(38, 0, 19, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2u5dq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6vcge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ip0br")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xyero")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tcusk"]
+atlas = ExtResource("19_7c232")
+region = Rect2(0, 0, 98, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4puye"]
+atlas = ExtResource("19_7c232")
+region = Rect2(98, 0, 98, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q13xq"]
+atlas = ExtResource("19_7c232")
+region = Rect2(196, 0, 98, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_shv2t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tcusk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4puye")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q13xq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
 [node name="StartingScene" type="Node2D" unique_id=402423346]
 script = ExtResource("1_jjbkj")
 
@@ -685,6 +908,226 @@ text = "Admist the darkness of the slave prison"
 [node name="Start_2_a" type="AnimationPlayer" parent="Start_2" unique_id=83756878]
 libraries/ = SubResource("AnimationLibrary_y3gso")
 
+[node name="Control" type="ColorRect" parent="." unique_id=1168568292]
+z_index = 6
+offset_left = 42.5
+offset_top = 20.0
+offset_right = 597.5
+offset_bottom = 345.0
+color = Color(1, 1, 1, 0.7921569)
+
+[node name="SettingTitle" type="Label" parent="Control" unique_id=1935752000]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 20.0
+offset_right = 459.0
+offset_bottom = 91.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_us3gg")
+theme_override_font_sizes/font_size = 70
+text = "Controls"
+horizontal_alignment = 1
+
+[node name="CenturionHelmetBronze" type="Sprite2D" parent="Control/SettingTitle" unique_id=471130341]
+position = Vector2(400, 27)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("9_0xqdj")
+flip_h = true
+
+[node name="BannerChiro" type="Sprite2D" parent="Control/SettingTitle" unique_id=2124113662]
+position = Vector2(-37, 27)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("9_0xqdj")
+
+[node name="Back" type="Button" parent="Control" unique_id=778254079]
+layout_mode = 0
+offset_left = 295.0
+offset_top = 275.0
+offset_right = 535.0
+offset_bottom = 306.0
+theme_override_fonts/font = ExtResource("5_ileah")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_78nhv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lu5up")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ufp3h")
+text = "I'm ready!"
+
+[node name="LMB" type="Sprite2D" parent="Control" unique_id=297532924]
+position = Vector2(300, 155)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("11_5pfr2")
+
+[node name="LMB_label" type="Label" parent="Control" unique_id=1971324099]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.44774774
+anchor_top = 0.24326923
+anchor_right = -0.4009009
+anchor_bottom = 0.25889423
+offset_left = 568.5
+offset_top = 59.4375
+offset_right = 712.6099
+offset_bottom = 90.109375
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_ileah")
+theme_override_font_sizes/font_size = 30
+text = "Attack"
+metadata/_edit_use_anchors_ = true
+
+[node name="RMB" type="Sprite2D" parent="Control" unique_id=1766496334]
+position = Vector2(300, 200)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("12_ym4re")
+
+[node name="RMB_label" type="Label" parent="Control" unique_id=2110271039]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.44774774
+anchor_top = 0.24326923
+anchor_right = -0.4009009
+anchor_bottom = 0.25889423
+offset_left = 568.5
+offset_top = 104.4375
+offset_right = 712.6099
+offset_bottom = 135.10938
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_ileah")
+theme_override_font_sizes/font_size = 30
+text = "Charge"
+metadata/_edit_use_anchors_ = true
+
+[node name="RMB_label2" type="Label" parent="Control" unique_id=838854748]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.44774774
+anchor_top = 0.24326923
+anchor_right = -0.4009009
+anchor_bottom = 0.25889423
+offset_left = 568.5
+offset_top = 129.4375
+offset_right = 734.5
+offset_bottom = 160.10938
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_ileah")
+theme_override_font_sizes/font_size = 20
+text = "(release to throw/launch)"
+metadata/_edit_use_anchors_ = true
+
+[node name="E" type="AnimatedSprite2D" parent="Control" unique_id=262555945]
+position = Vector2(40, 155)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_dmtoa")
+animation = &"Press"
+autoplay = "Press"
+
+[node name="E_label" type="Label" parent="Control" unique_id=1083383610]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.44774774
+anchor_top = 0.24326923
+anchor_right = -0.4009009
+anchor_bottom = 0.25889423
+offset_left = 318.5
+offset_top = 59.4375
+offset_right = 450.5
+offset_bottom = 87.359375
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_ileah")
+theme_override_font_sizes/font_size = 30
+text = "Pick up items"
+metadata/_edit_use_anchors_ = true
+
+[node name="Q" type="AnimatedSprite2D" parent="Control" unique_id=527554450]
+position = Vector2(40, 200)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_4vgl8")
+animation = &"press"
+autoplay = "press"
+
+[node name="Q_label" type="Label" parent="Control" unique_id=1335988574]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.44774774
+anchor_top = 0.21259615
+anchor_right = -0.36126125
+anchor_bottom = 0.23759615
+offset_left = 318.5
+offset_top = 114.40625
+offset_right = 403.5
+offset_bottom = 139.28125
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_ileah")
+theme_override_font_sizes/font_size = 30
+text = "Drop items"
+metadata/_edit_use_anchors_ = true
+
+[node name="WASD" type="Node2D" parent="Control" unique_id=2053888531]
+position = Vector2(40, 10)
+
+[node name="W" type="AnimatedSprite2D" parent="Control/WASD" unique_id=1035120615]
+position = Vector2(100, 100)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_1txas")
+autoplay = "default"
+
+[node name="A" type="AnimatedSprite2D" parent="Control/WASD" unique_id=202782559]
+position = Vector2(140, 100)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_ta6h0")
+autoplay = "default"
+
+[node name="S" type="AnimatedSprite2D" parent="Control/WASD" unique_id=549795291]
+position = Vector2(180, 100)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_31wns")
+autoplay = "default"
+
+[node name="D" type="AnimatedSprite2D" parent="Control/WASD" unique_id=678731639]
+position = Vector2(220, 100)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_2u5dq")
+autoplay = "default"
+
+[node name="WASD_label" type="Label" parent="Control/WASD" unique_id=1264755362]
+offset_left = 250.0
+offset_top = 83.5
+offset_right = 420.0
+offset_bottom = 116.5
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_ileah")
+theme_override_font_sizes/font_size = 30
+text = "Move Controls"
+metadata/_edit_use_anchors_ = true
+
+[node name="Space" type="AnimatedSprite2D" parent="Control" unique_id=771960375]
+position = Vector2(120, 245)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_shv2t")
+autoplay = "default"
+
+[node name="space_label" type="Label" parent="Control" unique_id=445081803]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.16486487
+anchor_top = 0.15716346
+anchor_right = -0.118018016
+anchor_bottom = 0.18216346
+offset_left = 321.5
+offset_top = 177.42188
+offset_right = 361.5
+offset_bottom = 200.42188
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_ileah")
+theme_override_font_sizes/font_size = 30
+text = "Dash"
+metadata/_edit_use_anchors_ = true
+
 [connection signal="timeout" from="Timers/Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="Timers/Timer2" to="." method="_on_timer_2_timeout"]
 [connection signal="timeout" from="Timers/Timer3" to="." method="_on_timer_3_timeout"]
@@ -712,3 +1155,4 @@ libraries/ = SubResource("AnimationLibrary_y3gso")
 [connection signal="timeout" from="Timers/Timer25" to="." method="_on_timer_25_timeout"]
 [connection signal="timeout" from="Timers/Timer26" to="." method="_on_timer_26_timeout"]
 [connection signal="pressed" from="Skip" to="." method="_on_skip_pressed"]
+[connection signal="pressed" from="Control/Back" to="." method="_on_back_pressed"]

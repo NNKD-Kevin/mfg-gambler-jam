@@ -510,7 +510,6 @@ text = "Controls
 "
 
 [node name="Control" type="ColorRect" parent="." unique_id=1035097690]
-visible = false
 layout_mode = 0
 offset_left = 42.5
 offset_top = 20.0

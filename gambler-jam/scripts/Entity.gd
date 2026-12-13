@@ -138,6 +138,8 @@ func _on_hurt(damage: float, kb_dir: Vector2, force: float, stun_duration: float
 		return
 	if attacker.current_weapon=='sword':
 		Global.sword_sound.emit()
+	elif attacker.current_weapon=='axe':
+		Global.axe_sound.emit()
 	if is_player and Global.armor_left>0:
 		Global.armor_left-=1
 		print('Blocked')

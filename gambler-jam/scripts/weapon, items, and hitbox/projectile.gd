@@ -85,5 +85,6 @@ func end() -> void:
 			var throw_dir: Vector2 = -current_direction
 			var throw_speed: float = randf_range(80.0, 120.0)
 			ground_item.set_velocity(throw_dir * throw_speed)
+			ground_item.scale=Vector2(1.5,1.5)
 			get_tree().current_scene.add_child.call_deferred(ground_item)
 	queue_free()
