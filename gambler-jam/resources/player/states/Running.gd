@@ -20,6 +20,8 @@ func on_physics_process(_delta: float) -> void:
 	v=v.rotated(randf()) if Data.DEBUFFS['nauseous']['state'] else v
 	if player.current_weapon=='axe':
 		v=v*0.5
+	if Global.stamina<=1:
+		v=v*0.75
 	player.velocity = v
 	player.move_and_slide()
 	

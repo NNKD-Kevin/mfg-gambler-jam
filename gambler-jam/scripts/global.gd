@@ -10,7 +10,7 @@ var cycle_max=0
 var armor_level=0
 var armor_left=0
 var affect_by_long_range=true
-var stamina=2
+var stamina=5
 
 signal losing
 signal add_health(value)
@@ -28,3 +28,7 @@ var enemy_list={
 	5:['normal','normal','normal','normal','normal','archer','archer','archer','archer','archer','archer'],
 	6:['normal','normal','normal','normal','normal','archer','archer','archer','archer','archer','archer','normal']
 }
+
+
+func _process(delta: float) -> void:
+	stamina=min(5,stamina+delta)
