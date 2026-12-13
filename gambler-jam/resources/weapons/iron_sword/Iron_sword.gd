@@ -1,6 +1,6 @@
 extends Weapon
 
-@export_file("*.tscn") var projectile_path: String
+var projectile_path="res://resources/weapons/iron_sword/projectile/sword_projectile.tscn"
 @onready var sword: AudioStreamPlayer2D = $Sword
 
 var is_charging = false
@@ -17,19 +17,20 @@ func load_stat():
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	
-	if not is_owned_by_ai:
+	if not is_owned_by_ai and Global.stamina>=1:
 		if Input.is_action_pressed("right_c"):
 			charge_projectile(delta)
 		elif is_charging:
 			launch_sword()
+			Global.stamina-=1
 		elif Input.is_action_just_pressed("left_c"):
 			request_attack()
+			Global.stamina-=1
 
 func charge_projectile(delta: float):
-	if !is_charging and Global.stamina>1 or is_owned_by_ai:
+	if !is_charging or is_owned_by_ai:
 			is_charging = true
 			anim_player.play("pull_back")
-			Global.stamina-=1
 		
 	pull_back_strength = min(pull_back_strength + delta * 2, 1.0)
 
@@ -66,26 +67,24 @@ func launch_sword():
 	
 
 func attack():
-	if Global.stamina>1 or is_owned_by_ai:
-		is_attack_queued = false
-		is_attacking = true
-		sword.play()
-		hurtbox_hit.clear()
-		
-		if _owner.get_global_mouse_position().x < _owner.global_position.x:
-			anim_player.play(anim_names[1])
-		else:
-			anim_player.play(anim_names[0])
-		if not is_owned_by_ai: 
-			durability-=1
-			Global.player_weapon_durability-=1
-		if durability==0 and not is_owned_by_ai:
-			_owner.equip_weapon(null)
-			_owner.current_weapon=null
-			Global.weapon_num-=1
-			queue_free()
-			return
-		Global.stamina-=1
+	is_attack_queued = false
+	is_attacking = true
+	sword.play()
+	hurtbox_hit.clear()
+	
+	if _owner.get_global_mouse_position().x < _owner.global_position.x:
+		anim_player.play(anim_names[1])
+	else:
+		anim_player.play(anim_names[0])
+	if not is_owned_by_ai: 
+		durability-=1
+		Global.player_weapon_durability-=1
+	if durability==0 and not is_owned_by_ai:
+		_owner.equip_weapon(null)
+		_owner.current_weapon=null
+		Global.weapon_num-=1
+		queue_free()
+		return
 	
 
 	

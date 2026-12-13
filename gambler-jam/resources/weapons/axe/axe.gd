@@ -17,13 +17,15 @@ func load_stat():
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	
-	if not is_owned_by_ai:
+	if not is_owned_by_ai and Global.stamina>=1:
 		if Input.is_action_pressed("right_c"):
 			charge_projectile(delta)
 		elif is_charging:
 			launch_axe()
+			Global.stamina-=1
 		elif Input.is_action_just_pressed("left_c"):
 			request_attack()
+			Global.stamina-=1
 
 func cancel_charge():
 	is_charging = false

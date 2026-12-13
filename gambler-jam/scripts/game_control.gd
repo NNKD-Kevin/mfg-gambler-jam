@@ -47,6 +47,7 @@ extends Node2D
 @onready var boss_music: AudioStreamPlayer2D = $Music/BossMusic
 @onready var button_sound: AudioStreamPlayer2D = $SFX/ButtonSound
 @onready var color_filter: ColorRect = $CanvasLayer2/ColorFilter
+@onready var stamina_bar: ProgressBar = $CanvasLayer/Stats/StaminaBar
 
 var weapon=preload("res://scenes/items/Ground_item.tscn")
 var sword_res=preload("res://resources/weapons/iron_sword/Iron_sword.tres")
@@ -58,8 +59,7 @@ var weapon_resources=[sword_res,spear_res,mayan_res,bow_res,axe_res]
 var brute_path=preload("res://resources/enemies/brute/Brute.tscn")
 var swordman_path=preload("res://resources/enemies/swordsman/Swordsman.tscn")
 var spearman_path=preload("res://resources/enemies/spearman/Spearman.tscn")
-var axemen_path=preload("res://resources/enemies/axemen/axemen.tscn")
-var melee_enemies=[brute_path,swordman_path,spearman_path,axemen_path]
+var melee_enemies=[brute_path,swordman_path,spearman_path]
 var axeman_path=preload("res://resources/enemies/axemen/axemen.tscn")
 var ranged_enemies=[enemy_archer_path,axeman_path]
 var enemy_archer_path=preload("res://resources/enemies/archer/Archer.tscn")
@@ -94,6 +94,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	color_filter.visible=Data.DEBUFFS['colorblind']['state']
 	health_value.text=str(int(Global.player_health))
+	stamina_bar.value=Global.stamina
 	health_bar.value=Global.player_health
 	match phase:
 		"fighting":

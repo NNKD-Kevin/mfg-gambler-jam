@@ -20,15 +20,17 @@ func load_stat():
 func _process(delta: float) -> void:
 	if is_attacking:
 		return
-	if not is_owned_by_ai:
-		if Input.is_action_pressed("right_c") and Global.stamina>1:
+	if not is_owned_by_ai and Global.stamina>=1:
+		if Input.is_action_pressed("right_c"):
 			charge_projectile(delta)
-		elif is_charging and Global.stamina>1:
+		elif is_charging:
 			launch_spear()
-		elif Input.is_action_pressed("left_c") and Global.stamina>1:
+			Global.stamina-=1
+		elif Input.is_action_pressed("left_c"):
 			pull_back(delta)
 		elif is_pulling_back:
 			release_pull_back()
+			Global.stamina-=1
 
 func launch_spear():
 	Global.spear_sound.emit()

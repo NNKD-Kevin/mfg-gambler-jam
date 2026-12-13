@@ -21,7 +21,6 @@ func on_enter() -> void:
 			transition.emit("Idle")
 	else:
 		Global.stamina -= 1
-		print('duy gay'+str(Global.stamina))
 	animated_sprite.play("rolling")
 	
 	var input_dir = GameInputUtils.movement_inputs()
