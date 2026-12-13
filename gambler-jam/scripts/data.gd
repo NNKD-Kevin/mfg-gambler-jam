@@ -11,7 +11,7 @@ var DEBUFFS={
 	'slippery_hands':{"state":false,'value':25,'name':"Slippery Hands",'description':"Every 10 seconds,\n there is 25% chance\n for you to drop wepons"},
 	'bad_aim':{'state':false,'value':35,'name':'Bad Aim','description':'Your ranged attacks \n may be tilted'},
 	'nauseous':{'state':false,'value':40,'name':'Nauseous','description':'Cannot walk straight'},
-	'colorblind':{'state':true,'value':15,'name':'Colorblind','description':'The world looks...\n less beautiful ?'}
+	'colorblind':{'state':false,'value':15,'name':'Colorblind','description':'The world looks...\n less beautiful ?'}
 }
 
 var BUFFS={
@@ -22,5 +22,5 @@ var BUFFS={
 	"throw_damage":{'type':'stat','stat':'throw_damage','level':0,"state":false,"value":[40,30,25],"name":"Throw damage",'description':'up to level'},
 	"shoot_damage":{'type':'stat','stat':'shoot_damage','level':0,"state":false,"value":[40,30,25],"name":"Shoot damage",'description':'up to level'},
 	"agility":{'type':'effect','state':false,'name':'Gymnastic','description':'Dashes go further'},
-	"armor":{'type':'stat','state':false,'level':-1,'value':[1,2,3],'name':'Armor','description':'Block the first '+str(Global.armor_level+1)+'\n hits every round'}
+	"armor":{'type':'stat','state':false,'level':0,'value':[1,2,3],'name':'Armor','description':'Block the first '+str(Global.armor_level+1)+'\n hits every round'}
 }
