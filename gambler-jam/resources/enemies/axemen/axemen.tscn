@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dqk0fwgc5nj24" path="res://resources/enemies/axemen/Axemen.gd" id="1_7amh4"]
 [ext_resource type="Texture2D" uid="uid://dr6t0ilprnnl7" path="res://assets/shadow.png" id="2_5k1lq"]
 [ext_resource type="Resource" uid="uid://cv8een4dt7xa0" path="res://resources/weapons/axe/axe.tres" id="2_wkknx"]
-[ext_resource type="Texture2D" uid="uid://bm5nfrmbqpbfv" path="res://resources/enemies/brute/art/brute_running.png" id="3_7amh4"]
+[ext_resource type="Texture2D" uid="uid://gaxnq2m3mw7s" path="res://resources/enemies/axemen/art/axeman_running.png" id="4_lhv2a"]
 [ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="4_wkknx"]
 [ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="5_lhv2a"]
 [ext_resource type="Script" uid="uid://bswoff4ua5s57" path="res://resources/enemies/axemen/Chasing.gd" id="6_7amh4"]
@@ -11,20 +11,20 @@
 [ext_resource type="FontFile" uid="uid://ddjb85c8bxosv" path="res://assets/fonts/mac's Extended Minecraft.ttf" id="7_32by5"]
 [ext_resource type="Script" uid="uid://bdf5s6ixjo4px" path="res://resources/enemies/axemen/Thowing.gd" id="7_wkknx"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xe4nt"]
-atlas = ExtResource("3_7amh4")
+[sub_resource type="AtlasTexture" id="AtlasTexture_rmq1v"]
+atlas = ExtResource("4_lhv2a")
 region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hakyl"]
-atlas = ExtResource("3_7amh4")
+[sub_resource type="AtlasTexture" id="AtlasTexture_32by5"]
+atlas = ExtResource("4_lhv2a")
 region = Rect2(32, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tmyhh"]
-atlas = ExtResource("3_7amh4")
+[sub_resource type="AtlasTexture" id="AtlasTexture_2yh63"]
+atlas = ExtResource("4_lhv2a")
 region = Rect2(64, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_2dvv6"]
-atlas = ExtResource("3_7amh4")
+[sub_resource type="AtlasTexture" id="AtlasTexture_3d1ip"]
+atlas = ExtResource("4_lhv2a")
 region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_2yh63"]
@@ -48,16 +48,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_xe4nt")
+"texture": SubResource("AtlasTexture_rmq1v")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hakyl")
+"texture": SubResource("AtlasTexture_32by5")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_tmyhh")
+"texture": SubResource("AtlasTexture_2yh63")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_2dvv6")
+"texture": SubResource("AtlasTexture_3d1ip")
 }],
 "loop": 1,
 "name": &"running",
