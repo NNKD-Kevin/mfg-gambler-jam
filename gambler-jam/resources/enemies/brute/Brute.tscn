@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://bm5nfrmbqpbfv" path="res://resources/enemies/brute/art/brute_running.png" id="8_feik1"]
 [ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="11_05cmv"]
 [ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="12_h2lsi"]
+[ext_resource type="Texture2D" uid="uid://dmx3po2ok08dq" path="res://assets/AncientRome/Misc/Gear.png" id="12_xe4nt"]
 [ext_resource type="Script" uid="uid://56tqykcd0dp3" path="res://resources/enemies/brute/states/Chasing.gd" id="13_3c5ds"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xe4nt"]
@@ -74,6 +75,9 @@ size = Vector2(15, 22)
 [sub_resource type="CircleShape2D" id="CircleShape2D_13qdw"]
 radius = 20.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_r640q"]
+atlas = ExtResource("12_xe4nt")
+
 [node name="Brute" type="CharacterBody2D" unique_id=749678852 node_paths=PackedStringArray("hurtbox", "animated_sprite", "state_machine", "weapon_holder") groups=["ENEMY"]]
 script = ExtResource("1_hakyl")
 attack_range = 35.0
@@ -122,3 +126,17 @@ starting_state = NodePath("Chasing")
 script = ExtResource("13_3c5ds")
 animated_sprite = NodePath("../../AnimatedSprite2D")
 personal_space = NodePath("../../personal_space")
+
+[node name="cycle" type="Sprite2D" parent="." unique_id=1964577396]
+position = Vector2(0, -20)
+scale = Vector2(0.25, 0.25)
+texture = SubResource("AtlasTexture_r640q")
+
+[node name="Label" type="Label" parent="." unique_id=2112112928]
+offset_left = -6.0
+offset_top = -32.0
+offset_right = 7.0
+offset_bottom = -23.0
+theme_override_font_sizes/font_size = 6
+text = "0"
+horizontal_alignment = 1
