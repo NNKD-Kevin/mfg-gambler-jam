@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://dh2spesu2ur6o"]
 
 [ext_resource type="Texture2D" uid="uid://ba5dswheth72e" path="res://resources/boss/art/zeus_idle.png" id="1_bjlos"]
+[ext_resource type="Script" uid="uid://bbepxmv5uux7p" path="res://resources/boss/boss.gd" id="1_tywlf"]
 [ext_resource type="Texture2D" uid="uid://b7qivv4btjnwr" path="res://resources/boss/art/zeus_walking.png" id="2_tywlf"]
 [ext_resource type="Texture2D" uid="uid://y73npdpdvki0" path="res://resources/boss/art/zeus_swinging.png" id="3_mkti4"]
+[ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="5_mkti4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ggxa5"]
 atlas = ExtResource("1_bjlos")
@@ -106,10 +108,33 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Boss" type="CharacterBody2D" unique_id=1145573425]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+size = Vector2(22, 27)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8vrlf"]
+size = Vector2(4, 6)
+
+[node name="Boss" type="CharacterBody2D" unique_id=1145573425 node_paths=PackedStringArray("hurtbox", "animated_sprite") groups=["ENEMY"]]
+script = ExtResource("1_tywlf")
+hurtbox = NodePath("Hurtbox")
+animated_sprite = NodePath("animatedsprite2d")
 
 [node name="animatedsprite2d" type="AnimatedSprite2D" parent="." unique_id=142904482]
 sprite_frames = SubResource("SpriteFrames_1vivr")
-animation = &"idle"
-frame = 1
-frame_progress = 0.057705846
+animation = &"swinging"
+frame_progress = 0.32854763
+
+[node name="skill_cooldown" type="Timer" parent="." unique_id=594508049]
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1311650626]
+collision_layer = 2
+script = ExtResource("5_mkti4")
+metadata/_custom_type_script = "uid://do8rixo0bq7ro"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2095094090]
+position = Vector2(1, -0.5)
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=563377546]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_8vrlf")
