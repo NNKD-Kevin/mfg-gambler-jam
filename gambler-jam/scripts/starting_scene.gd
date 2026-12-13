@@ -300,6 +300,8 @@ func _on_skip_pressed() -> void:
 	start.hide()
 	start_2.hide()
 	skip.hide()
+	dialogue.hide()
+	character.hide()
 
 func _on_timer_26_timeout() -> void:
 	skip.show()
