@@ -13,6 +13,9 @@ extends Node2D
 @onready var skip: Button = $Skip
 @onready var start: Label = $Start
 @onready var start_2: Label = $Start_2
+@onready var control: ColorRect = $Control
+@onready var back: Button = $Control/Back
+@onready var timers: Node = $Timers
 
 
 
@@ -65,6 +68,7 @@ func speak():
 		await get_tree().create_timer(TEXT_SPEED).timeout
 
 func _ready() -> void:
+	control.hide()
 	color_rect.show()
 	player.hide()
 	arena.hide()
@@ -278,12 +282,24 @@ func _on_timer_24_timeout() -> void:
 
 
 func _on_timer_25_timeout() -> void:
-	get_tree().change_scene_to_file("res://scenes/tests/arena_2.tscn")
-	queue_free()
+	dialogue.hide()
+	character.hide()
+	skip.hide()
+	control.show()
 
 func _on_skip_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/tests/arena_2.tscn")
-	queue_free()
+	control.show()
+	$Timers.queue_free()
+	moment.hide()
+	color_rect_2.hide()
+	color_rect_3.hide()
+	arena.show()
+	player.show()
+	soilder.hide()
+	color_rect.hide()
+	start.hide()
+	start_2.hide()
+	skip.hide()
 
 func _on_timer_26_timeout() -> void:
 	skip.show()
@@ -293,3 +309,8 @@ func _on_timer_26_timeout() -> void:
 	start_2_a.play("flash")
 	timer.start()
 	
+
+
+func _on_back_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/tests/arena_2.tscn")
+	queue_free()
