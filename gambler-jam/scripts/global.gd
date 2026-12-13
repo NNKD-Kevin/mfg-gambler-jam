@@ -9,6 +9,8 @@ var weapon_num=0
 var cycle_max=0
 var armor_level=0
 var armor_left=0
+var affect_by_long_range=true
+
 signal losing
 signal add_health(value)
 signal sword_sound

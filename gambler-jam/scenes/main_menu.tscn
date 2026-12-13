@@ -22,6 +22,8 @@
 [ext_resource type="Texture2D" uid="uid://6xtpcjj1iees" path="res://assets/Keys/SPACEALTERNATIVE.png" id="11_j7ex8"]
 [ext_resource type="Texture2D" uid="uid://te8mw254wrrw" path="res://assets/AncientRome/Military/CenturionHelmetBronze.png" id="13_7b55j"]
 [ext_resource type="Texture2D" uid="uid://dawm6pcn6lwo2" path="res://assets/AncientRome/Flags & Banners/BannerChiro_.png" id="14_5pajh"]
+[ext_resource type="Texture2D" uid="uid://def2xyu5gj4uj" path="res://assets/UI elements/lmb.png" id="16_3wgol"]
+[ext_resource type="Texture2D" uid="uid://b3iqegrchuvdu" path="res://assets/UI elements/rmb.png" id="17_1acrt"]
 [ext_resource type="AudioStream" uid="uid://hq07vciiu0mv" path="res://assets/sounds/lofium-rome-lofium-292985.mp3" id="19_hstxw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1dfpl"]
@@ -551,8 +553,72 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_jk1qb")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5dd4i")
 text = "Back to Home Screen >>>"
 
+[node name="LMB" type="Sprite2D" parent="Control" unique_id=567374162]
+position = Vector2(300, 155)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("16_3wgol")
+
+[node name="LMB_label" type="Label" parent="Control" unique_id=1838849415]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.44774774
+anchor_top = 0.24326923
+anchor_right = -0.4009009
+anchor_bottom = 0.25889423
+offset_left = 568.5
+offset_top = 59.4375
+offset_right = 712.6099
+offset_bottom = 90.109375
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("10_qywvv")
+theme_override_font_sizes/font_size = 30
+text = "Attack"
+metadata/_edit_use_anchors_ = true
+
+[node name="RMB" type="Sprite2D" parent="Control" unique_id=863605925]
+position = Vector2(300, 200)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("17_1acrt")
+
+[node name="RMB_label" type="Label" parent="Control" unique_id=1516711558]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.44774774
+anchor_top = 0.24326923
+anchor_right = -0.4009009
+anchor_bottom = 0.25889423
+offset_left = 568.5
+offset_top = 104.4375
+offset_right = 712.6099
+offset_bottom = 135.10938
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("10_qywvv")
+theme_override_font_sizes/font_size = 30
+text = "Charge"
+metadata/_edit_use_anchors_ = true
+
+[node name="RMB_label2" type="Label" parent="Control" unique_id=990006671]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.44774774
+anchor_top = 0.24326923
+anchor_right = -0.4009009
+anchor_bottom = 0.25889423
+offset_left = 568.5
+offset_top = 129.4375
+offset_right = 734.5
+offset_bottom = 160.10938
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("10_qywvv")
+theme_override_font_sizes/font_size = 20
+text = "(release to throw/launch)"
+metadata/_edit_use_anchors_ = true
+
 [node name="E" type="AnimatedSprite2D" parent="Control" unique_id=215097025]
-position = Vector2(282, 116)
+position = Vector2(40, 155)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_ejki1")
 animation = &"Press"
@@ -563,21 +629,22 @@ frame_progress = 0.4071517
 texture_filter = 1
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.0125
-anchor_right = 0.046846848
-anchor_bottom = 0.028125
-offset_left = 309.5
-offset_top = 100.0
-offset_right = 441.5
-offset_bottom = 126.0
+anchor_left = -0.44774774
+anchor_top = 0.24326923
+anchor_right = -0.4009009
+anchor_bottom = 0.25889423
+offset_left = 318.5
+offset_top = 59.4375
+offset_right = 450.5
+offset_bottom = 87.359375
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("10_qywvv")
 theme_override_font_sizes/font_size = 30
-text = ": Pick up items"
+text = "Pick up items"
 metadata/_edit_use_anchors_ = true
 
 [node name="Q" type="AnimatedSprite2D" parent="Control" unique_id=1611337913]
-position = Vector2(283, 175)
+position = Vector2(40, 200)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_iqkd1")
 animation = &"press"
@@ -588,66 +655,64 @@ frame_progress = 0.19166625
 texture_filter = 1
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.0018018018
-anchor_top = 0.01875
-anchor_right = 0.088288285
-anchor_bottom = 0.04375
-offset_left = 309.5
-offset_top = 156.0
-offset_right = 394.5
-offset_bottom = 179.0
+anchor_left = -0.44774774
+anchor_top = 0.21259615
+anchor_right = -0.36126125
+anchor_bottom = 0.23759615
+offset_left = 318.5
+offset_top = 114.40625
+offset_right = 403.5
+offset_bottom = 139.28125
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("10_qywvv")
 theme_override_font_sizes/font_size = 30
-text = ": Drop items"
+text = "Drop items"
 metadata/_edit_use_anchors_ = true
 
 [node name="WASD" type="Node2D" parent="Control" unique_id=1984391900]
-position = Vector2(37, 21)
+position = Vector2(40, 10)
 
 [node name="W" type="AnimatedSprite2D" parent="Control/WASD" unique_id=847757336]
-position = Vector2(103, 118)
+position = Vector2(100, 100)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_eeo6d")
 autoplay = "default"
 frame_progress = 0.15278588
 
 [node name="A" type="AnimatedSprite2D" parent="Control/WASD" unique_id=664381416]
-position = Vector2(63, 155)
+position = Vector2(140, 100)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_jphpq")
 autoplay = "default"
 frame_progress = 0.91476417
 
 [node name="S" type="AnimatedSprite2D" parent="Control/WASD" unique_id=1920420540]
-position = Vector2(104, 155)
+position = Vector2(180, 100)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_sbur7")
 autoplay = "default"
 frame_progress = 0.56881124
 
 [node name="D" type="AnimatedSprite2D" parent="Control/WASD" unique_id=1658754737]
-position = Vector2(145, 155)
+position = Vector2(220, 100)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_4op3a")
 autoplay = "default"
 frame_progress = 0.9656926
 
 [node name="WASD_label" type="Label" parent="Control/WASD" unique_id=1037278158]
-offset_left = 5.5
-offset_top = 64.0
-offset_right = 202.5
-offset_bottom = 97.0
+offset_left = 250.0
+offset_top = 83.5
+offset_right = 420.0
+offset_bottom = 116.5
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("10_qywvv")
 theme_override_font_sizes/font_size = 30
 text = "Move Controls"
-horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Space" type="AnimatedSprite2D" parent="Control" unique_id=386484865]
-visible = false
-position = Vector2(206, 240)
+position = Vector2(120, 245)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_0177n")
 autoplay = "default"
@@ -657,17 +722,18 @@ frame_progress = 0.12660836
 texture_filter = 1
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.015625
-anchor_right = 0.046846848
-anchor_bottom = 0.040625
-offset_left = 311.5
-offset_top = 221.0
-offset_right = 351.5
-offset_bottom = 244.0
+anchor_left = -0.16486487
+anchor_top = 0.15716346
+anchor_right = -0.118018016
+anchor_bottom = 0.18216346
+offset_left = 321.5
+offset_top = 177.42188
+offset_right = 361.5
+offset_bottom = 200.42188
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("10_qywvv")
 theme_override_font_sizes/font_size = 30
-text = ": Dash"
+text = "Dash"
 metadata/_edit_use_anchors_ = true
 
 [node name="BGM" type="AudioStreamPlayer2D" parent="." unique_id=2070570665]

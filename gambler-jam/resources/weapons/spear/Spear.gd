@@ -49,6 +49,8 @@ func launch_spear():
 	var critical = check_critical()
 	if critical:
 		damage *= 1 + owner_attributes.get_("critical_damage_%")
+	if not Global.affect_by_long_range:
+		damage=0
 	var aim_direction: Vector2 = (mous_pos - proj.global_position).normalized()
 	if Data.DEBUFFS['bad_aim']['state']:
 		aim_direction=aim_direction.rotated(0.3)
