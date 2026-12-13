@@ -16,7 +16,7 @@
 - Each weapon have it's own durability, it will break at some point! The weapon will wear down faster if you throw them!
 - There is a small percentage that your blows will be critical
 
-<img width="167" height="119" alt="image" src="https://github.com/user-attachments/assets/64f61110-7f6d-490c-afce-d810b06235d2" />
+<img width="236" height="149" alt="Screenshot 2026-12-13 212527" src="https://github.com/user-attachments/assets/8bdf79c9-89d4-432e-993c-1a81fc57e87f" />
 
 - Betweeen each waves, you will grow stronger with some training buffs!, The buffs are:
   - Speed: Increase the player's running speed!
