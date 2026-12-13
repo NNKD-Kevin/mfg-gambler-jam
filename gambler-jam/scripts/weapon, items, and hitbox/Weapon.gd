@@ -44,7 +44,7 @@ func request_attack():
 		is_attack_queued = true
 
 func attack():
-	if Global.stamina>1 or is_owned_by_ai:
+	if is_owned_by_ai:
 		is_attack_queued = false
 		is_attacking = true
 		
@@ -59,7 +59,6 @@ func attack():
 			Global.weapon_num-=1
 			queue_free()
 			return
-		Global.stamina-=1
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if not (area is Hurtbox):
 		return

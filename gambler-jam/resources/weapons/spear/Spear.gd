@@ -26,11 +26,13 @@ func _process(delta: float) -> void:
 		elif is_charging:
 			launch_spear()
 			Global.stamina-=1
+			print('bruh')
 		elif Input.is_action_pressed("left_c"):
 			pull_back(delta)
 		elif is_pulling_back:
 			release_pull_back()
 			Global.stamina-=1
+			print('bruh')
 
 func launch_spear():
 	Global.spear_sound.emit()
