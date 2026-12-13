@@ -34,7 +34,6 @@ func launch_spear():
 	Global.spear_sound.emit()
 	if not is_owned_by_ai:
 		Global.player_weapon_durability-=5
-		durability-=5
 	if durability==0 and not is_owned_by_ai:
 		_owner.equip_weapon(null)
 		Global.weapon_num-=1
@@ -44,13 +43,15 @@ func launch_spear():
 	var proj = projectile_scene.instantiate()
 	get_tree().current_scene.add_child(proj)
 	proj.global_position = hitbox.global_position
-	proj.durability=durability
+	proj.durability=durability-5
 	var mous_pos: Vector2 = _owner.get_global_mouse_position()
 	var damage = (attributes.get_("projectile_damage")) * charging_strength
 	var critical = check_critical()
 	if critical:
 		damage *= 1 + owner_attributes.get_("critical_damage_%")
 	var aim_direction: Vector2 = (mous_pos - proj.global_position).normalized()
+	if Data.DEBUFFS['bad_aim']['state']:
+		aim_direction=aim_direction.rotated(0.3)
 	proj.load_(_owner, aim_direction, 600.0 * charging_strength, randf_range(-0.2, 0.2), damage, round(charging_strength * 2),critical)
 
 	is_charging = false

@@ -29,6 +29,8 @@ func shoot():
 	if not is_owned_by_ai:
 		var mous_pos: Vector2 = _owner.get_global_mouse_position()
 		aim_direction = (mous_pos - proj.global_position).normalized()
+		if Data.DEBUFFS['bad_aim']['state']:
+			aim_direction=aim_direction.rotated(0.3)
 		critical = check_critical()
 		if critical:
 			damage *= 1 + owner_attributes.get_("critical_damage_%")

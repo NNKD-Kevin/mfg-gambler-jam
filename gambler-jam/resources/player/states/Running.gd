@@ -17,6 +17,7 @@ func on_physics_process(_delta: float) -> void:
 		v = v.move_toward(direction * speed, acceleration * _delta)
 	else:
 		v = v.move_toward(Vector2.ZERO, friction * _delta) if not Data.DEBUFFS['restless']['state'] else v.move_toward(random_vector*speed, 0) 
+	v=v.rotated(randf()) if Data.DEBUFFS['nauseous']['state'] else v
 	player.velocity = v
 	
 	player.move_and_slide()

@@ -53,6 +53,8 @@ func launch_sword():
 	if critical:
 		damage *= 1 + owner_attributes.get_("critical_damage_%")
 	var aim_direction: Vector2 = (mous_pos - proj.global_position).normalized()
+	if Data.DEBUFFS['bad_aim']['state']:
+		aim_direction=aim_direction.rotated(0.3)
 	proj.load_(_owner, aim_direction, 600.0 * pull_back_strength, randf_range(-1, 1), damage, 1.0,critical)
 	
 	is_charging = false
