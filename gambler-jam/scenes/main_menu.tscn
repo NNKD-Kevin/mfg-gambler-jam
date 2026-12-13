@@ -7,11 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://pw610peb2hma" path="res://assets/UI elements/gear.png" id="6_3wgol"]
 [ext_resource type="Texture2D" uid="uid://cs5jdpjgnlynk" path="res://assets/Keys/Q.png" id="6_flqon"]
 [ext_resource type="Texture2D" uid="uid://2aegoyseasjt" path="res://assets/UI elements/laurel.png" id="7_1acrt"]
-[ext_resource type="Texture2D" uid="uid://dxgpmoipklry6" path="res://assets/AncientRome/Architecture/ColloseumNew_.png" id="7_j7ex8"]
 [ext_resource type="Texture2D" uid="uid://78mt3u0mv8gy" path="res://assets/Keys/W.png" id="7_rcqid"]
 [ext_resource type="Texture2D" uid="uid://ialoejpaia26" path="res://assets/Keys/A.png" id="8_1ajci"]
 [ext_resource type="Script" uid="uid://bjp7wmftegue1" path="res://scripts/m_volume.gd" id="8_8egab"]
-[ext_resource type="Texture2D" uid="uid://cbwbr82hqpshx" path="res://assets/AncientRome/People/Emperor.png" id="8_a8gd2"]
 [ext_resource type="Script" uid="uid://cp2je0utfa6rm" path="res://scripts/full_screen.gd" id="8_svtp6"]
 [ext_resource type="Texture2D" uid="uid://bxqinys76lp6r" path="res://assets/UI elements/amphora.png" id="8_vr8o3"]
 [ext_resource type="Script" uid="uid://cr8k11bwcsk1w" path="res://scripts/v_sync.gd" id="9_1dfpl"]
@@ -20,8 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://dd7xpr0vxalyu" path="res://assets/Keys/D.png" id="10_5pajh"]
 [ext_resource type="FontFile" uid="uid://bpisb66wtrckv" path="res://assets/fonts/Jersey15-Regular.ttf" id="10_qywvv"]
 [ext_resource type="Texture2D" uid="uid://6xtpcjj1iees" path="res://assets/Keys/SPACEALTERNATIVE.png" id="11_j7ex8"]
-[ext_resource type="Texture2D" uid="uid://te8mw254wrrw" path="res://assets/AncientRome/Military/CenturionHelmetBronze.png" id="13_7b55j"]
-[ext_resource type="Texture2D" uid="uid://dawm6pcn6lwo2" path="res://assets/AncientRome/Flags & Banners/BannerChiro_.png" id="14_5pajh"]
+[ext_resource type="Texture2D" uid="uid://42bug4xpvt7s" path="res://assets/UI elements/controller.png" id="12_svtp6"]
 [ext_resource type="Texture2D" uid="uid://def2xyu5gj4uj" path="res://assets/UI elements/lmb.png" id="16_3wgol"]
 [ext_resource type="Texture2D" uid="uid://b3iqegrchuvdu" path="res://assets/UI elements/rmb.png" id="17_1acrt"]
 [ext_resource type="AudioStream" uid="uid://hq07vciiu0mv" path="res://assets/sounds/lofium-rome-lofium-292985.mp3" id="19_hstxw"]
@@ -320,12 +317,12 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_qywvv")
 theme_override_styles/hover = SubResource("StyleBoxFlat_3wgol")
 text = "Start Game"
 
-[node name="LaurelsGold" type="Sprite2D" parent="VBoxContainer/Play" unique_id=905046658]
+[node name="LaurelsLeft" type="Sprite2D" parent="VBoxContainer/Play" unique_id=905046658]
 position = Vector2(120, 33)
 scale = Vector2(1.297, 1.297)
 texture = ExtResource("7_1acrt")
 
-[node name="LaurelsGold2" type="Sprite2D" parent="VBoxContainer/Play" unique_id=342052372]
+[node name="LaurelsRight" type="Sprite2D" parent="VBoxContainer/Play" unique_id=342052372]
 position = Vector2(350, 33)
 scale = Vector2(1.2968749, 1.2968749)
 texture = ExtResource("7_1acrt")
@@ -377,6 +374,7 @@ scale = Vector2(1.458, 1.458)
 texture = ExtResource("8_vr8o3")
 
 [node name="Settings" type="ColorRect" parent="." unique_id=502167326]
+visible = false
 layout_mode = 0
 offset_left = 42.5
 offset_top = 20.0
@@ -396,15 +394,15 @@ theme_override_font_sizes/font_size = 70
 text = "Settings"
 horizontal_alignment = 1
 
-[node name="ColloseumNew" type="Sprite2D" parent="Settings/SettingTitle" unique_id=807519942]
-position = Vector2(387.00006, 32)
-scale = Vector2(1.875, 1.875)
-texture = ExtResource("7_j7ex8")
+[node name="GearLeft" type="Sprite2D" parent="Settings/SettingTitle" unique_id=2135172086]
+position = Vector2(-35, 27)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("6_3wgol")
 
-[node name="Emperor" type="Sprite2D" parent="Settings/SettingTitle" unique_id=2135172086]
-position = Vector2(-39.999985, 25)
-scale = Vector2(1.6875, 1.6875)
-texture = ExtResource("8_a8gd2")
+[node name="GearRight" type="Sprite2D" parent="Settings/SettingTitle" unique_id=807519942]
+position = Vector2(382, 27)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("6_3wgol")
 
 [node name="Full Screen" type="CheckBox" parent="Settings" unique_id=1951749570]
 layout_mode = 0
@@ -512,6 +510,7 @@ text = "Controls
 "
 
 [node name="Control" type="ColorRect" parent="." unique_id=1035097690]
+visible = false
 layout_mode = 0
 offset_left = 42.5
 offset_top = 20.0
@@ -531,15 +530,16 @@ theme_override_font_sizes/font_size = 70
 text = "Controls"
 horizontal_alignment = 1
 
-[node name="CenturionHelmetBronze" type="Sprite2D" parent="Control/SettingTitle" unique_id=422145687]
-position = Vector2(391, 27)
-scale = Vector2(1.90625, 1.90625)
-texture = ExtResource("13_7b55j")
+[node name="ControllerLeft" type="Sprite2D" parent="Control/SettingTitle" unique_id=1297655363]
+position = Vector2(-37, 27)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("12_svtp6")
 
-[node name="BannerChiro" type="Sprite2D" parent="Control/SettingTitle" unique_id=1297655363]
-position = Vector2(-45, 23)
-scale = Vector2(2.125, 2.125)
-texture = ExtResource("14_5pajh")
+[node name="ControllerRight" type="Sprite2D" parent="Control/SettingTitle" unique_id=422145687]
+position = Vector2(400, 27)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("12_svtp6")
+flip_h = true
 
 [node name="Back" type="Button" parent="Control" unique_id=150727228]
 layout_mode = 0
