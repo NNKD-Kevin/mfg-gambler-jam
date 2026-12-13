@@ -187,6 +187,8 @@ func choose_potion(index):
 			Data.DEBUFFS[b]["state"]=true
 			print("Gambling gave you: ", Data.DEBUFFS[b]["name"])
 	Global.add_health.emit(potion_choices[index]["value"])
+	start_new_wave()
+func start_new_wave():
 	phase='fighting'
 	war_drum.play()
 	spawning=true
@@ -247,8 +249,7 @@ func _on_water_pressed() -> void:
 	if Global.player_health>=15:
 		phase='fighting'
 		spawning=true
-		if Global.wave<5: Global.wave+=1
-		enemy_list=Global.enemy_list[Global.wave]
+		start_new_wave()
 
 
 func _on_weapon_timer_timeout() -> void:
