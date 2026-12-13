@@ -8,8 +8,7 @@
 [ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://assets/fonts/Pix32.ttf" id="6_8rk36"]
 [ext_resource type="Texture2D" uid="uid://dwv6n56vp36tw" path="res://resources/enemies/swordsman/art/swordsman_idle.png" id="6_oemso"]
 [ext_resource type="FontFile" uid="uid://dv1b3wslrbo68" path="res://assets/fonts/Pixelout Personal Use Only.ttf" id="8_us3gg"]
-[ext_resource type="Texture2D" uid="uid://te8mw254wrrw" path="res://assets/AncientRome/Military/CenturionHelmetBronze.png" id="9_y3gso"]
-[ext_resource type="Texture2D" uid="uid://dawm6pcn6lwo2" path="res://assets/AncientRome/Flags & Banners/BannerChiro_.png" id="10_a8kfl"]
+[ext_resource type="Texture2D" uid="uid://42bug4xpvt7s" path="res://assets/UI elements/controller.png" id="9_0xqdj"]
 [ext_resource type="Texture2D" uid="uid://def2xyu5gj4uj" path="res://assets/UI elements/lmb.png" id="11_5pfr2"]
 [ext_resource type="Texture2D" uid="uid://b3iqegrchuvdu" path="res://assets/UI elements/rmb.png" id="12_ym4re"]
 [ext_resource type="Texture2D" uid="uid://bxr720gx3clc6" path="res://assets/Keys/E.png" id="13_h6sk6"]
@@ -930,14 +929,15 @@ text = "Controls"
 horizontal_alignment = 1
 
 [node name="CenturionHelmetBronze" type="Sprite2D" parent="Control/SettingTitle" unique_id=471130341]
-position = Vector2(391, 27)
-scale = Vector2(1.90625, 1.90625)
-texture = ExtResource("9_y3gso")
+position = Vector2(400, 27)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("9_0xqdj")
+flip_h = true
 
 [node name="BannerChiro" type="Sprite2D" parent="Control/SettingTitle" unique_id=2124113662]
-position = Vector2(-45, 23)
-scale = Vector2(2.125, 2.125)
-texture = ExtResource("10_a8kfl")
+position = Vector2(-37, 27)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("9_0xqdj")
 
 [node name="Back" type="Button" parent="Control" unique_id=778254079]
 layout_mode = 0
