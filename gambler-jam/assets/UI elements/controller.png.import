@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcs6vj6a3oarj"
-path="res://.godot/imported/Emperor_.png-2c0bf4ed1c062f5676555620cb881607.ctex"
+uid="uid://42bug4xpvt7s"
+path="res://.godot/imported/controller.png-be1e4f7b7a3a37e4a346626065bef636.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/AncientRome/People/Emperor_.png"
-dest_files=["res://.godot/imported/Emperor_.png-2c0bf4ed1c062f5676555620cb881607.ctex"]
+source_file="res://assets/UI elements/controller.png"
+dest_files=["res://.godot/imported/controller.png-be1e4f7b7a3a37e4a346626065bef636.ctex"]
 
 [params]
 

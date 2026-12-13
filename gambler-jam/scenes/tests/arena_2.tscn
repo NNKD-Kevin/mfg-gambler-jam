@@ -1143,7 +1143,6 @@ autostart = true
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=491449944]
 
 [node name="Potions" type="Panel" parent="CanvasLayer" unique_id=362712331]
-visible = false
 offset_left = 82.5
 offset_top = 60.0
 offset_right = 557.5
@@ -1299,11 +1298,10 @@ region_enabled = true
 region_rect = Rect2(96, 0, 32, 32)
 
 [node name="Training" type="Panel" parent="CanvasLayer" unique_id=818763020]
-visible = false
 offset_left = 141.0
 offset_top = 56.0
 offset_right = 501.0
-offset_bottom = 256.0
+offset_bottom = 276.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_4unou")
 
 [node name="Label" type="Label" parent="CanvasLayer/Training" unique_id=947642920]

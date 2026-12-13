@@ -45,7 +45,6 @@ extends Node2D
 @onready var bgm_1: AudioStreamPlayer2D = $Music/BGM1
 @onready var boss_music: AudioStreamPlayer2D = $Music/BossMusic
 @onready var button_sound: AudioStreamPlayer2D = $SFX/ButtonSound
-@onready var color_filter: ColorRect = $CanvasLayer2/ColorFilter
 
 var weapon=preload("res://scenes/items/Ground_item.tscn")
 var sword_res=preload("res://resources/weapons/iron_sword/Iron_sword.tres")
@@ -87,7 +86,6 @@ func _ready() -> void:
 		spawn_weapon()
 
 func _process(delta: float) -> void:
-	color_filter.visible=Data.DEBUFFS['colorblind']['state']
 	health_value.text=str(int(Global.player_health))
 	health_bar.value=Global.player_health
 	match phase:
@@ -185,7 +183,11 @@ func choose_potion(index):
 			Data.DEBUFFS[b]["state"]=true
 			print("Gambling gave you: ", Data.DEBUFFS[b]["name"])
 	Global.add_health.emit(potion_choices[index]["value"])
-	start_new_round()
+	phase='fighting'
+	war_drum.play()
+	spawning=true
+	if Global.wave<5: Global.wave+=1
+	enemy_list=Global.enemy_list[Global.wave]
 func load_trains():
 	training_choices=[]
 	while len(training_choices)<3:
@@ -202,12 +204,6 @@ func choose_train(index):
 	if type=='effect':
 		training_choices[index]["state"]=true
 	elif type=='stat':
-		if training_choices[index]['name']=='Armor':
-			Global.armor_level+=1
-			potion_popping.play()
-			phase='potions'
-			load_potions()
-			return
 		var level=training_choices[index]['level']
 		level+=1
 		training_choices[index]['level']=level
@@ -215,19 +211,13 @@ func choose_train(index):
 			training_choices[index]["state"]=true
 		var stat=training_choices[index]['stat']
 		var a=player.attributes.get_(stat)
-		a*=(1+training_choices[index]["value"][level-1]/100.0)
+		a*=(1+training_choices[index]["value"][level-1]/100)
 		player.attributes.set_(stat, a)
 	potion_popping.play()
 	phase='potions'
 	load_potions()
 	
-func start_new_round():
-	phase='fighting'
-	Global.armor_left=Global.armor_level
-	war_drum.play()
-	spawning=true
-	if Global.wave<5: Global.wave+=1
-	enemy_list=Global.enemy_list[Global.wave]
+
 func lose_scene():
 	var i=defeat_scene.instantiate()
 	add_child(i)
@@ -248,7 +238,11 @@ func _on_potion_3_pressed() -> void:
 
 func _on_water_pressed() -> void:
 	if Global.player_health>=15:
-		start_new_round()
+		phase='fighting'
+		spawning=true
+		if Global.wave<5: Global.wave+=1
+		enemy_list=Global.enemy_list[Global.wave]
+
 
 func _on_weapon_timer_timeout() -> void:
 	print(Global.weapon_num)
