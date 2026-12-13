@@ -25,6 +25,11 @@ func _process(delta: float) -> void:
 		elif Input.is_action_just_pressed("left_c"):
 			request_attack()
 
+func cancel_charge():
+	is_charging = false
+	pull_back_strength = 0.0
+	anim_player.play(&"RESET")
+
 func charge_projectile(delta: float):
 	if !is_charging:
 			is_charging = true

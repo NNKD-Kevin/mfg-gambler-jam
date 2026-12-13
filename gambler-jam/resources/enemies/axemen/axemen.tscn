@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://dos4ub03dntfa"]
+
+[ext_resource type="Script" uid="uid://dqk0fwgc5nj24" path="res://resources/enemies/axemen/Axemen.gd" id="1_7amh4"]
+[ext_resource type="Texture2D" uid="uid://dr6t0ilprnnl7" path="res://assets/shadow.png" id="2_5k1lq"]
+[ext_resource type="Texture2D" uid="uid://bm5nfrmbqpbfv" path="res://resources/enemies/brute/art/brute_running.png" id="3_7amh4"]
+[ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="4_wkknx"]
+[ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="5_lhv2a"]
+[ext_resource type="Script" uid="uid://bswoff4ua5s57" path="res://resources/enemies/axemen/Chasing.gd" id="6_7amh4"]
+[ext_resource type="Texture2D" uid="uid://cptmolbp4yd6" path="res://assets/UI elements/laurel-crown.png" id="6_rmq1v"]
+[ext_resource type="FontFile" uid="uid://ddjb85c8bxosv" path="res://assets/fonts/mac's Extended Minecraft.ttf" id="7_32by5"]
+[ext_resource type="Script" uid="uid://bdf5s6ixjo4px" path="res://resources/enemies/axemen/Thowing.gd" id="7_wkknx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xe4nt"]
+atlas = ExtResource("3_7amh4")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hakyl"]
+atlas = ExtResource("3_7amh4")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tmyhh"]
+atlas = ExtResource("3_7amh4")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2dvv6"]
+atlas = ExtResource("3_7amh4")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2yh63"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xe4nt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hakyl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tmyhh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2dvv6")
+}],
+"loop": 1,
+"name": &"running",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3d1ip"]
+size = Vector2(12, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_me7fh"]
+size = Vector2(15, 22)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pkkec"]
+radius = 20.0
+
+[node name="Axemen" type="CharacterBody2D" unique_id=263325380 groups=["ENEMY"]]
+script = ExtResource("1_7amh4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1034258380]
+modulate = Color(1, 1, 1, 0.19607843)
+position = Vector2(0, -5)
+texture = ExtResource("2_5k1lq")
+
+[node name="WeaponHolder" type="Node2D" parent="." unique_id=1427444749]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1961907907]
+position = Vector2(0, -5)
+sprite_frames = SubResource("SpriteFrames_2yh63")
+animation = &"running"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2143865194]
+shape = SubResource("RectangleShape2D_3d1ip")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=419536756]
+collision_layer = 2
+script = ExtResource("4_wkknx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1082153612]
+position = Vector2(0.5, -5)
+shape = SubResource("RectangleShape2D_me7fh")
+
+[node name="personal_space" type="Area2D" parent="." unique_id=1594779780]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="personal_space" unique_id=282598408]
+shape = SubResource("CircleShape2D_pkkec")
+
+[node name="State Machine" type="Node" parent="." unique_id=1539266906 node_paths=PackedStringArray("starting_state")]
+script = ExtResource("5_lhv2a")
+starting_state = NodePath("Chasing")
+
+[node name="Chasing" type="Node" parent="State Machine" unique_id=1027741271 node_paths=PackedStringArray("animated_sprite", "personal_space")]
+script = ExtResource("6_7amh4")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+personal_space = NodePath("../../personal_space")
+
+[node name="Throwing" type="Node" parent="State Machine" unique_id=1902014262 node_paths=PackedStringArray("animated_sprite", "personal_space")]
+script = ExtResource("7_wkknx")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+personal_space = NodePath("../../personal_space")
+
+[node name="cycle" type="Sprite2D" parent="." unique_id=469430806]
+position = Vector2(0, -22)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("6_rmq1v")
+
+[node name="Label" type="Label" parent="." unique_id=47002434]
+offset_left = -6.0
+offset_top = -35.0
+offset_right = 7.0
+offset_bottom = -26.0
+theme_override_fonts/font = ExtResource("7_32by5")
+theme_override_font_sizes/font_size = 8
+text = "0"
+horizontal_alignment = 1
