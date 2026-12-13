@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dqk0fwgc5nj24" path="res://resources/enemies/axemen/Axemen.gd" id="1_7amh4"]
 [ext_resource type="Texture2D" uid="uid://dr6t0ilprnnl7" path="res://assets/shadow.png" id="2_5k1lq"]
+[ext_resource type="Resource" uid="uid://cv8een4dt7xa0" path="res://resources/weapons/axe/axe.tres" id="2_wkknx"]
 [ext_resource type="Texture2D" uid="uid://bm5nfrmbqpbfv" path="res://resources/enemies/brute/art/brute_running.png" id="3_7amh4"]
 [ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="4_wkknx"]
 [ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="5_lhv2a"]
@@ -72,8 +73,15 @@ size = Vector2(15, 22)
 [sub_resource type="CircleShape2D" id="CircleShape2D_pkkec"]
 radius = 20.0
 
-[node name="Axemen" type="CharacterBody2D" unique_id=263325380 groups=["ENEMY"]]
+[node name="Axemen" type="CharacterBody2D" unique_id=263325380 node_paths=PackedStringArray("hurtbox", "animated_sprite", "state_machine", "weapon_holder") groups=["ENEMY"]]
 script = ExtResource("1_7amh4")
+attack_range = 60.0
+hurtbox = NodePath("Hurtbox")
+animated_sprite = NodePath("AnimatedSprite2D")
+state_machine = NodePath("State Machine")
+s_weapon = ExtResource("2_wkknx")
+weapon_holder = NodePath("WeaponHolder")
+ally_groups = Array[String](["ENEMY"])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1034258380]
 modulate = Color(1, 1, 1, 0.19607843)
