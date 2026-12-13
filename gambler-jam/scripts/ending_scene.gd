@@ -1,12 +1,12 @@
 extends Node2D
 
 #Sprite
-@onready var emperor: AnimatedSprite2D = $Emperor
+@onready var athena: AnimatedSprite2D = $Athena
 @onready var slave: AnimatedSprite2D = $Slave
 
 
 #animations
-@onready var emperor_a: AnimationPlayer = $Emperor/Emperor_a
+@onready var athena_a: AnimationPlayer = $Athena/Athena_a
 @onready var slave_a: AnimationPlayer = $Slave/Slave_a
 @onready var animation_player: AnimationPlayer = $Curtain/AnimationPlayer
 @onready var angels_a: AnimationPlayer = $Angels/Angels_a
@@ -86,13 +86,13 @@ func _on_heaven_t_timeout() -> void:
 	
 
 func _on_timer_13_timeout() -> void:
-	$Emperor.scale = Vector2(5,5)
+	$Athena.scale = Vector2(2,2)
 	$Slave.scale = Vector2(5,5)
-	emperor.visible = true
+	athena.visible = true
 	slave.visible = true
 	dialogue.visible = true
 	character.visible = true
-	emperor_a.play("enlarge")
+	athena_a.play("enlarge")
 	$Character.text = " Athena"
 	
 	MSG = " Mortal... step forward. You stand before the heavens, having accomplished what no man has ever
@@ -104,7 +104,7 @@ func _on_timer_13_timeout() -> void:
 
 
 func _on_timer_1_timeout() -> void:
-	emperor_a.play("diminish")
+	athena_a.play("diminish")
 	slave_a.play("enlarge")
 	$Character.text = " You"
 	$Dialogue.text = ""
@@ -114,7 +114,7 @@ func _on_timer_1_timeout() -> void:
 
 
 func _on_timer_2_timeout() -> void:
-	emperor_a.play("enlarge")
+	athena_a.play("enlarge")
 	slave_a.play("diminish")
 	$Character.text = " Athena"
 	$Dialogue.text = ""
@@ -124,7 +124,7 @@ func _on_timer_2_timeout() -> void:
 	timer_3.start()
 
 func _on_timer_3_timeout() -> void:
-	emperor_a.play("diminish")
+	athena_a.play("diminish")
 	slave_a.play("enlarge")
 	$Character.text = " You"
 	$Dialogue.text = ""
@@ -133,7 +133,7 @@ func _on_timer_3_timeout() -> void:
 	timer_4.start()
 
 func _on_timer_4_timeout() -> void:
-	emperor_a.play("enlarge")
+	athena_a.play("enlarge")
 	slave_a.play("diminish")
 	$Character.text = " Athena"
 	$Dialogue.text = ""
@@ -143,7 +143,7 @@ func _on_timer_4_timeout() -> void:
 
 
 func _on_timer_5_timeout() -> void:
-	emperor_a.play("diminish")
+	athena_a.play("diminish")
 	slave_a.play("enlarge")
 	$Character.text = " You"
 	$Dialogue.text = ""
@@ -153,7 +153,7 @@ func _on_timer_5_timeout() -> void:
 
 
 func _on_timer_6_timeout() -> void:
-	emperor_a.play("enlarge")
+	athena_a.play("enlarge")
 	slave_a.play("diminish")
 	$Character.text = " Athena"
 	$Dialogue.text = ""
@@ -162,7 +162,7 @@ func _on_timer_6_timeout() -> void:
 	timer_7.start()
 
 func _on_timer_7_timeout() -> void:
-	emperor_a.play("diminish")
+	athena_a.play("diminish")
 	slave_a.play("enlarge")
 	$Character.text = " You"
 	$Dialogue.text = ""
@@ -171,7 +171,7 @@ func _on_timer_7_timeout() -> void:
 	timer_8.start()
 
 func _on_timer_8_timeout() -> void:
-	emperor_a.play("enlarge")
+	athena_a.play("enlarge")
 	slave_a.play("diminish")
 	$Character.text = " Athena"
 	$Dialogue.text = ""
@@ -181,7 +181,7 @@ func _on_timer_8_timeout() -> void:
 
 
 func _on_timer_9_timeout() -> void:
-	emperor_a.play("diminish")
+	athena_a.play("diminish")
 	slave_a.play("enlarge")
 	$Character.text = " You"
 	$Dialogue.text = ""
@@ -191,7 +191,7 @@ func _on_timer_9_timeout() -> void:
 
 
 func _on_timer_10_timeout() -> void:
-	emperor_a.play("enlarge")
+	athena_a.play("enlarge")
 	slave_a.play("diminish")
 	$Character.text = " Athena"
 	$Dialogue.text = ""
@@ -200,7 +200,7 @@ func _on_timer_10_timeout() -> void:
 	timer_11.start()
 
 func _on_timer_11_timeout() -> void:
-	emperor_a.play("diminish")
+	athena_a.play("diminish")
 	slave_a.play("enlarge")
 	$Character.text = " You"
 	$Dialogue.text = ""
@@ -209,7 +209,7 @@ func _on_timer_11_timeout() -> void:
 	timer_12.start()
 
 func _on_timer_12_timeout() -> void:
-	emperor_a.play("enlarge")
+	athena_a.play("enlarge")
 	slave_a.play("diminish")
 	$Character.text = " Athena"
 	$Dialogue.text = ""
