@@ -140,7 +140,7 @@ _data = {
 
 [node name="Iron_Sword" type="Node2D" unique_id=1147053055 node_paths=PackedStringArray("anim_player", "hitbox")]
 script = ExtResource("1_27sab")
-projectile_path = "uid://sa1i12rtscr2"
+projectile_path = "uid://ck8ix7pgigrav"
 anim_player = NodePath("AnimationPlayer")
 hitbox = NodePath("Hitbox")
 anim_names = Array[String](["attack", "attack_2"])
