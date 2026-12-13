@@ -1,16 +1,51 @@
 [gd_scene format=3 uid="uid://bu6v3mk3olgq4"]
 
-[ext_resource type="Texture2D" uid="uid://cbwbr82hqpshx" path="res://assets/AncientRome/People/Emperor.png" id="1_0vjt2"]
 [ext_resource type="Script" uid="uid://b7olv2g4vnu6n" path="res://scripts/ending_scene.gd" id="1_u14vp"]
+[ext_resource type="Texture2D" uid="uid://ba5dswheth72e" path="res://resources/boss/art/zeus_idle.png" id="2_7678q"]
 [ext_resource type="Texture2D" uid="uid://c21o568rysexa" path="res://resources/player/art/player_idle.png" id="3_5cw1r"]
 [ext_resource type="FontFile" uid="uid://bpisb66wtrckv" path="res://assets/fonts/Jersey15-Regular.ttf" id="4_7678q"]
-[ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://assets/fonts/Pix32.ttf" id="4_agp5w"]
 [ext_resource type="Texture2D" uid="uid://663veg7d6l2v" path="res://assets/Freedom png.jpg" id="5_qar6k"]
 [ext_resource type="FontFile" uid="uid://dv1b3wslrbo68" path="res://assets/fonts/Pixelout Personal Use Only.ttf" id="6_5cw1r"]
 [ext_resource type="AudioStream" uid="uid://blus2sh71qg1g" path="res://assets/sounds/tatamusic-epic-epic-music-644601.mp3" id="7_5cw1r"]
 [ext_resource type="Texture2D" uid="uid://dubbltqjis3jl" path="res://assets/Cloud Tileset.png" id="8_tnx00"]
 
-[sub_resource type="Animation" id="Animation_agp5w"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jup5"]
+atlas = ExtResource("2_7678q")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mgabq"]
+atlas = ExtResource("2_7678q")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iryql"]
+atlas = ExtResource("2_7678q")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ol5xn"]
+atlas = ExtResource("2_7678q")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iqkd1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7jup5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mgabq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iryql")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ol5xn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_f2gu2"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -25,7 +60,7 @@ tracks/0/keys = {
 "values": [Vector2(5, 5)]
 }
 
-[sub_resource type="Animation" id="Animation_i70nl"]
+[sub_resource type="Animation" id="Animation_l5x0d"]
 resource_name = "diminish"
 length = 0.1
 tracks/0/type = "value"
@@ -41,7 +76,7 @@ tracks/0/keys = {
 "values": [Vector2(8, 8), Vector2(5, 5)]
 }
 
-[sub_resource type="Animation" id="Animation_qar6k"]
+[sub_resource type="Animation" id="Animation_1pdjf"]
 resource_name = "enlarge"
 length = 0.1
 tracks/0/type = "value"
@@ -51,17 +86,17 @@ tracks/0/path = NodePath(".:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.099999994),
+"times": PackedFloat32Array(0, 0.1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(5, 5), Vector2(8, 8)]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_5cw1r"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_640we"]
 _data = {
-&"RESET": SubResource("Animation_agp5w"),
-&"diminish": SubResource("Animation_i70nl"),
-&"enlarge": SubResource("Animation_qar6k")
+&"RESET": SubResource("Animation_f2gu2"),
+&"diminish": SubResource("Animation_l5x0d"),
+&"enlarge": SubResource("Animation_1pdjf")
 }
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tnx00"]
@@ -160,10 +195,18 @@ _data = {
 }
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ejki1"]
-bg_color = Color(0.6, 0.6, 0.6, 0.78431374)
+bg_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+border_width_left = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(1, 0.8784314, 0.4, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iqkd1"]
-bg_color = Color(0.6, 0.6, 0.6, 0.78431374)
+bg_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_color = Color(1, 0.8784314, 0.4, 1)
 
 [sub_resource type="Animation" id="Animation_u14vp"]
 length = 0.001
@@ -439,14 +482,16 @@ sources/0 = SubResource("TileSetAtlasSource_7678q")
 [node name="Ending Scene" type="Node2D" unique_id=1740568239]
 script = ExtResource("1_u14vp")
 
-[node name="Emperor" type="Sprite2D" parent="." unique_id=1396349313]
+[node name="Emperor" type="AnimatedSprite2D" parent="." unique_id=1739798715]
 z_index = 2
-position = Vector2(93, 124)
+position = Vector2(92, 127)
 scale = Vector2(5, 5)
-texture = ExtResource("1_0vjt2")
+sprite_frames = SubResource("SpriteFrames_iqkd1")
+autoplay = "default"
+frame_progress = 0.059578914
 
-[node name="Emperor_a" type="AnimationPlayer" parent="Emperor" unique_id=259991506]
-libraries/ = SubResource("AnimationLibrary_5cw1r")
+[node name="Emperor_a" type="AnimationPlayer" parent="Emperor" unique_id=1189848447]
+libraries/ = SubResource("AnimationLibrary_640we")
 
 [node name="Slave" type="AnimatedSprite2D" parent="." unique_id=339448369]
 z_index = 2
@@ -463,10 +508,11 @@ libraries/ = SubResource("AnimationLibrary_f2gu2")
 [node name="Dialogue" type="Label" parent="." unique_id=1530116990]
 z_index = 2
 offset_left = 8.0
-offset_top = 266.0
+offset_top = 283.0
 offset_right = 629.0
 offset_bottom = 351.0
 theme_override_fonts/font = ExtResource("4_7678q")
+theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_ejki1")
 
 [node name="Character" type="Label" parent="." unique_id=1925943374]
@@ -475,7 +521,8 @@ offset_left = 8.0
 offset_top = 242.0
 offset_right = 629.0
 offset_bottom = 266.0
-theme_override_fonts/font = ExtResource("4_agp5w")
+theme_override_fonts/font = ExtResource("4_7678q")
+theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_iqkd1")
 
 [node name="Timers" type="Node" parent="." unique_id=943868398]
@@ -561,6 +608,7 @@ wait_time = 7.0
 one_shot = true
 
 [node name="Curtain" type="ColorRect" parent="." unique_id=284775762]
+visible = false
 z_index = 2
 offset_left = -38.0
 offset_top = -18.0
@@ -571,6 +619,7 @@ offset_bottom = 392.0
 libraries/ = SubResource("AnimationLibrary_tnx00")
 
 [node name="Angels" type="Label" parent="." unique_id=950873412]
+visible = false
 z_index = 3
 offset_left = 104.0
 offset_top = 167.0
@@ -585,6 +634,7 @@ text = "Angels from the sky flooded the arena"
 libraries/ = SubResource("AnimationLibrary_mgabq")
 
 [node name="Heaven" type="Label" parent="." unique_id=130401912]
+visible = false
 z_index = 3
 offset_left = 151.0
 offset_top = 171.0
@@ -599,6 +649,7 @@ text = "You were escorted to heaven"
 libraries/ = SubResource("AnimationLibrary_b1xvo")
 
 [node name="Panel" type="Panel" parent="." unique_id=131097009]
+visible = false
 z_index = 4
 offset_right = 640.0
 offset_bottom = 360.0
@@ -641,6 +692,7 @@ text = "Replay
 "
 
 [node name="Reflection" type="Label" parent="." unique_id=1589315391]
+visible = false
 z_index = 4
 offset_left = 83.0
 offset_top = 144.0
@@ -658,6 +710,7 @@ vertical_alignment = 1
 libraries/ = SubResource("AnimationLibrary_ld8d1")
 
 [node name="Chain" type="Label" parent="." unique_id=511503832]
+visible = false
 z_index = 4
 offset_left = -159.0
 offset_top = 152.0

@@ -630,6 +630,7 @@ scale = Vector2(2.125, 2.125)
 texture = ExtResource("14_5pajh")
 
 [node name="Space" type="AnimatedSprite2D" parent="Control" unique_id=386484865]
+visible = false
 position = Vector2(206, 240)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_0177n")
