@@ -10,7 +10,7 @@ extends Node2D
 
 var hurtbox_hit: Array[Node2D] = []
 var is_fired: bool = false
-
+var type=null
 var piercing: int = 1
 var _owner: Entity
 var current_direction: Vector2 = Vector2.ZERO
@@ -20,7 +20,7 @@ var damage: float = 10.0
 var is_crit=false
 
 var durability=20
-func load_(o: Entity, d: Vector2, s: float, v: float, dmg: float, p: int,crit: bool):
+func load_(o: Entity, d: Vector2, s: float, v: float, dmg: float, p: int,crit: bool,type:String):
 	_owner = o
 	current_direction = d.normalized()
 	current_speed = s
@@ -30,6 +30,7 @@ func load_(o: Entity, d: Vector2, s: float, v: float, dmg: float, p: int,crit: b
 	rotation = current_direction.angle()
 	is_fired = true
 	is_crit=crit
+	type=type
 
 func _ready() -> void:
 	hitbox.area_entered.connect(_on_hit)
@@ -63,7 +64,11 @@ func _on_hit(area: Area2D) -> void:
 	
 	if area == _owner.hurtbox:
 		return
-	
+	Global.axe_sound.emit()
+	if type=='axe' or type=='spear':
+		Global.axe_sound.emit()
+	elif type=='arrow':
+		Global.sword_sound.emit()
 	hurtbox_hit.append(area)
 	area.receive_hit(damage, current_direction, kbforce, stun_duration, is_crit, _owner)
 	

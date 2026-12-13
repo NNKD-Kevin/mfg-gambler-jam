@@ -54,7 +54,7 @@ func launch_spear():
 	var aim_direction: Vector2 = (mous_pos - proj.global_position).normalized()
 	if Data.DEBUFFS['bad_aim']['state']:
 		aim_direction=aim_direction.rotated(0.3)
-	proj.load_(_owner, aim_direction, 600.0 * charging_strength, randf_range(-0.2, 0.2), damage, round(charging_strength * 2),critical)
+	proj.load_(_owner, aim_direction, 600.0 * charging_strength, randf_range(-0.2, 0.2), damage, round(charging_strength * 2),critical,'spear')
 
 	is_charging = false
 	_owner.equip_weapon(null)

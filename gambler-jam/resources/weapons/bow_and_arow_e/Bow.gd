@@ -40,9 +40,9 @@ func shoot():
 		aim_direction = Vector2.RIGHT.rotated(global_rotation)
 
 	if not is_owned_by_ai:
-		proj.load_(_owner, aim_direction, 800.0 * charging_strength, randf_range(-0.2, 0.2), damage, 1.0,critical)
+		proj.load_(_owner, aim_direction, 800.0 * charging_strength, randf_range(-0.2, 0.2), damage, 1.0,critical,'arrow')
 	else:
-		proj.load_(_owner, aim_direction, 800.0 * charging_strength, randf_range(-0.5, 0.5), damage, 1.0,critical)
+		proj.load_(_owner, aim_direction, 800.0 * charging_strength, randf_range(-0.5, 0.5), damage, 1.0,critical,'arrow')
 	force_recoil(-aim_direction)
 	
 	is_charging = false
