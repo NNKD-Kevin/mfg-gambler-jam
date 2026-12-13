@@ -206,15 +206,18 @@ func choose_train(index):
 	if type=='effect':
 		training_choices[index]["state"]=true
 	elif type=='stat':
+		if training_choices[index]['name']=='Armor':
+			Global.armor_level+=1
 		var level=training_choices[index]['level']
 		level+=1
 		training_choices[index]['level']=level
 		if level==3:
 			training_choices[index]["state"]=true
-		var stat=training_choices[index]['stat']
-		var a=player.attributes.get_(stat)
-		a*=(1+training_choices[index]["value"][level-1]/100)
-		player.attributes.set_(stat, a)
+		if training_choices[index]['name']!='Armor':
+			var stat=training_choices[index]['stat']
+			var a=player.attributes.get_(stat)
+			a*=(1+training_choices[index]["value"][level-1]/100)
+			player.attributes.set_(stat, a)
 	potion_popping.play()
 	phase='potions'
 	load_potions()
