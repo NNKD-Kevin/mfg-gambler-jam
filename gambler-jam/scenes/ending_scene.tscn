@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bu6v3mk3olgq4"]
 
 [ext_resource type="Script" uid="uid://b7olv2g4vnu6n" path="res://scripts/ending_scene.gd" id="1_u14vp"]
-[ext_resource type="Texture2D" uid="uid://c01mqj3jjh1lv" path="res://resources/boss/art/zeus_idle.png" id="2_7678q"]
+[ext_resource type="Texture2D" uid="uid://blceb3td7vfca" path="res://resources/athena/athena_idle.png" id="2_tnx00"]
 [ext_resource type="Texture2D" uid="uid://c21o568rysexa" path="res://resources/player/art/player_idle.png" id="3_5cw1r"]
 [ext_resource type="FontFile" uid="uid://bpisb66wtrckv" path="res://assets/fonts/Jersey15-Regular.ttf" id="4_7678q"]
 [ext_resource type="Texture2D" uid="uid://663veg7d6l2v" path="res://assets/Freedom png.jpg" id="5_qar6k"]
@@ -10,20 +10,20 @@
 [ext_resource type="Texture2D" uid="uid://c4rbillrfgf30" path="res://assets/clouds.png" id="8_tnx00"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7jup5"]
-atlas = ExtResource("2_7678q")
-region = Rect2(0, 0, 32, 32)
+atlas = ExtResource("2_tnx00")
+region = Rect2(0, 0, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mgabq"]
-atlas = ExtResource("2_7678q")
-region = Rect2(32, 0, 32, 32)
+atlas = ExtResource("2_tnx00")
+region = Rect2(96, 0, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iryql"]
-atlas = ExtResource("2_7678q")
-region = Rect2(64, 0, 32, 32)
+atlas = ExtResource("2_tnx00")
+region = Rect2(192, 0, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ol5xn"]
-atlas = ExtResource("2_7678q")
-region = Rect2(96, 0, 32, 32)
+atlas = ExtResource("2_tnx00")
+region = Rect2(288, 0, 96, 96)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_iqkd1"]
 animations = [{
@@ -431,20 +431,20 @@ _data = {
 [node name="Ending Scene" type="Node2D" unique_id=1740568239]
 script = ExtResource("1_u14vp")
 
-[node name="Emperor" type="AnimatedSprite2D" parent="." unique_id=1739798715]
+[node name="Athena" type="AnimatedSprite2D" parent="." unique_id=1739798715]
 z_index = 2
-position = Vector2(120, 160)
+position = Vector2(140, 160)
 scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_iqkd1")
 autoplay = "default"
 frame_progress = 0.059578914
 
-[node name="Emperor_a" type="AnimationPlayer" parent="Emperor" unique_id=1189848447]
+[node name="Athena_a" type="AnimationPlayer" parent="Athena" unique_id=1189848447]
 libraries/ = SubResource("AnimationLibrary_640we")
 
 [node name="Slave" type="AnimatedSprite2D" parent="." unique_id=339448369]
 z_index = 2
-position = Vector2(520, 170)
+position = Vector2(530, 170)
 scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_ejki1")
 autoplay = "default"
@@ -456,6 +456,7 @@ libraries/ = SubResource("AnimationLibrary_f2gu2")
 
 [node name="Dialogue" type="Label" parent="." unique_id=1530116990]
 z_index = 2
+custom_maximum_size = Vector2(621, -1)
 offset_left = 8.0
 offset_top = 283.0
 offset_right = 629.0
@@ -558,6 +559,7 @@ wait_time = 7.0
 one_shot = true
 
 [node name="Curtain" type="ColorRect" parent="." unique_id=284775762]
+visible = false
 z_index = 2
 offset_left = -38.0
 offset_top = -18.0
@@ -596,6 +598,7 @@ text = "You were escorted to heaven"
 libraries/ = SubResource("AnimationLibrary_b1xvo")
 
 [node name="Panel" type="Panel" parent="." unique_id=131097009]
+visible = false
 z_index = 4
 offset_right = 640.0
 offset_bottom = 360.0
