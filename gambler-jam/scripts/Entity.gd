@@ -8,6 +8,10 @@ class_name Entity
 @export var weapon_holder: Node2D
 @export var ally_groups: Array[String] = []
 
+
+var boss_borned=false
+
+
 var attributes: AttributeSet
 var health: float
 var last_attacker: Entity
@@ -79,11 +83,14 @@ func _process(delta: float) -> void:
 	var a=int(cycle)
 	if Global.wave>4:
 		if cycle<10:
-			cycle+=delta/30
+			cycle+=delta
 		else:
-			cycle+=delta/60
+			cycle+=delta
 		if int(cycle)>a and not is_player:
 			pass #put sound here
+	if cycle>=11 and is_in_group("ENEMY") and not boss_borned: 
+		Global.born_boss=true
+		boss_borned=true
 func _physics_process(delta: float) -> void:
 	_on_physics_process(delta)
 
