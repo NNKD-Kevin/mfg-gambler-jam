@@ -9,7 +9,8 @@
 [ext_resource type="Script" uid="uid://cpttbxslipmjn" path="res://resources/enemies/archer/states/Aiming.gd" id="8_e3vrx"]
 [ext_resource type="Script" uid="uid://bjd1cei3jp3rc" path="res://resources/enemies/archer/states/Retreating.gd" id="8_n3ixp"]
 [ext_resource type="Script" uid="uid://b3mgc21jept0r" path="res://resources/enemies/archer/Chasing.gd" id="8_ter0r"]
-[ext_resource type="Texture2D" uid="uid://dmx3po2ok08dq" path="res://assets/AncientRome/Misc/Gear.png" id="10_uuf35"]
+[ext_resource type="Texture2D" uid="uid://cptmolbp4yd6" path="res://assets/UI elements/laurel-crown.png" id="10_uuf35"]
+[ext_resource type="FontFile" uid="uid://ddjb85c8bxosv" path="res://assets/fonts/mac's Extended Minecraft.ttf" id="11_lmma8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uuf35"]
 atlas = ExtResource("4_stbj4")
@@ -55,9 +56,6 @@ size = Vector2(11, 16)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_njqwk"]
 radius = 16.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1vivr"]
-atlas = ExtResource("10_uuf35")
 
 [node name="Archer" type="CharacterBody2D" unique_id=1124046479 node_paths=PackedStringArray("hurtbox", "animated_sprite", "state_machine", "weapon_holder") groups=["ENEMY"]]
 script = ExtResource("1_6ki07")
@@ -121,15 +119,16 @@ animated_sprite = NodePath("../../AnimatedSprite2D")
 personal_space = NodePath("../../PersonalSpace")
 
 [node name="cycle" type="Sprite2D" parent="." unique_id=897251070]
-position = Vector2(0, -18)
-scale = Vector2(0.25, 0.25)
-texture = SubResource("AtlasTexture_1vivr")
+position = Vector2(0, -19)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("10_uuf35")
 
 [node name="Label" type="Label" parent="." unique_id=1935034876]
 offset_left = -6.0
-offset_top = -30.0
+offset_top = -32.0
 offset_right = 7.0
-offset_bottom = -21.0
-theme_override_font_sizes/font_size = 6
+offset_bottom = -23.0
+theme_override_fonts/font = ExtResource("11_lmma8")
+theme_override_font_sizes/font_size = 8
 text = "0"
 horizontal_alignment = 1

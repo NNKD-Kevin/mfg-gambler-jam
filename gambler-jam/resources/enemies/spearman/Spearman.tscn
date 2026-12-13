@@ -7,8 +7,9 @@
 [ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="6_adhhr"]
 [ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="7_ya1pb"]
 [ext_resource type="Script" uid="uid://cwyjunakrst6t" path="res://resources/enemies/spearman/states/Chasing.gd" id="9_hs2s5"]
-[ext_resource type="Texture2D" uid="uid://dmx3po2ok08dq" path="res://assets/AncientRome/Misc/Gear.png" id="9_r1jfq"]
+[ext_resource type="Texture2D" uid="uid://cptmolbp4yd6" path="res://assets/UI elements/laurel-crown.png" id="9_r1jfq"]
 [ext_resource type="Script" uid="uid://blsa6ru4fce5w" path="res://resources/enemies/spearman/states/Strafing.gd" id="10_2ij2a"]
+[ext_resource type="FontFile" uid="uid://ddjb85c8bxosv" path="res://assets/fonts/mac's Extended Minecraft.ttf" id="10_hs2s5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r1jfq"]
 atlas = ExtResource("4_qku7v")
@@ -54,9 +55,6 @@ size = Vector2(13, 17)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7tr05"]
 radius = 16.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2ugo5"]
-atlas = ExtResource("9_r1jfq")
 
 [node name="Spearman" type="CharacterBody2D" unique_id=396113588 node_paths=PackedStringArray("hurtbox", "animated_sprite", "state_machine", "weapon_holder") groups=["ENEMY"]]
 script = ExtResource("1_hs2s5")
@@ -116,14 +114,15 @@ personal_space = NodePath("../../PersonalSpace")
 
 [node name="cycle" type="Sprite2D" parent="." unique_id=715122602]
 position = Vector2(0, -20)
-scale = Vector2(0.25, 0.25)
-texture = SubResource("AtlasTexture_2ugo5")
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("9_r1jfq")
 
 [node name="Label" type="Label" parent="." unique_id=229062468]
 offset_left = -6.0
-offset_top = -32.0
+offset_top = -33.0
 offset_right = 7.0
-offset_bottom = -23.0
-theme_override_font_sizes/font_size = 6
+offset_bottom = -24.0
+theme_override_fonts/font = ExtResource("10_hs2s5")
+theme_override_font_sizes/font_size = 8
 text = "0"
 horizontal_alignment = 1
