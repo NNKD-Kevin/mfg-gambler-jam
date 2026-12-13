@@ -46,7 +46,6 @@ func _on_physics_process(_delta: float) -> void:
 		var mouse_pos: Vector2 = get_global_mouse_position()
 		var dir_x_of_mouse: float = mouse_pos.x - global_position.x
 		animated_sprite.flip_h = dir_x_of_mouse < 0.0
-	print('duy gay'+str(Global.stamina))
 
 func handle_pick_and_drop() -> void:
 	var nearby_pickup := pickup_region.get_overlapping_areas().filter(func(area): return area is Ground_item)

@@ -15,12 +15,12 @@ var DEBUFFS={
 }
 
 var BUFFS={
-	"speed":{'type':'stat','stat':'speed','level':0,"state":false,"value":[40,30,25],"name":"Speed",'description':'up to level'},
-	"critical_damage":{'type':'stat','stat':'critical_damage_%','level':0,"state":false,"value":[40,30,25],"name":"Critical damage",'description':'up to level'},
-	"damage":{'type':'stat','stat':'damage','level':0,"state":false,"value":[40,30,25],"name":"Melee damage",'description':'up to level'},
-	"critical_chance":{'type':'stat','stat':'critical_chance','level':0,"state":false,"value":[40,30,25],"name":"Critical chance",'description':'up to level'},
-	"throw_damage":{'type':'stat','stat':'throw_damage','level':0,"state":false,"value":[40,30,25],"name":"Throw damage",'description':'up to level'},
-	"shoot_damage":{'type':'stat','stat':'shoot_damage','level':0,"state":false,"value":[40,30,25],"name":"Shoot damage",'description':'up to level'},
+	"speed":{'type':'stat','stat':'speed','level':0,"state":false,"value":[40,30,25],"name":"Speed",'description':'Raise your movement speed \n by '},
+	"critical_damage":{'type':'stat','stat':'critical_damage_%','level':0,"state":false,"value":[40,30,25],"name":"Critical damage",'description':'Raise your critical damage \n by '},
+	"damage":{'type':'stat','stat':'damage','level':0,"state":false,"value":[40,30,25],"name":"Melee damage",'description':'Raise your melee damage \n by '},
+	"critical_chance":{'type':'stat','stat':'critical_chance','level':0,"state":false,"value":[40,30,25],"name":"Critical chance",'description':'Raise your critical chance by '},
+	"throw_damage":{'type':'stat','stat':'throw_damage','level':0,"state":false,"value":[40,30,25],"name":"Throw damage",'description':'Raise your weapon throw\ndamage by '},
+	"shoot_damage":{'type':'stat','stat':'shoot_damage','level':0,"state":false,"value":[40,30,25],"name":"Shoot damage",'description':'Raise your bow damage\nby '},
 	"agility":{'type':'effect','state':false,'name':'Gymnastic','description':'Dashes go further'},
 	"armor":{'type':'stat','state':false,'level':0,'value':[1,2,3],'name':'Armor','description':'Block the first '+str(Global.armor_level+1)+'\n hits every round'}
 }
