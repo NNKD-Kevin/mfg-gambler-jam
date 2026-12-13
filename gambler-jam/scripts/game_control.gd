@@ -60,6 +60,9 @@ var swordman_path=preload("res://resources/enemies/swordsman/Swordsman.tscn")
 var spearman_path=preload("res://resources/enemies/spearman/Spearman.tscn")
 var axemen_path=preload("res://resources/enemies/axemen/axemen.tscn")
 var melee_enemies=[brute_path,swordman_path,spearman_path,axemen_path]
+var melee_enemies=[brute_path,swordman_path,spearman_path]
+var axeman_path=preload("res://resources/enemies/axemen/axemen.tscn")
+var ranged_enemies=[enemy_archer_path,axeman_path]
 var enemy_archer_path=preload("res://resources/enemies/archer/Archer.tscn")
 var spawnpoints=[Vector2(-335,-170),Vector2(-45,-280),Vector2(250,-160),Vector2(375,100),Vector2(240,340),Vector2(-50,420),Vector2(-320,330)]
 var defeat_scene=preload('res://scenes/lose.tscn')
@@ -122,7 +125,7 @@ func spawn_enemies(type:String):
 	if type=='normal':
 		enemy=melee_enemies[randi_range(0,len(melee_enemies)-1)].instantiate()
 	elif type=='archer':
-		enemy=enemy_archer_path.instantiate()
+		enemy=ranged_enemies[randi_range(0,1)].instantiate()
 	enemy.global_position=spawnpoints[randi_range(0,len(spawnpoints)-1)]
 	if player: enemy.target=player
 	add_child(enemy)
