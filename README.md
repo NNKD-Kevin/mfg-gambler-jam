@@ -5,7 +5,7 @@
 # **I. What is this project about**
 - This is an awesome project made by the 5 of us! Vinh, Lam, Duy, Thang and Tuon. This is a game made in order to submit for the mfg-gambler jam on itch.io and jam game on hack club! It is a 2D gladiator game about a prisoner who are forced to fight for his freedom!
 
-# **II. Controls
+# **II. Controls**
 
 <img width="920" height="530" alt="image" src="https://github.com/user-attachments/assets/5e2fbfc6-7a30-4a4d-b5c8-3783d9f5a45a" />
 
