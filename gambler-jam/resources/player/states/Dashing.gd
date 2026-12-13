@@ -4,7 +4,7 @@ extends State
 @export var animated_sprite: AnimatedSprite2D
 @export var cooldown_timer: Timer
 
-var dash_duration: float = 0.08 if Data.BUFFS['agility']['state'] else 0.10
+var dash_duration: float = 0.12 if Data.BUFFS['agility']['state'] else 0.08
 const dash_speed: float = 900.0
 const dash_acceleration: float = 6000.0
 const dash_friction: float = 4500.0
@@ -28,7 +28,7 @@ func on_enter() -> void:
 	
 	
 func on_physics_process(_delta: float) -> void:
-	dash_duration = 0.08 if Data.BUFFS['agility']['state'] else 0.10
+	dash_duration = 0.12 if Data.BUFFS['agility']['state'] else 0.08
 	dash_timer -= _delta
 	
 	var input_dir = GameInputUtils.movement_inputs()
