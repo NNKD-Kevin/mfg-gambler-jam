@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bpp20pnvv7jqx" path="res://resources/enemies/swordsman/art/swordsman_running.png" id="4_gnn8k"]
 [ext_resource type="FontFile" uid="uid://bpisb66wtrckv" path="res://assets/fonts/Jersey15-Regular.ttf" id="5_ileah"]
 [ext_resource type="FontFile" uid="uid://lgnaq4nlx83s" path="res://assets/fonts/Pix32.ttf" id="6_8rk36"]
+[ext_resource type="Texture2D" uid="uid://dwv6n56vp36tw" path="res://resources/enemies/swordsman/art/swordsman_idle.png" id="6_oemso"]
 
 [sub_resource type="Animation" id="Animation_ileah"]
 length = 0.001
@@ -206,8 +207,20 @@ animations = [{
 }]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eq0bj"]
-atlas = ExtResource("4_gnn8k")
+atlas = ExtResource("6_oemso")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lajwj"]
+atlas = ExtResource("6_oemso")
 region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txwfh"]
+atlas = ExtResource("6_oemso")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw1fe"]
+atlas = ExtResource("6_oemso")
+region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p1fr0"]
 atlas = ExtResource("4_gnn8k")
@@ -230,6 +243,15 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_eq0bj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lajwj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_txwfh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dw1fe")
 }],
 "loop": 1,
 "name": &"default",
@@ -613,7 +635,6 @@ frame_progress = 0.72606343
 [node name="Soilder" type="AnimatedSprite2D" parent="." unique_id=722515796]
 position = Vector2(340, 193)
 sprite_frames = SubResource("SpriteFrames_iqkd1")
-animation = &"run"
 flip_h = true
 
 [node name="Soilder_a" type="AnimationPlayer" parent="Soilder" unique_id=25633081]

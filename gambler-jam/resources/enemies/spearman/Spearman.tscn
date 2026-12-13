@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bmebshprtmqeq" path="res://resources/enemies/spearman/Spearman.gd" id="1_hs2s5"]
 [ext_resource type="Resource" uid="uid://b6j0h471i4k11" path="res://resources/weapons/spear/Spear.tres" id="2_qku7v"]
-[ext_resource type="Texture2D" uid="uid://dr6t0ilprnnl7" path="res://resources/player/art/shadow.png" id="3_2ij2a"]
+[ext_resource type="Texture2D" uid="uid://dr6t0ilprnnl7" path="res://assets/shadow.png" id="3_2ij2a"]
 [ext_resource type="Texture2D" uid="uid://bxoye6wn1fqax" path="res://resources/enemies/spearman/art/spearman_running.png" id="4_qku7v"]
 [ext_resource type="Script" uid="uid://do8rixo0bq7ro" path="res://scripts/weapon, items, and hitbox/Hurtbox.gd" id="6_adhhr"]
 [ext_resource type="Script" uid="uid://6gi5xbxo4857" path="res://scripts/state_machine/State_Machine.gd" id="7_ya1pb"]

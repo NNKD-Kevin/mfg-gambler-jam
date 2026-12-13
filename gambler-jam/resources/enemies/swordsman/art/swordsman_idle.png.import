@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://locvt5n5dxhb"
-path="res://.godot/imported/elf_m_idle_anim_f3.png-59b55adda5462abc0ef87b22b56386ce.ctex"
+uid="uid://dwv6n56vp36tw"
+path="res://.godot/imported/swordsman_idle.png-cf34d4391f3da2cea35e14da959747d6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/enemies/archer/art/elf_m_idle_anim_f3.png"
-dest_files=["res://.godot/imported/elf_m_idle_anim_f3.png-59b55adda5462abc0ef87b22b56386ce.ctex"]
+source_file="res://resources/enemies/swordsman/art/swordsman_idle.png"
+dest_files=["res://.godot/imported/swordsman_idle.png-cf34d4391f3da2cea35e14da959747d6.ctex"]
 
 [params]
 
