@@ -1,4 +1,4 @@
-# **GOON GAME**
+# **Colosseum Crankers**
 
 <img width="959" height="539" alt="image" src="https://github.com/user-attachments/assets/10798460-a1d2-451c-a281-917d6eb82120" />
 
@@ -78,7 +78,6 @@
   - https://pixabay.com/sound-effects/film-special-effects-steampunk-mechanical-gadget-188052/
   - https://freesound.org/people/OwlStorm/sounds/212181/
 - Asset Credit:
-  - https://helianthus-games.itch.io/ancient-rome-icon-pack
   - https://beamedeighth.itch.io/simplekeys-animated-pixel-keyboard-keys
   - Our teammate who draw all of the asset using pixilart
 - Image:
