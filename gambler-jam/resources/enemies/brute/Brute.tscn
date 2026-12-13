@@ -122,15 +122,15 @@ animated_sprite = NodePath("../../AnimatedSprite2D")
 personal_space = NodePath("../../personal_space")
 
 [node name="cycle" type="Sprite2D" parent="." unique_id=1964577396]
-position = Vector2(0, -20)
+position = Vector2(0, -22)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("8_1w1fq")
 
 [node name="Label" type="Label" parent="." unique_id=2112112928]
 offset_left = -6.0
-offset_top = -33.0
+offset_top = -35.0
 offset_right = 7.0
-offset_bottom = -24.0
+offset_bottom = -26.0
 theme_override_fonts/font = ExtResource("9_pd2op")
 theme_override_font_sizes/font_size = 8
 text = "0"
