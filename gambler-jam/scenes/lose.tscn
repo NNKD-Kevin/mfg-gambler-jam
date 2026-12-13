@@ -194,32 +194,17 @@ _data = {
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ejki1"]
 bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
 shadow_color = Color(0.19793725, 0.19793722, 0.19793722, 1)
-shadow_size = 5
 shadow_offset = Vector2(-5, 5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rvnve"]
 bg_color = Color(0.10872077, 0.10872076, 0.10872082, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
 shadow_color = Color(0.19793725, 0.19793722, 0.19793722, 1)
-shadow_size = 5
 shadow_offset = Vector2(-5, 5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dirp0"]
 bg_color = Color(0.30446225, 0.30446225, 0.30446222, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
 shadow_color = Color(0.19793725, 0.19793722, 0.19793722, 1)
-shadow_size = 5
 shadow_offset = Vector2(-5, 5)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eeo6d"]
@@ -300,14 +285,16 @@ wait_time = 5.0
 one_shot = true
 
 [node name="Defeat" type="Label" parent="." unique_id=104272815]
-offset_left = 86.0
-offset_top = 29.0
-offset_right = 579.0
-offset_bottom = 129.0
+offset_left = 73.5
+offset_top = 30.0
+offset_right = 566.5
+offset_bottom = 130.0
 theme_override_colors/font_color = Color(0.6431373, 0.09019608, 0.1254902, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_10rtl")
 theme_override_font_sizes/font_size = 100
 text = "DEFEATED"
+horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="defeat_a" type="AnimationPlayer" parent="Defeat" unique_id=2103439599]
@@ -318,23 +305,24 @@ wait_time = 3.5
 one_shot = true
 
 [node name="Glory" type="Label" parent="." unique_id=1771941721]
-offset_left = 112.0
-offset_top = 114.0
-offset_right = 616.0
-offset_bottom = 214.0
+offset_left = 68.0
+offset_top = 115.0
+offset_right = 572.0
+offset_bottom = 215.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("1_r6nsb")
 theme_override_font_sizes/font_size = 40
 text = "Gloria Invicta no more."
+horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="glory_t" type="Timer" parent="Glory" unique_id=1997507752]
 one_shot = true
 
 [node name="Replay" type="Button" parent="." unique_id=61985257]
-offset_left = 114.0
+offset_left = 110.0
 offset_top = 225.0
-offset_right = 535.0
+offset_right = 530.0
 offset_bottom = 330.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_10rtl")
@@ -342,7 +330,8 @@ theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_ejki1")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_rvnve")
 theme_override_styles/hover = SubResource("StyleBoxFlat_dirp0")
-text = "Take Revenge."
+text = "Take Revenge
+"
 
 [node name="Sound" type="Node" parent="." unique_id=647755391]
 
@@ -358,14 +347,15 @@ stream = ExtResource("6_yj0ov")
 bus = &"Music"
 
 [node name="Skip" type="Button" parent="." unique_id=67759370]
-offset_left = 553.0
-offset_top = 331.0
-offset_right = 626.0
-offset_bottom = 351.0
+offset_left = 555.0
+offset_top = 330.0
+offset_right = 628.0
+offset_bottom = 350.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(0.2508181, 0.25081813, 0.2508181, 1)
 theme_override_colors/font_hover_color = Color(0.3943526, 0.39435264, 0.39435363, 1)
 theme_override_fonts/font = ExtResource("2_10rtl")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxEmpty_eeo6d")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_alj87")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_r44po")

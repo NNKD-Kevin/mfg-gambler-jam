@@ -296,8 +296,7 @@ theme_override_colors/font_outline_color = Color(0.5176471, 0.3372549, 0.0392156
 theme_override_constants/outline_size = 20
 theme_override_fonts/font = ExtResource("2_ekxnf")
 theme_override_font_sizes/font_size = 100
-text = "colosso
-"
+text = "game"
 horizontal_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=505617178]
@@ -376,54 +375,64 @@ scale = Vector2(1.458, 1.458)
 texture = ExtResource("8_vr8o3")
 
 [node name="Settings" type="ColorRect" parent="." unique_id=502167326]
-visible = false
 layout_mode = 0
 offset_left = 42.5
 offset_top = 20.0
 offset_right = 597.5
-offset_bottom = 340.0
+offset_bottom = 345.0
 color = Color(1, 1, 1, 0.7921569)
 
 [node name="SettingTitle" type="Label" parent="Settings" unique_id=1898772249]
 layout_mode = 0
-offset_left = 109.0
-offset_top = 23.0
-offset_right = 456.0
-offset_bottom = 94.0
+offset_left = 104.0
+offset_top = 20.0
+offset_right = 451.0
+offset_bottom = 91.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_ekxnf")
 theme_override_font_sizes/font_size = 70
 text = "Settings"
+horizontal_alignment = 1
+
+[node name="ColloseumNew" type="Sprite2D" parent="Settings/SettingTitle" unique_id=807519942]
+position = Vector2(387.00006, 32)
+scale = Vector2(1.875, 1.875)
+texture = ExtResource("7_j7ex8")
+
+[node name="Emperor" type="Sprite2D" parent="Settings/SettingTitle" unique_id=2135172086]
+position = Vector2(-39.999985, 25)
+scale = Vector2(1.6875, 1.6875)
+texture = ExtResource("8_a8gd2")
 
 [node name="Full Screen" type="CheckBox" parent="Settings" unique_id=1951749570]
 layout_mode = 0
-offset_left = 30.0
-offset_top = 88.0
-offset_right = 140.0
-offset_bottom = 113.0
+offset_left = 20.0
+offset_top = 90.0
+offset_right = 130.0
+offset_bottom = 119.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("10_qywvv")
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 20
 text = "Full Screen"
 script = ExtResource("8_svtp6")
 
 [node name="VSync" type="CheckBox" parent="Settings" unique_id=1874322485]
 layout_mode = 0
 offset_left = 295.0
-offset_top = 91.0
+offset_top = 90.0
 offset_right = 405.0
-offset_bottom = 116.0
+offset_bottom = 119.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("10_qywvv")
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 20
 button_pressed = true
 text = "Vsync
 "
@@ -432,19 +441,20 @@ script = ExtResource("9_1dfpl")
 [node name="Music Volume" type="Label" parent="Settings" unique_id=622373337]
 layout_mode = 0
 offset_left = 30.0
-offset_top = 117.0
-offset_right = 120.0
-offset_bottom = 140.0
+offset_top = 130.0
+offset_right = 129.0
+offset_bottom = 153.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("10_qywvv")
+theme_override_font_sizes/font_size = 20
 text = "Music Volume"
 
 [node name="M_Volume" type="HSlider" parent="Settings" unique_id=662785088]
 layout_mode = 0
-offset_left = 32.0
-offset_top = 141.0
-offset_right = 525.0
-offset_bottom = 157.0
+offset_left = 30.0
+offset_top = 150.0
+offset_right = 523.0
+offset_bottom = 166.0
 max_value = 1.0
 step = 0.01
 value = 1.0
@@ -452,20 +462,21 @@ script = ExtResource("8_8egab")
 
 [node name="Music Volume2" type="Label" parent="Settings" unique_id=231694886]
 layout_mode = 0
-offset_left = 33.0
-offset_top = 159.0
-offset_right = 123.0
-offset_bottom = 182.0
+offset_left = 30.0
+offset_top = 170.0
+offset_right = 120.0
+offset_bottom = 193.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("10_qywvv")
+theme_override_font_sizes/font_size = 20
 text = "SFX Volume"
 
 [node name="SFX_Volume" type="HSlider" parent="Settings" unique_id=1200355642]
 layout_mode = 0
-offset_left = 33.0
-offset_top = 181.0
-offset_right = 526.0
-offset_bottom = 197.0
+offset_left = 30.0
+offset_top = 190.0
+offset_right = 523.0
+offset_bottom = 206.0
 max_value = 1.0
 step = 0.01
 value = 1.0
@@ -473,11 +484,12 @@ script = ExtResource("9_gw5y6")
 
 [node name="Back" type="Button" parent="Settings" unique_id=744176253]
 layout_mode = 0
-offset_left = 300.0
-offset_top = 279.0
-offset_right = 539.0
-offset_bottom = 310.0
+offset_left = 295.0
+offset_top = 275.0
+offset_right = 535.0
+offset_bottom = 306.0
 theme_override_fonts/font = ExtResource("10_qywvv")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_iqkd1")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jk1qb")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5dd4i")
@@ -485,53 +497,54 @@ text = "Back to Home Screen >>>"
 
 [node name="Controls" type="Button" parent="Settings" unique_id=1097280846]
 layout_mode = 0
-offset_left = 40.0
-offset_top = 279.0
-offset_right = 157.0
-offset_bottom = 310.0
+offset_left = 20.0
+offset_top = 275.0
+offset_right = 140.0
+offset_bottom = 306.0
 theme_override_fonts/font = ExtResource("10_qywvv")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_iqkd1")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jk1qb")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5dd4i")
 text = "Controls
 "
 
-[node name="ColloseumNew" type="Sprite2D" parent="Settings" unique_id=807519942]
-position = Vector2(491.00006, 57)
-scale = Vector2(1.875, 1.875)
-texture = ExtResource("7_j7ex8")
-
-[node name="Emperor" type="Sprite2D" parent="Settings" unique_id=2135172086]
-position = Vector2(64.00001, 50)
-scale = Vector2(1.6875, 1.6875)
-texture = ExtResource("8_a8gd2")
-
 [node name="Control" type="ColorRect" parent="." unique_id=1035097690]
-visible = false
 layout_mode = 0
 offset_left = 42.5
 offset_top = 20.0
 offset_right = 597.5
-offset_bottom = 340.0
+offset_bottom = 345.0
 color = Color(1, 1, 1, 0.7921569)
 
 [node name="SettingTitle" type="Label" parent="Control" unique_id=658166316]
 layout_mode = 0
-offset_left = 103.0
-offset_top = 9.0
-offset_right = 466.0
-offset_bottom = 80.0
+offset_left = 96.0
+offset_top = 20.0
+offset_right = 459.0
+offset_bottom = 91.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_ekxnf")
 theme_override_font_sizes/font_size = 70
 text = "Controls"
+horizontal_alignment = 1
+
+[node name="CenturionHelmetBronze" type="Sprite2D" parent="Control/SettingTitle" unique_id=422145687]
+position = Vector2(391, 27)
+scale = Vector2(1.90625, 1.90625)
+texture = ExtResource("13_7b55j")
+
+[node name="BannerChiro" type="Sprite2D" parent="Control/SettingTitle" unique_id=1297655363]
+position = Vector2(-45, 23)
+scale = Vector2(2.125, 2.125)
+texture = ExtResource("14_5pajh")
 
 [node name="Back" type="Button" parent="Control" unique_id=150727228]
 layout_mode = 0
-offset_left = 300.0
-offset_top = 279.0
-offset_right = 539.0
-offset_bottom = 310.0
+offset_left = 295.0
+offset_top = 275.0
+offset_right = 535.0
+offset_bottom = 306.0
 theme_override_fonts/font = ExtResource("10_qywvv")
 theme_override_styles/normal = SubResource("StyleBoxFlat_iqkd1")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jk1qb")
@@ -546,16 +559,21 @@ animation = &"Press"
 autoplay = "Press"
 frame_progress = 0.4071517
 
-[node name="E_label" type="Label" parent="Control/E" unique_id=482766752]
+[node name="E_label" type="Label" parent="Control" unique_id=482766752]
 texture_filter = 1
-offset_left = 14.0
-offset_top = -8.0
-offset_right = 105.0
-offset_bottom = 15.0
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.0125
+anchor_right = 0.046846848
+anchor_bottom = 0.028125
+offset_left = 309.5
+offset_top = 100.0
+offset_right = 441.5
+offset_bottom = 126.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("10_qywvv")
-theme_override_font_sizes/font_size = 16
-text = ":Pick up items"
+theme_override_font_sizes/font_size = 30
+text = ": Pick up items"
 metadata/_edit_use_anchors_ = true
 
 [node name="Q" type="AnimatedSprite2D" parent="Control" unique_id=1611337913]
@@ -566,15 +584,22 @@ animation = &"press"
 autoplay = "press"
 frame_progress = 0.19166625
 
-[node name="Q_label" type="Label" parent="Control/Q" unique_id=1459471743]
+[node name="Q_label" type="Label" parent="Control" unique_id=1459471743]
 texture_filter = 1
-offset_left = 10.5
-offset_top = -9.5
-offset_right = 95.5
-offset_bottom = 13.5
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0018018018
+anchor_top = 0.01875
+anchor_right = 0.088288285
+anchor_bottom = 0.04375
+offset_left = 309.5
+offset_top = 156.0
+offset_right = 394.5
+offset_bottom = 179.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("10_qywvv")
-text = ":Throw items"
+theme_override_font_sizes/font_size = 30
+text = ": Drop items"
 metadata/_edit_use_anchors_ = true
 
 [node name="WASD" type="Node2D" parent="Control" unique_id=1984391900]
@@ -609,25 +634,16 @@ autoplay = "default"
 frame_progress = 0.9656926
 
 [node name="WASD_label" type="Label" parent="Control/WASD" unique_id=1037278158]
-offset_left = 36.0
-offset_top = 60.0
-offset_right = 233.0
-offset_bottom = 93.0
+offset_left = 5.5
+offset_top = 64.0
+offset_right = 202.5
+offset_bottom = 97.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("10_qywvv")
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 30
 text = "Move Controls"
+horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
-
-[node name="CenturionHelmetBronze" type="Sprite2D" parent="Control/WASD" unique_id=422145687]
-position = Vector2(457, 15)
-scale = Vector2(1.90625, 1.90625)
-texture = ExtResource("13_7b55j")
-
-[node name="BannerChiro" type="Sprite2D" parent="Control/WASD" unique_id=1297655363]
-position = Vector2(21, 11)
-scale = Vector2(2.125, 2.125)
-texture = ExtResource("14_5pajh")
 
 [node name="Space" type="AnimatedSprite2D" parent="Control" unique_id=386484865]
 position = Vector2(206, 240)
@@ -636,16 +652,21 @@ sprite_frames = SubResource("SpriteFrames_0177n")
 autoplay = "default"
 frame_progress = 0.12660836
 
-[node name="space_label" type="Label" parent="Control/Space" unique_id=1666616173]
+[node name="space_label" type="Label" parent="Control" unique_id=1666616173]
 texture_filter = 1
-offset_left = 55.0
-offset_top = -10.0
-offset_right = 95.0
-offset_bottom = 13.0
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.015625
+anchor_right = 0.046846848
+anchor_bottom = 0.040625
+offset_left = 311.5
+offset_top = 221.0
+offset_right = 351.5
+offset_bottom = 244.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("10_qywvv")
-theme_override_font_sizes/font_size = 16
-text = ":Dash"
+theme_override_font_sizes/font_size = 30
+text = ": Dash"
 metadata/_edit_use_anchors_ = true
 
 [node name="BGM" type="AudioStreamPlayer2D" parent="." unique_id=2070570665]
