@@ -548,6 +548,7 @@ offset_top = 275.0
 offset_right = 535.0
 offset_bottom = 306.0
 theme_override_fonts/font = ExtResource("10_qywvv")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_iqkd1")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jk1qb")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5dd4i")
