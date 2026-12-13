@@ -137,3 +137,5 @@ shape = SubResource("RectangleShape2D_1vivr")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=563377546]
 position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_8vrlf")
+
+[connection signal="timeout" from="skill_cooldown" to="." method="_on_skill_cooldown_timeout"]
