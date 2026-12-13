@@ -155,85 +155,19 @@ _data = {
 &"open": SubResource("Animation_lajwj")
 }
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eeo6d"]
-bg_color = Color(0.6, 0.6, 0.6, 0.78431374)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ileah"]
+bg_color = Color(0.31764707, 0.30588236, 0.28627452, 1)
+border_width_left = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.5372549, 0.5058824, 0.45490196, 1)
 
-[sub_resource type="Animation" id="Animation_jjbkj"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:theme_override_styles/normal:bg_color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(0.6, 0.6, 0.6, 0.78431374)]
-}
-
-[sub_resource type="Animation" id="Animation_gnn8k"]
-resource_name = "fade"
-length = 2.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:theme_override_styles/normal:bg_color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(0.6, 0.6, 0.6, 0.78431374), Color(0.6, 0.6, 0.6, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_ileah"]
-_data = {
-&"RESET": SubResource("Animation_jjbkj"),
-&"fade": SubResource("Animation_gnn8k")
-}
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ejki1"]
-bg_color = Color(0.6, 0.6, 0.6, 0.78431374)
-
-[sub_resource type="Animation" id="Animation_eq0bj"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:theme_override_styles/normal:bg_color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(0.6, 0.6, 0.6, 0.78431374)]
-}
-
-[sub_resource type="Animation" id="Animation_p1fr0"]
-resource_name = "fadeaway"
-length = 2.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:theme_override_styles/normal:bg_color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(0.6, 0.6, 0.6, 0.78431374), Color(0.6, 0.6, 0.6, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_y3y55"]
-_data = {
-&"RESET": SubResource("Animation_eq0bj"),
-&"fadeaway": SubResource("Animation_p1fr0")
-}
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rk36"]
+bg_color = Color(0.31764707, 0.30588236, 0.28627452, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_color = Color(0.5372549, 0.5058824, 0.45490196, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gnn8k"]
 atlas = ExtResource("3_dxoqs")
@@ -539,28 +473,22 @@ libraries/ = SubResource("AnimationLibrary_txwfh")
 [node name="Dialogue" type="Label" parent="." unique_id=1127651841]
 z_index = 1
 offset_left = 14.0
-offset_top = 266.0
+offset_top = 274.0
 offset_right = 623.0
 offset_bottom = 346.0
 theme_override_fonts/font = ExtResource("5_ileah")
 theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxFlat_eeo6d")
-
-[node name="Dialogue_a" type="AnimationPlayer" parent="Dialogue" unique_id=1789929845]
-libraries/ = SubResource("AnimationLibrary_ileah")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ileah")
 
 [node name="Character" type="Label" parent="." unique_id=325359626]
 z_index = 1
 offset_left = 14.0
 offset_top = 233.0
 offset_right = 623.0
-offset_bottom = 256.0
+offset_bottom = 274.0
 theme_override_fonts/font = ExtResource("5_ileah")
 theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxFlat_ejki1")
-
-[node name="Character_a" type="AnimationPlayer" parent="Character" unique_id=1277959977]
-libraries/ = SubResource("AnimationLibrary_y3y55")
+theme_override_styles/normal = SubResource("StyleBoxFlat_8rk36")
 
 [node name="Timers" type="Node" parent="." unique_id=658260217]
 
