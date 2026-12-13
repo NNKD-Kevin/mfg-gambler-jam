@@ -11,6 +11,7 @@ var armor_level=0
 var armor_left=0
 var affect_by_long_range=true
 var stamina=5
+var born_boss=false
 
 signal losing
 signal add_health(value)

@@ -12,6 +12,7 @@
   - Spear: The longer you hold the weapon (by holding Left-Click), the more damage it deals. The weapon can also be thrown which deals even more damage
   - Mace: The weapon is slow to cast, but when slammed onto the floor, it creates a small shockwave that damages people around it, cannot be thrown and have higher damage than the two other melee weapons
   - Bow: You shoot arrows from it! The longer you draw the bow, the more the damage it deals!
+  - Battle Axe: The largest weapon, deals significant damage and a circular trajectory when thrown. Swing like a sword
 - Each weapon have it's own durability, it will break at some point! The weapon will wear down faster if you throw them!
 - There is a small percentage that your blows will be critical
 
