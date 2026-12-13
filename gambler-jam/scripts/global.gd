@@ -10,6 +10,7 @@ var cycle_max=0
 var armor_level=0
 var armor_left=0
 var affect_by_long_range=true
+var stamina=0
 
 signal losing
 signal add_health(value)

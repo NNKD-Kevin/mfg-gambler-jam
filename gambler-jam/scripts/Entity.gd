@@ -77,9 +77,13 @@ func _process(delta: float) -> void:
 	if is_player:
 		Global.player_health=health
 	var a=int(cycle)
-	cycle+=delta
-	if int(cycle)>a and not is_player:
-		pass #put sound here
+	if Global.wave>4:
+		if cycle<10:
+			cycle+=delta/30
+		else:
+			cycle+=delta/60
+		if int(cycle)>a and not is_player:
+			pass #put sound here
 func _physics_process(delta: float) -> void:
 	_on_physics_process(delta)
 
