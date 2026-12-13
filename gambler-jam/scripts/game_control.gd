@@ -45,6 +45,7 @@ extends Node2D
 @onready var bgm_1: AudioStreamPlayer2D = $Music/BGM1
 @onready var boss_music: AudioStreamPlayer2D = $Music/BossMusic
 @onready var button_sound: AudioStreamPlayer2D = $SFX/ButtonSound
+@onready var color_filter: ColorRect = $CanvasLayer2/ColorFilter
 
 var weapon=preload("res://scenes/items/Ground_item.tscn")
 var sword_res=preload("res://resources/weapons/iron_sword/Iron_sword.tres")
@@ -86,6 +87,7 @@ func _ready() -> void:
 		spawn_weapon()
 
 func _process(delta: float) -> void:
+	color_filter.visible=Data.DEBUFFS['colorblind']['state']
 	health_value.text=str(int(Global.player_health))
 	health_bar.value=Global.player_health
 	match phase:

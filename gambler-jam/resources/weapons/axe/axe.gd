@@ -9,8 +9,8 @@ var pull_back_strength = 0.0
 func load_stat():
 	super()
 	
-	attributes.set_("damage", 7.0)
-	attributes.set_("projectile_damage", 10.0)
+	attributes.set_("damage", 10.0)
+	attributes.set_("projectile_damage", 15.0)
 	attributes.set_("knockback", 5.0)
 	attributes.set_("stun_duration", 0.25)
 

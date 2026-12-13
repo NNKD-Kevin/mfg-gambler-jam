@@ -22,5 +22,5 @@ var BUFFS={
 	"throw_damage":{'type':'stat','stat':'throw_damage','level':0,"state":false,"value":[40,30,25],"name":"Throw damage",'description':'up to level'},
 	"shoot_damage":{'type':'stat','stat':'shoot_damage','level':0,"state":false,"value":[40,30,25],"name":"Shoot damage",'description':'up to level'},
 	"agility":{'type':'effect','state':false,'name':'Gymnastic','description':'Dashes go further'},
-	"armor":{'type':'stat','state':false,'level':-1,'value':[1,2,3],'name':'Armor','description':'Block the first '+str(Global.armor_level+1)+'\n hits every round'}
+	"armor":{'type':'stat','state':false,'level':0,'value':[1,2,3],'name':'Armor','description':'Block the first '+str(Global.armor_level+1)+'\n hits every round'}
 }

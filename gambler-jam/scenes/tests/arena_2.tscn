@@ -1468,6 +1468,7 @@ text = "100"
 layer = 90
 
 [node name="ColorFilter" type="ColorRect" parent="CanvasLayer2" unique_id=1778134994]
+visible = false
 material = SubResource("ShaderMaterial_8vrlf")
 anchors_preset = 15
 anchor_right = 1.0
