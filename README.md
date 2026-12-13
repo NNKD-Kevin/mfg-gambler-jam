@@ -36,6 +36,7 @@
 
 - One each of the soilder wheel, there will be a wheel which spins periodically. When spun, the soilder will get more dangerous.
 - Once the wheel hits 11, the soldier will transform into Zeus and attack you fiercely.
+- **Once you Defeat Zeus, you will ascend to heaven, where a god will free you. Afterwards, you will win the game**
 
 # **III. Controls**
 
@@ -49,16 +50,44 @@
 - Right-Click to charge, throw
 - You aim by point the cursor around
 
+ # **IV. Deployment**
+
+[Game link]
+
+
+# **V.Credit**
+- Sounds Credit:
+  - Sounds credit:
+  - https://mixkit.co/free-sound-effects/discover/trumpet/
+  - https://mixkit.co/free-sound-effects/discover/epic/
+  - https://pixabay.com/sound-effects/people-crowd-cheer-and-applause-406644/
+  - https://pixabay.com/sound-effects/musical-ancient-war-drums-463214/
+  - https://sfxmint.com/sounds/horror-drone-25
+  - https://mixkit.co/free-sound-effects/discover/hearbeat/
+  - https://pixabay.com/sound-effects/cinematic-riser-boom-466922/
+  - https://pixabay.com/music/epic-classical-epic-epic-music-644601/
+  - https://pixabay.com/sound-effects/search/crowd%20cheering/
+  - https://pixabay.com/sound-effects/search/cinematic%20drums%20percussion/
+  - https://pixabay.com/music/main-title-rome-lofium-292985
+  - https://sfxbrew.com/sounds/c/items-rewards/
+  - https://sfxmint.com/sounds/war-drum
+  - https://freesound.org/people/JoelAudio/sounds/135461/ 
+  - https://freesound.org/people/billcutbill/sounds/669384/ 
+  - https://freesound.org/people/SonoFxAudio/sounds/649337/ 
+  - https://valeriopellegri.itch.io/battlepercussions
+  - https://pixabay.com/sound-effects/film-special-effects-item-pickup-37089/
+  - https://pixabay.com/sound-effects/film-special-effects-steampunk-mechanical-gadget-188052/
+  - https://freesound.org/people/OwlStorm/sounds/212181/
+- Asset Credit:
+  - https://helianthus-games.itch.io/ancient-rome-icon-pack
+  - https://beamedeighth.itch.io/simplekeys-animated-pixel-keyboard-keys
+  - Our teammate who draw all of the asset using pixilart
+- Image:
+ - Image: https://www.pinterest.com/pin/995154848917469021/
+- Font:
+  - https://fonts.google.com/selection
+  - https://www.dafont.com/pixelout.font
+  - https://www.dafont.com/mac-s-minecraft.font
 
 
 
-
-
-
-
-#How this was made:
-We used Godot 4.0 as a game engine for the game. We used pixilart to draw our custom assets and imported our sounds from different site across the internet!
-
-Throughout the journey of coding this game, we have stumbled along many problems, such as Github conflicts, understanding other's coding style and finding the right sound for each moments.
-
-#How to run this project
