@@ -13,9 +13,9 @@
 [ext_resource type="Shader" uid="uid://d2rth6idyobi4" path="res://assets/UI elements/colorblind.gdshader" id="9_a27q1"]
 [ext_resource type="AudioStream" uid="uid://dqcfypfkfuh4y" path="res://assets/sounds/SFX/sfxmint-war-drum-03.mp3" id="10_eym4k"]
 [ext_resource type="AudioStream" uid="uid://bucg647tfw4f2" path="res://assets/sounds/Crowd-Cheering.mp3" id="11_op1tb"]
-[ext_resource type="AudioStream" uid="uid://blrnaou12wj70" path="res://assets/sounds/BGM.mp3" id="12_lrc7h"]
 [ext_resource type="AudioStream" uid="uid://d1okf34ue2k60" path="res://assets/sounds/SFX/mace.wav" id="13_l0skk"]
 [ext_resource type="AudioStream" uid="uid://hi8osdobx6nr" path="res://assets/sounds/SFX/spear.wav" id="14_cp0wj"]
+[ext_resource type="AudioStream" uid="uid://c0v1stsybedkr" path="res://assets/sounds/SFX/potion-bubble.mp3" id="14_fxdib"]
 [ext_resource type="AudioStream" uid="uid://da8na6qro2kbg" path="res://assets/sounds/SFX/bow_pull.wav" id="15_opam6"]
 [ext_resource type="AudioStream" uid="uid://dac0k5yaqx2xw" path="res://assets/sounds/SFX/item-pickup.mp3" id="16_8thmb"]
 [ext_resource type="AudioStream" uid="uid://bya01kpp0wutd" path="res://assets/sounds/SFX/whoosh.mp3" id="16_u31ct"]
@@ -1546,7 +1546,7 @@ attenuation = 2.9281695
 bus = &"SFX"
 
 [node name="Potion_Popping" type="AudioStreamPlayer2D" parent="SFX" unique_id=2126435742]
-stream = ExtResource("12_lrc7h")
+stream = ExtResource("14_fxdib")
 volume_db = -3.0
 bus = &"SFX"
 
