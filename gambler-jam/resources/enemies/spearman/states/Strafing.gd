@@ -28,7 +28,7 @@ func on_physics_process(_delta: float) -> void:
 	
 	if player and is_instance_valid(player):
 		if enemy.weapon: enemy.weapon.pull_back(_delta)
-		if enemy.global_position.distance_to(enemy.target.global_position) <= enemy.attack_range:
+		if enemy.global_position.distance_to(enemy.target.global_position) <= enemy.attack_range and enemy.weapon.pull_back_strength >= 0.5:
 			if enemy.weapon: enemy.weapon.release_pull_back()
 	
 	#get context behavior
