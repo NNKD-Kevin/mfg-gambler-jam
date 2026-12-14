@@ -36,6 +36,7 @@
 <img width="809" height="431" alt="image" src="https://github.com/user-attachments/assets/84f4f9a1-55ec-4d86-8ce6-81094d7d84cd" />
 
 - One each of the soilder wheel, there will be a wheel which spins periodically. When spun, the soilder will get more dangerous.
+- When each wave was cleared, the highest wheel number will be inherited by a random enemy next wave
 - Once the wheel hits 11, the soldier will transform into Zeus and attack you fiercely.
 - **Once you Defeat Zeus, you will ascend to heaven, where a god will free you. Afterwards, you will win the game**
 
