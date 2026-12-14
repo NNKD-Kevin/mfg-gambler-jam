@@ -209,7 +209,7 @@ func load_trains():
 			training_choices.append(Data.BUFFS[a])
 	for i in range(3):
 		train_labels[i].text=training_choices[i]['name']+' '+'I'.repeat((training_choices[i]['level']+1)) if training_choices[i]['type']=='stat' else training_choices[i]['name'] 
-		descriptions[i].text=training_choices[i]['description']
+		descriptions[i].text=training_choices[i]['description'] if training_choices[i]['type']!='stat' else training_choices[i]['description']+str(training_choices[i]['value'][training_choices[i]['level']])+'%'
 		descriptions[i].global_position.x=train_labels[i].global_position.x
 func choose_train(index):
 	button_sound.play()
