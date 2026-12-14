@@ -1547,7 +1547,7 @@ bus = &"SFX"
 
 [node name="Potion_Popping" type="AudioStreamPlayer2D" parent="SFX" unique_id=2126435742]
 stream = ExtResource("14_fxdib")
-volume_db = -3.0
+volume_db = 1.0
 bus = &"SFX"
 
 [node name="SwordClash" type="AudioStreamPlayer2D" parent="SFX" unique_id=1571647558]
@@ -1595,6 +1595,10 @@ stream = SubResource("AudioStreamMP3_u31ct")
 volume_db = -5.0
 bus = &"Music"
 
+[node name="Boss_Mobs_Spawner" type="Timer" parent="." unique_id=2115935172]
+wait_time = 15.0
+autostart = true
+
 [connection signal="timeout" from="Spawning_Smoothener" to="." method="_on_spawning_smoothener_timeout"]
 [connection signal="pressed" from="CanvasLayer/Potions/Potion1" to="." method="_on_potion_1_pressed"]
 [connection signal="pressed" from="CanvasLayer/Potions/Potion2" to="." method="_on_potion_2_pressed"]
@@ -1604,3 +1608,4 @@ bus = &"Music"
 [connection signal="pressed" from="CanvasLayer/Training/Train2" to="." method="_on_train_2_pressed"]
 [connection signal="pressed" from="CanvasLayer/Training/Train3" to="." method="_on_train_3_pressed"]
 [connection signal="timeout" from="weapon_timer" to="." method="_on_weapon_timer_timeout"]
+[connection signal="timeout" from="Boss_Mobs_Spawner" to="." method="_on_boss_mobs_spawner_timeout"]

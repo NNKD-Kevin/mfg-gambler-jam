@@ -86,7 +86,6 @@ func calculate_damage(critical: bool) -> float:
 	
 	if critical:
 		damage *= 1 + (owner_attributes.get_("critical_damage_%") + attributes.get_("critical_damage_%"))
-	
 	return damage
 
 func apply_recoil(area: Area2D):
