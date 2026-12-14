@@ -112,8 +112,17 @@ func _on_skip_pressed() -> void:
 
 func _on_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/ending_scene.tscn")
-	Global.enemy_list=[]
+	Global.level = 1
 	Global.wave=1
+	Global.lose=false
+	Global.enemy_count=0
+	Global.player_health=100
+	Global.player_weapon_durability=0
 	Global.weapon_num=0
 	Global.cycle_max=0
+	Global.armor_level=0
+	Global.armor_left=0
 	Global.affect_by_long_range=true
+	Global.stamina=5
+	Global.born_boss=false
+	Global.have_boss=false

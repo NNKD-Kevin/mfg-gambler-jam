@@ -36,7 +36,8 @@ func _on_physics_process(_delta: float) -> void:
 		Global.affect_by_long_range=false
 	else:
 		Global.affect_by_long_range=true
-
+	if health<=0: 
+		get_tree().change_scene_to_file("res://scenes/win.tscn")
 func _on_skill_cooldown_timeout() -> void:
 	skill_choose=randi_range(1,number_of_skill+1)
 
