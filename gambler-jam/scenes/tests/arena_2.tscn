@@ -1500,7 +1500,7 @@ offset_right = 609.0
 offset_bottom = 36.0
 theme_override_styles/background = SubResource("StyleBoxFlat_fujup")
 theme_override_styles/fill = SubResource("StyleBoxFlat_fxdib")
-max_value = 1000.0
+max_value = 500.0
 
 [node name="Label" type="Label" parent="CanvasLayer/BossHealthbar" unique_id=498649079]
 layout_mode = 0
@@ -1596,7 +1596,7 @@ volume_db = -5.0
 bus = &"Music"
 
 [node name="Boss_Mobs_Spawner" type="Timer" parent="." unique_id=2115935172]
-wait_time = 15.0
+wait_time = 60.0
 autostart = true
 
 [connection signal="timeout" from="Spawning_Smoothener" to="." method="_on_spawning_smoothener_timeout"]

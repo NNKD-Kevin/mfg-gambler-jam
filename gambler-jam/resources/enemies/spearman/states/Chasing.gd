@@ -19,7 +19,7 @@ func on_enter() -> void:
 		distance_to_starfe = randf_range(90.0,100.0) 
 		if enemy.weapon:
 			enemy.weapon.cancel_pull()
-	
+
 func on_physics_process(_delta: float) -> void:
 	animated_sprite.play("running")
 	if player:
