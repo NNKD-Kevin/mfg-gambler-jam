@@ -639,7 +639,7 @@ theme_override_fonts/font = ExtResource("6_5cw1r")
 theme_override_font_sizes/font_size = 40
 text = "To be Continued"
 
-[node name="Button" type="Button" parent="Panel" unique_id=2064474102]
+[node name="Button" type="Button" parent="Panel" unique_id=702073818]
 z_index = 1000
 layout_mode = 0
 offset_left = 106.0

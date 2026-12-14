@@ -25,6 +25,7 @@ extends Node2D
 @onready var chain: Label = $Chain
 @onready var color_rect_2: ColorRect = $ColorRect2
 @onready var clouds: Sprite2D = $Clouds
+@onready var button: Button = $Panel/Button
 
 #timers
 @onready var timer_1: Timer = $Timers/Timer1
@@ -243,8 +244,7 @@ func _on_timer_17_timeout() -> void:
 	chain.visible = false
 	reflection.visible = false
 	panel.visible = true
-	
-
+	$Panel/Button.move_to_front()
 
 func _on_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
