@@ -336,24 +336,6 @@ _data = {
 &"flash": SubResource("Animation_ol5xn")
 }
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iqkd1"]
-texture = ExtResource("5_qar6k")
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7678q"]
-bg_color = Color(1, 1, 1, 1)
-shadow_color = Color(0.19793725, 0.19793722, 0.19793722, 1)
-shadow_offset = Vector2(-5, 5)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6x60d"]
-bg_color = Color(0.10872077, 0.10872076, 0.10872082, 1)
-shadow_color = Color(0.19793725, 0.19793722, 0.19793722, 1)
-shadow_offset = Vector2(-5, 5)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_segms"]
-bg_color = Color(0.30446225, 0.30446225, 0.30446222, 1)
-shadow_color = Color(0.19793725, 0.19793722, 0.19793722, 1)
-shadow_offset = Vector2(-5, 5)
-
 [sub_resource type="Animation" id="Animation_b1xvo"]
 length = 0.001
 tracks/0/type = "value"
@@ -427,6 +409,39 @@ _data = {
 &"RESET": SubResource("Animation_ld8d1"),
 &"show": SubResource("Animation_5envq")
 }
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iqkd1"]
+texture = ExtResource("5_qar6k")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7678q"]
+bg_color = Color(0.76862746, 0.6039216, 0.21960784, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.44705883, 0.32156864, 0.11372549, 1)
+shadow_color = Color(0.19793725, 0.19793722, 0.19793722, 1)
+shadow_offset = Vector2(-5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6x60d"]
+bg_color = Color(0.10872077, 0.10872076, 0.10872082, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.59607846, 0.4509804, 0.16078432, 1)
+shadow_color = Color(0.19793725, 0.19793722, 0.19793722, 1)
+shadow_offset = Vector2(-5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_segms"]
+bg_color = Color(0.87058824, 0.72156864, 0.30980393, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.44705883, 0.32156864, 0.11372549, 1)
+shadow_color = Color(0.19793725, 0.19793722, 0.19793722, 1)
+shadow_offset = Vector2(-5, 5)
 
 [node name="Ending Scene" type="Node2D" unique_id=1740568239]
 script = ExtResource("1_u14vp")
@@ -597,49 +612,6 @@ text = "You were escorted to heaven"
 [node name="Heaven_a" type="AnimationPlayer" parent="Heaven" unique_id=2062091223]
 libraries/ = SubResource("AnimationLibrary_b1xvo")
 
-[node name="Panel" type="Panel" parent="." unique_id=131097009]
-visible = false
-z_index = 4
-offset_right = 640.0
-offset_bottom = 360.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_iqkd1")
-
-[node name="Life" type="Label" parent="Panel" unique_id=1120984125]
-layout_mode = 0
-offset_left = 21.0
-offset_top = 42.0
-offset_right = 620.0
-offset_bottom = 102.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("6_5cw1r")
-theme_override_font_sizes/font_size = 60
-text = "A NEW LIFE AWAITS"
-
-[node name="Continue" type="Label" parent="Panel" unique_id=1271925616]
-layout_mode = 0
-offset_left = 140.0
-offset_top = 105.0
-offset_right = 677.0
-offset_bottom = 165.0
-theme_override_fonts/font = ExtResource("6_5cw1r")
-theme_override_font_sizes/font_size = 40
-text = "To be Continued"
-
-[node name="Button" type="Button" parent="Panel" unique_id=2064474102]
-layout_mode = 0
-offset_left = 106.0
-offset_top = 225.0
-offset_right = 537.0
-offset_bottom = 342.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("6_5cw1r")
-theme_override_font_sizes/font_size = 70
-theme_override_styles/normal = SubResource("StyleBoxFlat_7678q")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_6x60d")
-theme_override_styles/hover = SubResource("StyleBoxFlat_segms")
-text = "Replay
-"
-
 [node name="Reflection" type="Label" parent="." unique_id=1589315391]
 z_index = 4
 offset_left = 83.0
@@ -688,6 +660,51 @@ z_index = -1
 offset_right = 642.0
 offset_bottom = 361.0
 color = Color(0.50977093, 0.7995738, 0.96499664, 1)
+
+[node name="Panel" type="Panel" parent="." unique_id=131097009]
+z_index = 10
+offset_right = 640.0
+offset_bottom = 360.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_iqkd1")
+
+[node name="Life" type="Label" parent="Panel" unique_id=1120984125]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 42.0
+offset_right = 620.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_5cw1r")
+theme_override_font_sizes/font_size = 60
+text = "A NEW LIFE AWAITS"
+
+[node name="Continue" type="Label" parent="Panel" unique_id=1271925616]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 105.0
+offset_right = 677.0
+offset_bottom = 165.0
+theme_override_fonts/font = ExtResource("6_5cw1r")
+theme_override_font_sizes/font_size = 40
+text = "To be Continued"
+
+[node name="Button" type="Button" parent="Panel" unique_id=2064474102]
+z_index = 1000
+layout_mode = 0
+offset_left = 106.0
+offset_top = 225.0
+offset_right = 537.0
+offset_bottom = 342.0
+theme_override_colors/font_color = Color(1, 0.94509804, 0.77254903, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.94509804, 0.77254903, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94509804, 0.77254903, 1)
+theme_override_fonts/font = ExtResource("6_5cw1r")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_7678q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_6x60d")
+theme_override_styles/hover = SubResource("StyleBoxFlat_segms")
+text = "Replay
+"
 
 [connection signal="timeout" from="Timers/Timer1" to="." method="_on_timer_1_timeout"]
 [connection signal="timeout" from="Timers/Timer2" to="." method="_on_timer_2_timeout"]

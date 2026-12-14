@@ -193,17 +193,32 @@ _data = {
 }
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ejki1"]
-bg_color = Color(1, 1, 1, 1)
+bg_color = Color(0.46666667, 0.4627451, 0.42745098, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.25490198, 0.25490198, 0.22352941, 1)
 shadow_color = Color(0.19793725, 0.19793722, 0.19793722, 1)
 shadow_offset = Vector2(-5, 5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rvnve"]
-bg_color = Color(0.10872077, 0.10872076, 0.10872082, 1)
+bg_color = Color(0.3372549, 0.33333334, 0.30588236, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.25490198, 0.25490198, 0.22352941, 1)
 shadow_color = Color(0.19793725, 0.19793722, 0.19793722, 1)
 shadow_offset = Vector2(-5, 5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dirp0"]
-bg_color = Color(0.30446225, 0.30446225, 0.30446222, 1)
+bg_color = Color(0.5686275, 0.56078434, 0.5137255, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.25490198, 0.25490198, 0.22352941, 1)
 shadow_color = Color(0.19793725, 0.19793722, 0.19793722, 1)
 shadow_offset = Vector2(-5, 5)
 
@@ -324,7 +339,10 @@ offset_left = 110.0
 offset_top = 225.0
 offset_right = 530.0
 offset_bottom = 330.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.9098039, 0.8862745, 0.827451, 1)
+theme_override_colors/font_focus_color = Color(0.9098039, 0.8862745, 0.827451, 1)
+theme_override_colors/font_pressed_color = Color(0.9098039, 0.8862745, 0.827451, 1)
+theme_override_colors/font_hover_color = Color(0.9098039, 0.8862745, 0.827451, 1)
 theme_override_fonts/font = ExtResource("2_10rtl")
 theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_ejki1")

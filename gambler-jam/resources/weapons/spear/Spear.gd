@@ -38,7 +38,7 @@ func launch_spear():
 	Global.spear_sound.emit()
 	if not is_owned_by_ai:
 		Global.player_weapon_durability-=5
-	if durability==0 and not is_owned_by_ai:
+	if durability<=0 and not is_owned_by_ai:
 		_owner.equip_weapon(null)
 		Global.weapon_num-=1
 		queue_free()
