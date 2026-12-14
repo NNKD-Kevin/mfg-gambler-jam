@@ -5,7 +5,7 @@ extends EnemyAI
 var skill_cooldown=30
 var oppurtunity=0
 var own_speed=100.0
-var own_max_health=1000.0
+var own_max_health=666.0
 var own_damage=5
 var own_critical_chance= 5.0
 var own_critical_damage_percent=0.5
