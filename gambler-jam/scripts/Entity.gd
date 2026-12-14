@@ -87,7 +87,7 @@ func _process(delta: float) -> void:
 		else:
 			cycle+=delta/5
 		if int(cycle)>a and not is_player:
-			pass #put sound here
+			Global.crank_sound.emit()
 	if cycle>=11 and is_in_group("ENEMY") and not Global.have_boss:
 		Global.have_boss=true
 		Global.born_boss=true

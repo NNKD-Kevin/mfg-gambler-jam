@@ -50,6 +50,7 @@ extends Node2D
 @onready var color_filter: ColorRect = $CanvasLayer2/ColorFilter
 @onready var stamina_bar: ProgressBar = $CanvasLayer/Stats/StaminaBar
 @onready var boss_healthbar: ProgressBar = $CanvasLayer/BossHealthbar
+@onready var crank_sound: AudioStreamPlayer2D = $SFX/CrankSound
 
 var weapon=preload("res://scenes/items/Ground_item.tscn")
 var sword_res=preload("res://resources/weapons/iron_sword/Iron_sword.tres")
@@ -88,6 +89,7 @@ func _ready() -> void:
 	Global.axe_sound.connect(func():axe_clash.play())
 	Global.dash_sound.connect(func():dash.play())
 	Global.thunder_sound.connect(func():thunder.play())
+	Global.crank_sound.connect(func():crank_sound.play())
 	potions.visible=false
 	training.visible=false
 	war_drum.play()
