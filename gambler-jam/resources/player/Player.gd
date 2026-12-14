@@ -35,6 +35,7 @@ func load_stats() -> void:
 func _on_physics_process(_delta: float) -> void:
 	if Global.born_boss: 
 		var boss_go=boss.instantiate()
+		boss_go.target = self
 		get_parent().add_child(boss_go)
 		Global.born_boss=false
 	super(_delta)
