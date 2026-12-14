@@ -37,6 +37,7 @@ extends Node2D
 @onready var war_drum: AudioStreamPlayer2D = $SFX/WarDrum
 @onready var crowd_cheering: AudioStreamPlayer2D = $SFX/CrowdCheering
 @onready var potion_popping: AudioStreamPlayer2D = $SFX/Potion_Popping
+@onready var thunder: AudioStreamPlayer2D = $SFX/Thunder
 @onready var sword_clash: AudioStreamPlayer2D = $SFX/SwordClash
 @onready var mace_clash: AudioStreamPlayer2D = $SFX/MaceClash
 @onready var spear_clash: AudioStreamPlayer2D = $SFX/SpearClash
@@ -85,6 +86,7 @@ func _ready() -> void:
 	Global.bow_pull.connect(func():bow_pull.play())
 	Global.axe_sound.connect(func():axe_clash.play())
 	Global.dash_sound.connect(func():dash.play())
+	Global.thunder_sound.connect(func():thunder.play())
 	potions.visible=false
 	training.visible=false
 	war_drum.play()

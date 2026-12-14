@@ -26,7 +26,6 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	
 	if area == _owner.hurtbox:
 		return
-		
 	hurtbox_hit.append(area)
-
+	
 	area.receive_hit(damage, Vector2.ZERO, 0.0, 0.15, false, _owner)
