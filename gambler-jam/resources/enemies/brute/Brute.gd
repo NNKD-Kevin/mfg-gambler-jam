@@ -11,6 +11,12 @@ func load_stats():
 	attributes.set_("aggressive_speed", 50)
 	attributes.set_("turn_speed", 4.0)
 	attributes.set_("aggressive_turn_speed", 8.0)
+	if Global.wave>4:
+		label.visible=true
+		gear.visible=true
+	else:
+		label.visible=false
+		gear.visible=false
 
 func _process(delta: float) -> void:
 	super(delta)

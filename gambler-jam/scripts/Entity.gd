@@ -81,16 +81,18 @@ func _process(delta: float) -> void:
 	if is_player:
 		Global.player_health=health
 	var a=int(cycle)
-	if Global.wave>4:
+	if Global.wave>4 and not Global.have_boss:
 		if cycle<10:
-			cycle+=delta
+			cycle+=delta/30
 		else:
-			cycle+=delta
+			cycle+=delta/60
 		if int(cycle)>a and not is_player:
 			pass #put sound here
-	if cycle>=11 and is_in_group("ENEMY") and not boss_borned: 
+	if cycle>=11 and is_in_group("ENEMY") and not Global.have_boss:
+		Global.have_boss=true
 		Global.born_boss=true
 		boss_borned=true
+		return
 func _physics_process(delta: float) -> void:
 	_on_physics_process(delta)
 
