@@ -23,14 +23,14 @@ signal bow_pull
 signal dash_sound
 signal axe_sound
 var enemy_list={
-	1:['normal'],
-	2:['normal','normal','normal','normal','normal'],
+	1:['normal','normal'],
+	2:['normal','normal','normal','normal'],
 	3:['archer','archer','normal'],
 	4:['archer','archer','normal','normal','normal'],
-	5:['normal','normal','normal','normal','normal','archer','archer','archer','archer','archer','archer'],
-	6:['normal','normal','normal','normal','normal','archer','archer','archer','archer','archer','archer','normal']
+	5:['normal','normal','normal','normal','archer','archer','archer'],
+	6:['normal','normal','normal','normal','normal','archer','archer','archer','archer']
 }
 
 
 func _process(delta: float) -> void:
-	stamina=min(5,stamina+0.5*delta)
+	stamina=min(5,stamina+0.75*delta)
