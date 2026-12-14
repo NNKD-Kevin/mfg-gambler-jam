@@ -161,7 +161,7 @@ func _on_hurt(damage: float, kb_dir: Vector2, force: float, stun_duration: float
 	else:
 		health -= damage 
 	last_attacker = attacker
-	
+
 	apply_knockback(kb_dir, force)
 	apply_stun(stun_duration)
 	
