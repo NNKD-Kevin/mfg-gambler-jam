@@ -65,11 +65,10 @@ func launch_spear():
 
 func charge_projectile(delta: float):
 	if !is_charging:
-			is_charging = true
-			anim_player.play("pulling_back")
+		is_charging = true
+		anim_player.play("pulling_back")
 		
 	charging_strength = min(charging_strength + delta * (1/0.8+owner_attributes.get_("throw_damage")), 1.0)
-	
 
 func release_pull_back():
 	is_pulling_back = false
