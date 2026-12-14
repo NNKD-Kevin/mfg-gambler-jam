@@ -2,7 +2,7 @@ extends Node2D
 
 @export var hitbox: Area2D
 @export var r_time = 0.2
-@export var damage: float = 5.0
+@export var damage: float = 1.0
 @export var stun_duration: float = 0.15
 @export var animation_player: AnimationPlayer
 
@@ -29,4 +29,5 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		return
 	hurtbox_hit.append(area)
 	
+	print(damage)
 	area.receive_hit(damage, Vector2.ZERO, 0.0, 0.15, false, _owner)

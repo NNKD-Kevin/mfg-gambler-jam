@@ -83,9 +83,9 @@ func _process(delta: float) -> void:
 	var a=int(cycle)
 	if Global.wave>4 and not Global.have_boss:
 		if cycle<10:
-			cycle+=delta/30
-		else:
 			cycle+=delta/15
+		else:
+			cycle+=delta/5
 		if int(cycle)>a and not is_player:
 			pass #put sound here
 	if cycle>=11 and is_in_group("ENEMY") and not Global.have_boss:

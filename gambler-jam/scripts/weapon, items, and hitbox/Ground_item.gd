@@ -13,21 +13,23 @@ var weapon_type=null
 const FRICTION: float = 400.0
 
 var durability=20
-static func create(p_resource: Item_resource,p_durability: int) -> Ground_item:
-	var item: Ground_item = SCENE.instantiate()
-	item.load_resource(p_resource)
-	p_resource.durability=p_durability
-	return item
+static func create(p_resource: Item_resource,p_durability: int):
+	if p_resource:
+		var item: Ground_item = SCENE.instantiate()
+		item.load_resource(p_resource)
+		p_resource.durability=p_durability
+		return item
 
 func _ready() -> void:
 	if resource:
 		load_resource(resource)
 
 func load_resource(p_resource: Item_resource):
-	var sprite_frames = p_resource.display_textures
-	animated_sprite.sprite_frames = sprite_frames
-	is_weapon = p_resource.is_weapon
-	resource = p_resource
+	if p_resource:
+		var sprite_frames = p_resource.display_textures
+		animated_sprite.sprite_frames = sprite_frames
+		is_weapon = p_resource.is_weapon
+		resource = p_resource
 
 @warning_ignore("unused_parameter")
 func _physics_process(delta: float) -> void:

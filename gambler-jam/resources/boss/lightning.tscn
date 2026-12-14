@@ -255,7 +255,7 @@ _data = {
 scale = Vector2(2, 2)
 script = ExtResource("1_3ycjh")
 hitbox = NodePath("Area2D")
-damage = 25.0
+damage = 12.0
 animation_player = NodePath("AnimationPlayer")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1594853704]

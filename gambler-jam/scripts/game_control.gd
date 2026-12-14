@@ -49,6 +49,7 @@ extends Node2D
 @onready var button_sound: AudioStreamPlayer2D = $SFX/ButtonSound
 @onready var color_filter: ColorRect = $CanvasLayer2/ColorFilter
 @onready var stamina_bar: ProgressBar = $CanvasLayer/Stats/StaminaBar
+@onready var boss_healthbar: ProgressBar = $CanvasLayer/BossHealthbar
 
 var weapon=preload("res://scenes/items/Ground_item.tscn")
 var sword_res=preload("res://resources/weapons/iron_sword/Iron_sword.tres")
@@ -94,6 +95,8 @@ func _ready() -> void:
 		spawn_weapon()
 
 func _process(delta: float) -> void:
+	boss_healthbar.visible=Global.have_boss
+	boss_healthbar.value=Global.boss_health
 	color_filter.visible=Data.DEBUFFS['colorblind']['state']
 	health_value.text=str(int(Global.player_health))
 	stamina_bar.value=Global.stamina
@@ -145,7 +148,7 @@ func _on_spawning_smoothener_timeout() -> void:
 		if num==len(enemy_list):
 			spawning=false
 			num=0
-			if Global.wave>5:
+			if Global.wave>=5:
 				var a=list_new_enemy.filter(func(e): return is_instance_valid(e)).pick_random()
 				a.cycle=Global.cycle_max
 			list_new_enemy=[]
@@ -209,7 +212,7 @@ func load_trains():
 			training_choices.append(Data.BUFFS[a])
 	for i in range(3):
 		train_labels[i].text=training_choices[i]['name']+' '+'I'.repeat((training_choices[i]['level']+1)) if training_choices[i]['type']=='stat' else training_choices[i]['name'] 
-		descriptions[i].text=training_choices[i]['description']
+		descriptions[i].text=training_choices[i]['description'] if training_choices[i]['type']!='stat' and training_choices[i]['name']!='Armor' else training_choices[i]['description']+str(training_choices[i]['value'][training_choices[i]['level']])+'%'
 		descriptions[i].global_position.x=train_labels[i].global_position.x
 func choose_train(index):
 	button_sound.play()
