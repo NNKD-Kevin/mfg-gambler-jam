@@ -232,17 +232,23 @@ _data = {
 }
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ejki1"]
-bg_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
+bg_color = Color(0.76862746, 0.6039216, 0.21960784, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.44705883, 0.32156864, 0.11372549, 1)
 shadow_color = Color(0, 0, 0, 1)
 shadow_size = 5
 shadow_offset = Vector2(-5, 5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mxx0x"]
 bg_color = Color(0.20392157, 0.16078432, 0.023529412, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.59607846, 0.4509804, 0.16078432, 1)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
@@ -252,7 +258,12 @@ shadow_size = 5
 shadow_offset = Vector2(-5, 5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aphvf"]
-bg_color = Color(0.5254902, 0.43137255, 0.12156863, 1)
+bg_color = Color(0.87058824, 0.72156864, 0.30980393, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.44705883, 0.32156864, 0.11372549, 1)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
@@ -383,6 +394,7 @@ text = "Glory shines on you"
 one_shot = true
 
 [node name="Button" type="Button" parent="." unique_id=1017848280]
+z_index = 3
 offset_left = 90.0
 offset_top = 207.0
 offset_right = 556.0
