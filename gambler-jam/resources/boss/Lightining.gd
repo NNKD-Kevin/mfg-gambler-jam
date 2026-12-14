@@ -15,6 +15,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if not animation_player.is_playing():
+		Global.thunder_sound.emit()
 		queue_free()
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
