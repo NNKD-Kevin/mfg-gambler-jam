@@ -6,7 +6,7 @@ var skill_cooldown=30
 var oppurtunity=0
 var own_speed=100.0
 var own_max_health=1000.0
-var own_damage=20
+var own_damage=5
 var own_critical_chance= 5.0
 var own_critical_damage_percent=0.5
 var durability=20
@@ -27,7 +27,7 @@ func load_stats() -> void:
 	skill_cooldown_timer.wait_time=skill_cooldown
 
 func _on_physics_process(_delta: float) -> void:
-	
+	Global.boss_health=health
 	if skill_choose!=0:
 		skill_choose=0
 		if skill_choose==1:

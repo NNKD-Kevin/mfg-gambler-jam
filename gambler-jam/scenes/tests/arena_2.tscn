@@ -19,7 +19,6 @@
 [ext_resource type="AudioStream" uid="uid://da8na6qro2kbg" path="res://assets/sounds/SFX/bow_pull.wav" id="15_opam6"]
 [ext_resource type="AudioStream" uid="uid://dac0k5yaqx2xw" path="res://assets/sounds/SFX/item-pickup.mp3" id="16_8thmb"]
 [ext_resource type="AudioStream" uid="uid://bya01kpp0wutd" path="res://assets/sounds/SFX/whoosh.mp3" id="16_u31ct"]
-[ext_resource type="AudioStream" uid="uid://v7imdvjsva6t" path="res://assets/sounds/Battle music/Clash Of Titans.mp3" id="17_8thmb"]
 [ext_resource type="AudioStream" uid="uid://b62q75mb7ak7e" path="res://assets/sounds/SFX/axe_clash.wav" id="19_0lgxn"]
 [ext_resource type="AudioStream" uid="uid://b2nhy6hfk3btf" path="res://assets/sounds/SFX/thunder.wav" id="21_fxdib"]
 
@@ -1110,6 +1109,12 @@ bg_color = Color(0, 1, 0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0lgxn"]
 bg_color = Color(1, 0.5686275, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fujup"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fxdib"]
+bg_color = Color(1, 0, 0.015686275, 1)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8vrlf"]
 shader = ExtResource("9_a27q1")
 shader_parameter/mode = 1
@@ -1487,6 +1492,24 @@ theme_override_colors/font_color = Color(0.33488026, 0.1579243, 0, 1)
 theme_override_fonts/font = ExtResource("4_a3h56")
 text = "100"
 
+[node name="BossHealthbar" type="ProgressBar" parent="CanvasLayer" unique_id=340440497]
+offset_left = 79.0
+offset_top = 9.0
+offset_right = 609.0
+offset_bottom = 36.0
+theme_override_styles/background = SubResource("StyleBoxFlat_fujup")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fxdib")
+max_value = 1000.0
+
+[node name="Label" type="Label" parent="CanvasLayer/BossHealthbar" unique_id=498649079]
+layout_mode = 0
+offset_left = -52.0
+offset_top = 3.0
+offset_right = -4.0
+offset_bottom = 26.0
+theme_override_fonts/font = ExtResource("6_7xsgb")
+text = "ZEUS"
+
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1696638234]
 layer = 90
 
@@ -1564,11 +1587,6 @@ stream = ExtResource("21_fxdib")
 
 [node name="BGM1" type="AudioStreamPlayer2D" parent="Music" unique_id=701409786]
 stream = SubResource("AudioStreamMP3_u31ct")
-volume_db = -5.0
-bus = &"Music"
-
-[node name="BossMusic" type="AudioStreamPlayer2D" parent="Music" unique_id=1084592532]
-stream = ExtResource("17_8thmb")
 volume_db = -5.0
 bus = &"Music"
 

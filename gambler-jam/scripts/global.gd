@@ -13,7 +13,7 @@ var affect_by_long_range=true
 var stamina=5
 var born_boss=false
 var have_boss=false
-
+var boss_health=0
 signal losing
 signal add_health(value)
 signal sword_sound

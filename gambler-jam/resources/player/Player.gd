@@ -38,6 +38,7 @@ func _on_physics_process(_delta: float) -> void:
 		var boss_go=boss.instantiate()
 		boss_go.target = self
 		get_parent().add_child(boss_go)
+		Global.thunder_sound.emit()
 		Global.born_boss=false
 	super(_delta)
 	camera_2d.zoom=Vector2(1.5,1.5) if Data.DEBUFFS['short_sight']['state'] else Vector2(1.0,1.0)
@@ -99,13 +100,13 @@ func _on_dropping_timer_timeout() -> void:
 		if chance>75 and current_weapon!=null:
 			durability=Global.player_weapon_durability
 			var ground_item: Ground_item = Ground_item.create(current_weapon_resource,durability)
-			
-			get_tree().current_scene.add_child(ground_item)
-			ground_item.global_position = global_position
-			
-			var throw_dir: Vector2 = global_position.direction_to(get_global_mouse_position())
-			var throw_speed: float = randf_range(160.0, 200.0)
-			ground_item.set_velocity(throw_dir * throw_speed)
+			if ground_item:
+				get_tree().current_scene.add_child(ground_item)
+				ground_item.global_position = global_position
+				
+				var throw_dir: Vector2 = global_position.direction_to(get_global_mouse_position())
+				var throw_speed: float = randf_range(160.0, 200.0)
+				ground_item.set_velocity(throw_dir * throw_speed)
 			
 			equip_weapon(null)
 			
