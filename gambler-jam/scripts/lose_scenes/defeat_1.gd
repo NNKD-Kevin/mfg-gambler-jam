@@ -121,7 +121,7 @@ func _on_replay_pressed() -> void:
 	'bad_aim':{'state':false,'value':35,'name':'Bad Aim','description':'Your ranged attacks \n may be tilted'},
 	'nauseous':{'state':false,'value':40,'name':'Nauseous','description':'Cannot walk straight'},
 	'colorblind':{'state':false,'value':15,'name':'Colorblind','description':'The world looks...\n less beautiful ?'}
-}
+	}
 
 	Data.BUFFS={
 	"speed":{'type':'stat','stat':'speed','level':0,"state":false,"value":[25,30,50],"name":"Speed",'description':'Raise your movement speed \n by '},
@@ -132,4 +132,4 @@ func _on_replay_pressed() -> void:
 	"shoot_damage":{'type':'stat','stat':'shoot_damage','level':0,"state":false,"value":[25,30,50],"name":"Shoot damage",'description':'Raise your bow damage\nby '},
 	"agility":{'type':'effect','state':false,'name':'Gymnastic','description':'Dashes go further'},
 	"armor":{'type':'stat','state':false,'level':0,'value':[1,2,3],'name':'Armor','description':'Block the first '+str(Global.armor_level+1)+'\n hits every round'}
-}
+	}
