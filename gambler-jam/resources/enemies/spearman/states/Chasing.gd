@@ -37,6 +37,7 @@ func on_physics_process(_delta: float) -> void:
 		enemy.move_and_slide()
 
 func check_transit_condition() -> void:
-	var distance_to_p = enemy.global_position.distance_to(player.global_position)
-	if distance_to_p <= distance_to_starfe:
-		transition.emit("Strafing")
+	if player:
+		var distance_to_p = enemy.global_position.distance_to(player.global_position)
+		if distance_to_p <= distance_to_starfe:
+			transition.emit("Strafing")
