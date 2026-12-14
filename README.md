@@ -1,6 +1,6 @@
 # **Colosseum Crankers**
 
-<img width="959" height="539" alt="image" src="https://github.com/user-attachments/assets/10798460-a1d2-451c-a281-917d6eb82120" />
+<img width="315" height="250" alt="WhatsApp Image 2026-12-14 at 01 01 27" src="https://github.com/user-attachments/assets/0eb05cc8-02b2-4cbc-9a2e-feea43d19bcd" />
 
 # **I. What is this project about**
 - This is an awesome project made by the 5 of us! Vinh, Lam, Duy, Thang and Tuon. This is a game made in order to submit for the mfg-gambler jam on itch.io and jam game on hack club! It is a 2D gladiator game about a prisoner who are forced to fight for his freedom!
@@ -16,7 +16,7 @@
 - Each weapon have it's own durability, it will break at some point! The weapon will wear down faster if you throw them!
 - There is a small percentage that your blows will be critical
 
-<img width="167" height="119" alt="image" src="https://github.com/user-attachments/assets/64f61110-7f6d-490c-afce-d810b06235d2" />
+<img width="236" height="149" alt="Screenshot 2026-12-13 212527" src="https://github.com/user-attachments/assets/8bdf79c9-89d4-432e-993c-1a81fc57e87f" />
 
 - Betweeen each waves, you will grow stronger with some training buffs!, The buffs are:
   - Speed: Increase the player's running speed!
