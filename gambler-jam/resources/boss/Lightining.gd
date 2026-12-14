@@ -30,4 +30,4 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	hurtbox_hit.append(area)
 	
 	print(damage)
-	area.receive_hit(damage, Vector2.ZERO, 0.0, 0.15, false, _owner)
+	area.receive_hit(damage, Vector2.ZERO, 0.0, 0.15, false, _owner,true)
