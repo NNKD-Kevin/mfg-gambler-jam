@@ -18,9 +18,10 @@ var current_speed: float = 0.0
 var veering: float = 0.0
 var damage: float = 10.0
 var is_crit=false
+var take_damage=true
 
 var durability=20
-func load_(o: Entity, d: Vector2, s: float, v: float, dmg: float, p: int,crit: bool,type:String):
+func load_(o: Entity, d: Vector2, s: float, v: float, dmg: float, p: int,crit: bool,type:String,take_dam: bool):
 	_owner = o
 	current_direction = d.normalized()
 	current_speed = s
@@ -31,6 +32,8 @@ func load_(o: Entity, d: Vector2, s: float, v: float, dmg: float, p: int,crit: b
 	is_fired = true
 	is_crit=crit
 	type=type
+	take_damage=take_dam
+	
 
 func _ready() -> void:
 	hitbox.area_entered.connect(_on_hit)
@@ -70,7 +73,7 @@ func _on_hit(area: Area2D) -> void:
 	elif type=='arrow':
 		Global.sword_sound.emit()
 	hurtbox_hit.append(area)
-	area.receive_hit(damage, current_direction, kbforce, stun_duration, is_crit, _owner)
+	area.receive_hit(damage, current_direction, kbforce, stun_duration, is_crit, _owner,take_damage)
 	
 	piercing -= 1
 	if piercing <= 0:

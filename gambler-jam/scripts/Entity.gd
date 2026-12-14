@@ -146,30 +146,31 @@ func handle_weapon(_delta: float) -> void:
 			var target_angle: float = (mouse_pos - weapon_holder.global_position).angle()
 			weapon_holder.rotation = rotate_toward(weapon_holder.rotation, target_angle, 12.0 * _delta)
 			
-func _on_hurt(damage: float, kb_dir: Vector2, force: float, stun_duration: float, critical: bool, attacker: Node2D) -> void:
-	if attacker == self or is_arrays_intersect(attacker.get_groups(), ally_groups):
-		return
-	if attacker.current_weapon=='sword':
-		Global.sword_sound.emit()
-	elif attacker.current_weapon=='axe':
-		Global.axe_sound.emit()
-	if is_player and Global.armor_left>0:
-		Global.armor_left-=1
-		print('Blocked')
+func _on_hurt(damage: float, kb_dir: Vector2, force: float, stun_duration: float, critical: bool, attacker: Node2D, take_damage:bool) -> void:
+	if take_damage or attributes.get_('max_health')<1000:
+		if attacker == self or is_arrays_intersect(attacker.get_groups(), ally_groups):
+			return
+		if attacker.current_weapon=='sword':
+			Global.sword_sound.emit()
+		elif attacker.current_weapon=='axe':
+			Global.axe_sound.emit()
+		if is_player and Global.armor_left>0:
+			Global.armor_left-=1
+			print('Blocked')
+			apply_knockback(kb_dir, force)
+			return
+		else:
+			health -= damage 
+		last_attacker = attacker
+		
 		apply_knockback(kb_dir, force)
-		return
-	else:
-		health -= damage 
-	last_attacker = attacker
-	
-	apply_knockback(kb_dir, force)
-	apply_stun(stun_duration)
-	
-	if hit_tween:
-		hit_tween.kill()
-	animated_sprite.modulate = Color(10.0, 2.0, 2.0, 1.0) if critical else Color(10.0, 10.0, 10.0, 1.0)
-	hit_tween = create_tween()
-	hit_tween.tween_property(animated_sprite, "modulate", Color.WHITE, 0.15)
+		apply_stun(stun_duration)
+		
+		if hit_tween:
+			hit_tween.kill()
+		animated_sprite.modulate = Color(10.0, 2.0, 2.0, 1.0) if critical else Color(10.0, 10.0, 10.0, 1.0)
+		hit_tween = create_tween()
+		hit_tween.tween_property(animated_sprite, "modulate", Color.WHITE, 0.15)
 
 func apply_knockback(direction: Vector2, force: float) -> void:
 	# Overwrite instead of += so simultaneous hits don't launch the entity at combined speed

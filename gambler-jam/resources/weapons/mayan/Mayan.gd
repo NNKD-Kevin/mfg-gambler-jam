@@ -34,7 +34,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	var dmg = calculate_damage(is_crit) * falloff
 	
 	var stun_duration: float = attributes.get_("stun_duration")
-	area.receive_hit(dmg, kb_dir(area), kb_force() * falloff, stun_duration, is_crit, _owner)
+	area.receive_hit(dmg, kb_dir(area), kb_force() * falloff, stun_duration, is_crit, _owner,true)
 
 func attack():
 	super()

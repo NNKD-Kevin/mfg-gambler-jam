@@ -77,7 +77,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	
 	var stun_duration: float = attributes.get_("stun_duration")
 	
-	area.receive_hit(dmg, kb_dir(area), kb_force(), stun_duration, is_crit, _owner)
+	area.receive_hit(dmg, kb_dir(area), kb_force(), stun_duration, is_crit, _owner,true)
 
 func calculate_damage(critical: bool) -> float:
 	var weapon_damage: float = attributes.get_("damage")

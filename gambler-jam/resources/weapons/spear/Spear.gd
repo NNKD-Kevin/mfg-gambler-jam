@@ -53,12 +53,13 @@ func launch_spear():
 	var critical = check_critical()
 	if critical:
 		damage *= 1 + owner_attributes.get_("critical_damage_%")
+	var take_dam=true
 	if not Global.affect_by_long_range:
-		damage=0
+		take_dam=false
 	var aim_direction: Vector2 = (mous_pos - proj.global_position).normalized()
 	if Data.DEBUFFS['bad_aim']['state']:
 		aim_direction=aim_direction.rotated(0.3)
-	proj.load_(_owner, aim_direction, 600.0 * charging_strength, randf_range(-0.2, 0.2), damage, round(charging_strength * 2),critical,'spear')
+	proj.load_(_owner, aim_direction, 600.0 * charging_strength, randf_range(-0.2, 0.2), damage, round(charging_strength * 2),critical,'spear',take_dam)
 	_owner.equip_weapon(null)
 	_owner.current_weapon=null
 	is_charging = false
