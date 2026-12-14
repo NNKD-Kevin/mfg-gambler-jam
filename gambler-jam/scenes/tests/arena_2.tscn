@@ -21,6 +21,7 @@
 [ext_resource type="AudioStream" uid="uid://bya01kpp0wutd" path="res://assets/sounds/SFX/whoosh.mp3" id="16_u31ct"]
 [ext_resource type="AudioStream" uid="uid://v7imdvjsva6t" path="res://assets/sounds/Battle music/Clash Of Titans.mp3" id="17_8thmb"]
 [ext_resource type="AudioStream" uid="uid://b62q75mb7ak7e" path="res://assets/sounds/SFX/axe_clash.wav" id="19_0lgxn"]
+[ext_resource type="AudioStream" uid="uid://b2nhy6hfk3btf" path="res://assets/sounds/SFX/thunder.wav" id="21_fxdib"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rv1k2"]
 texture = ExtResource("1_bbtl2")
@@ -1555,6 +1556,9 @@ bus = &"SFX"
 [node name="AxeClash" type="AudioStreamPlayer2D" parent="SFX" unique_id=1603250264]
 stream = ExtResource("19_0lgxn")
 volume_db = -10.0
+
+[node name="Thunder" type="AudioStreamPlayer2D" parent="SFX" unique_id=1127134170]
+stream = ExtResource("21_fxdib")
 
 [node name="Music" type="Node" parent="." unique_id=665889491]
 
