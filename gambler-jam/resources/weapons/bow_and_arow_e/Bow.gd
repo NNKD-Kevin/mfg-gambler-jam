@@ -76,5 +76,5 @@ func charge_projectile(delta: float):
 	if not is_owned_by_ai:
 		charging_strength = min(charging_strength + delta * (0.8/0.9), 1.0)
 	else:
-		charging_strength = min(charging_strength + delta * (0.4/0.9), 1.0)
+		charging_strength = min(charging_strength + delta * (0.2/0.9), 1.0)
 	

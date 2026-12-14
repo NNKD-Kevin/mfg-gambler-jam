@@ -84,9 +84,10 @@ func end() -> void:
 	if drop_res_path != "":
 		var drop_res := load(drop_res_path) as Item_resource
 		if drop_res != null:
-			if _owner is EnemyAI:
-				queue_free()
-				return
+			if _owner and is_instance_valid(_owner):
+				if _owner is EnemyAI:
+					queue_free()
+					return
 			
 			var ground_item: Ground_item = Ground_item.create(drop_res,durability)
 			ground_item.global_position = global_position

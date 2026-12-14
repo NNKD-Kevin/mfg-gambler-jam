@@ -7,14 +7,15 @@ class_name Player
 @onready var dash_timer: Timer = $"Dash Timer"
 
 var current_pickup: Ground_item = null
-var own_speed=100.0
+var own_speed=120.0
 var own_max_health=100.0
-var own_damage=10
+var own_damage=12.0
 var own_throw_damage=20
-var own_shoot_damage=5.0
+var own_shoot_damage=10.0
 var own_critical_chance= 5.0
 var own_critical_damage_percent=0.5
 var durability=20
+var proj_dmg = 5.0
 var current_weapon=null
 var boss=preload("res://resources/boss/boss.tscn")
 
