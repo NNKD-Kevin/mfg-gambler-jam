@@ -155,7 +155,7 @@ func _on_spawning_smoothener_timeout() -> void:
 				a.cycle=Global.cycle_max
 			list_new_enemy=[]
 		queue_redraw()
-	if Global.enemy_count<=0 and not spawning and phase=='fighting':
+	if Global.enemy_count<=0 and not spawning and phase=='fighting' and not Global.have_boss:
 		Global.enemy_count=0
 		phase='training'
 		crowd_cheering.play()
@@ -272,3 +272,9 @@ func _on_weapon_timer_timeout() -> void:
 
 func _on_cycle_timer_timeout() -> void:
 	pass # Replace with function body.
+
+
+func _on_boss_mobs_spawner_timeout() -> void:
+	if Global.have_boss:
+		spawn_enemies('normal')
+		spawn_enemies('archer')
