@@ -108,7 +108,7 @@ func _on_timer_1_timeout() -> void:
 	slave_a.play("enlarge")
 	$Character.text = " You"
 	$Dialogue.text = ""
-	MSG = " My lord... I merely fought for my freedom."
+	MSG = " My Goddess... I merely fought for my freedom."
 	speak()
 	timer_2.start()
 
