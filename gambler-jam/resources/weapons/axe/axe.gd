@@ -47,7 +47,7 @@ func launch_axe():
 	if not is_owned_by_ai: 
 		durability-=5
 		print(durability)
-	if durability==0 and not is_owned_by_ai:
+	if durability<=0 and not is_owned_by_ai:
 		_owner.equip_weapon(null)
 		_owner.current_weapon=null
 		Global.weapon_num-=1
@@ -87,7 +87,7 @@ func attack():
 	if not is_owned_by_ai: 
 		durability-=1
 		Global.player_weapon_durability-=1
-	if durability==0 and not is_owned_by_ai:
+	if durability<=0 and not is_owned_by_ai:
 		_owner.equip_weapon(null)
 		_owner.current_weapon=null
 		Global.weapon_num-=1
