@@ -26,6 +26,8 @@
   - Shoot Damage: Increase the damage of bow shots
   - Critical chance: Increase the percentage that your blows are critical
   - Critical damage: Increase the damage of your critical hits
+  - Gymnastics: Your dashes go further
+  - Armor: Block the first few hits every round
 - You can only choose one over 3 random buff in this list. And each buff has 3 levels which stacks!
 
 <img width="637" height="352" alt="image" src="https://github.com/user-attachments/assets/3274de09-5300-4380-852b-fe76b3319be6" />
@@ -35,9 +37,9 @@
 
 <img width="809" height="431" alt="image" src="https://github.com/user-attachments/assets/84f4f9a1-55ec-4d86-8ce6-81094d7d84cd" />
 
-- One each of the soilder wheel, there will be a wheel which spins periodically. When spun, the soilder will get more dangerous.
-- When each wave was cleared, the highest wheel number will be inherited by a random enemy next wave
-- Once the wheel hits 11, the soldier will transform into Zeus and attack you fiercely.
+- Each enemy has a laurel on its head with a count. Every 15s, their laurels will spin and the count goes up. When that happens, the enemy will get more dangerous.
+- When each wave is cleared, the highest laurel count will be inherited by a random enemy next wave
+- Once the laurel count on an enemy hits 11, that enemy will trigger Zeus to descend on the colosseum and start attacking you fiercely.
 - **Once you Defeat Zeus, you will ascend to heaven, where a god will free you. Afterwards, you will win the game**
 
 # **III. Controls**
@@ -45,8 +47,8 @@
 <img width="920" height="530" alt="image" src="https://github.com/user-attachments/assets/5e2fbfc6-7a30-4a4d-b5c8-3783d9f5a45a" />
 
 - WASD to Move
-- E to Pick up items
-- Q to Drop items
+- E to Pick up weapons
+- Q to Drop weapons
 - Space to Dash
 - Left-Click to Attack
 - Right-Click to charge, throw
