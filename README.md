@@ -40,6 +40,7 @@
 - Each enemy has a laurel on its head with a count. Every 15s, their laurels will spin and the count goes up. When that happens, the enemy will get more dangerous.
 - When each wave is cleared, the highest laurel count will be inherited by a random enemy next wave
 - Once the laurel count on an enemy hits 11, that enemy will trigger Zeus to descend on the colosseum and start attacking you fiercely.
+- The long-range attack like throw or shoot can't hurt Zeus when his health is smaller than 50 percent
 - **Once you Defeat Zeus, you will ascend to heaven, where a god will free you. Afterwards, you will win the game**
 
 # **III. Controls**
